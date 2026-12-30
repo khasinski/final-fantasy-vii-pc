@@ -88,6 +88,8 @@ def macos(stage, binary, version, identity, profile, archive):
         "CFBundleVersion": version.split("-")[0],
         "LSMinimumSystemVersion": "15.0",
         "NSHighResolutionCapable": True,
+        # Keep portable data beside the signed bundle, outside Contents.
+        "SDL_FILESYSTEM_BASE_DIR_TYPE": "parent",
     }
     (contents / "Info.plist").write_bytes(plistlib.dumps(info))
     run("codesign", "--force", "--options", "runtime", "--timestamp", "--sign", identity, app)

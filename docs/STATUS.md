@@ -1,8 +1,7 @@
 # What is known to work
 
-"Checked" means that a test or a person looked at it, not that the game was played
-through. Nobody has finished the game with this port yet. All of it was on macOS on Apple
-silicon, with the USA discs, disc 1 where nothing else is said.
+A full playthrough has yet to be verified. The checks in this table ran on macOS
+on Apple Silicon with the USA discs, using disc 1 unless otherwise indicated.
 
 | Part | Checked |
 | --- | --- |
@@ -18,18 +17,28 @@ silicon, with the USA discs, disc 1 where nothing else is said.
 | Options menu | Every page, binding a key, the file and leaving the game, with AddressSanitizer. The picture settings compared on the graphics card in a battle; a field, the world map and the chocobo race at 4x with antialiasing and precise 3D. Not with a gamepad |
 | Sound | Music in the fields, in battle, on the world map and in the minigames, measured in recordings, not heard by a person |
 
+## Alpha release checks
+
+The four v0.1-alpha archives passed a headless startup test with USA disc 1.
+Each build reached the first field and ran to the 12,000 video field limit.
+The macOS build ran on Apple Silicon. Both Linux builds ran in Ubuntu 24.04
+containers, and the Windows x86-64 build ran under Wine 9. The signed macOS app
+also downloaded and verified the experimental HD pack from a local server.
+
 ## Not done or not checked
 
 - **The story of discs 2 and 3.** No change of discs has been reached by playing. Most of
   their movies have not been watched.
 - **A window.** The tests run without one. Speed, keyboard, gamepad and sound from the
   speakers have not been tried much.
-- **Other systems.** Linux and Windows have not been built.
+- **Other systems.** Interactive play on Windows and Linux still needs testing.
 - **The minigames to their end,** the shops, PHS, the menu for names and the ending.
 - **Other versions of the game.** Only the USA one is supported.
 
 ## Known faults
 
+- GPU captures at 4× intermittently show black frames on fields 118, 122, 123 and
+  125, even with HD backgrounds disabled. The cause is still under investigation.
 - 21 numbers of fields have no map on disc 1. Two fields (277 and 283) can jump to one of
   them, 114, when they are entered without the story before them; the game then ends.
 - Formations 16 to 19, 1001 to 1004 and some others are empty and read outside the table

@@ -31,7 +31,8 @@ program. `src/modules.txt` lists the sources of each.
 
 ## Data of the disc
 
-No picture, model or text of the game is in this repository. `src/assets/<module>.inc` says
+The port reads game assets from the player's disc images. The README includes a
+gameplay screenshot. `src/assets/<module>.inc` says
 which arrays come from the file of the module and at which offset. Everything else is
 read by the original code through libcd of PsyZ, from the player's image.
 

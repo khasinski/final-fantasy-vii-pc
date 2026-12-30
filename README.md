@@ -17,15 +17,21 @@ background pack. The pack is separate and is not included in the downloads.*
 You need your own **USA CUE/BIN or CHD images** (SCUS-94163, 94164 and 94165). Game data is
 not included. Keep each CUE file next to its BIN file.
 
-Start `final-fantasy-vii-pc` and choose the CUE or CHD files, all three at once if you have them.
-The game remembers them. They can also be named on the command line:
+Extract the entire archive. Open `Final Fantasy VII.app` on macOS 15+ (Apple Silicon)
+or run `final-fantasy-vii-pc` on Windows (x86-64) or Linux (x86-64 or ARM64).
+The Windows and Linux builds are experimental. The Linux builds target Ubuntu 24.04
+and require `libcurl.so.4`.
+
+Choose the CUE or CHD files, all three at once if you have them. The game remembers
+them. You can also pass a disc image on the command line.
 
 ```sh
 ./final-fantasy-vii-pc "Final Fantasy VII (USA) (Disc 1).cue"
 ```
 
-Pass `--portable` (or place an empty `portable.txt` next to the executable) to keep settings,
-memory cards, optional HD packs and crash reports in a local `userdata` folder.
+Pass `--portable` or place an empty `portable.txt` beside the executable (beside the
+`.app` on macOS) to keep settings, memory cards, optional HD packs and crash reports
+in a local `userdata` folder.
 
 The discs change by themselves; the screen that asks for the next one stays for a second.
 The game finds the others when their names differ only in the number (`Disc 1`, `Disc 2`),
