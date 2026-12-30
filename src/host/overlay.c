@@ -102,15 +102,18 @@ s32 HostOverlayLoadMain(const u8* image, u32 size) {
 }
 
 void HostOverlayLoaded(void* memory, u32 size, u32 sectors) {
-    u32 address = HostWord(memory);
+    u32 address;
     s32 window;
     s32 i;
 
-    for (window = 0; window < WINDOW_COUNT && s_WindowAddresses[window] != address; window++) {
+    // Ordinary reads also arrive here. Stack and heap destinations need not
+    // fit a PS1 word, and only the three fixed windows can hold overlays.
+    for (window = 0; window < WINDOW_COUNT && PSX_RAM(s_WindowAddresses[window]) != memory; window++) {
     }
     if (window == WINDOW_COUNT) {
         return;
     }
+    address = s_WindowAddresses[window];
     for (i = 0; g_HostModules[i] != NULL; i++) {
         const HostModule* module = g_HostModules[i];
 
