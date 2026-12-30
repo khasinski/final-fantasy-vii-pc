@@ -562,7 +562,9 @@ void HostInstallCrashHandler(void) {
     }
     snprintf(s_CrashLogPath, sizeof(s_CrashLogPath), "%scrash.log", HostUserDataDir());
     signal(SIGSEGV, CrashSignalHandler);
+#ifdef SIGBUS
     signal(SIGBUS, CrashSignalHandler);
+#endif
     signal(SIGABRT, CrashSignalHandler);
     signal(SIGILL, CrashSignalHandler);
 }

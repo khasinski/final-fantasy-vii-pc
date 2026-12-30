@@ -1,5 +1,6 @@
 //! PSYQ=3.3
 #include "align.h"
+#include <string.h>
 
 typedef struct {
     /* 0x00 */ MATRIX view;
@@ -176,7 +177,7 @@ void CondorLoadStageAssets(s32 x, s32 y, s32 one) {
     InitGeom();
     SetGeomOffset(x, y);
     CondorLoadFileLzs(CONDOR_FILE_STAGE, 0x80, (u32*)CONDOR_FILE);
-    bcopy(CondorFilePart(g_CondorFileOffsets[CONDOR_STAGE_CAMERA]), (u8*)CONDOR_CAMERA, 0x80);
+    memmove((u8*)CONDOR_CAMERA, CondorFilePart(g_CondorFileOffsets[CONDOR_STAGE_CAMERA]), 0x80);
     g_CondorViewMatrix = CONDOR_CAMERA->view;
     g_CondorScreenDist = CONDOR_CAMERA->screenDist;
     SetGeomScreen(g_CondorScreenDist);
@@ -191,17 +192,17 @@ void CondorLoadStageAssets(s32 x, s32 y, s32 one) {
     SetTransMatrix(&g_CondorViewMatrix);
     CondorLoadMapVram(CONDOR_MAP_VRAM_X, 0, 0, CONDOR_MAP_CLUT_Y);
     CondorLoadFileLzs(CONDOR_FILE_SCREEN, 0x40000, (u32*)CONDOR_FILE);
-    bcopy((u8*)CONDOR_FILE, (u8*)CONDOR_SOUNDS, 0x8000);
+    memmove((u8*)CONDOR_SOUNDS, (u8*)CONDOR_FILE, 0x8000);
     CondorLoadTimImage(g_CondorFileOffsets[CONDOR_SCREEN_FRAMES], CONDOR_FRAMES_VRAM_X, 0, CONDOR_FRAMES_VRAM_X,
                        CONDOR_UI_CLUT_Y);
     CondorLoadTimImage(g_CondorFileOffsets[CONDOR_SCREEN_PANELS], CONDOR_PANELS_VRAM_X, 0, CONDOR_PANELS_VRAM_X,
                        CONDOR_UI_CLUT_Y);
     CondorLoadTimImage(g_CondorFileOffsets[CONDOR_SCREEN_EXPLOSIONS], CONDOR_FX_VRAM_X, 0, CONDOR_FX_VRAM_X,
                        CONDOR_UI_CLUT_Y);
-    bcopy(CondorFilePart(g_CondorFileOffsets[CONDOR_SCREEN_TEXTS]), (u8*)CONDOR_TEXT_FILE, 0x8000);
-    bcopy(CondorFilePart(g_CondorFileOffsets[CONDOR_SCREEN_DIGITS]), (u8*)CONDOR_DIGIT_FILE, 0x8000);
-    bcopy(CondorFilePart(g_CondorFileOffsets[CONDOR_SCREEN_MORE_TEXTS]), (u8*)CONDOR_MORE_TEXT_FILE, 0x8000);
-    bcopy(CondorFilePart(g_CondorFileOffsets[CONDOR_SCREEN_UNIT_DESCS]), (u8*)CONDOR_UNIT_DESC_FILE, 0x8000);
+    memmove((u8*)CONDOR_TEXT_FILE, CondorFilePart(g_CondorFileOffsets[CONDOR_SCREEN_TEXTS]), 0x8000);
+    memmove((u8*)CONDOR_DIGIT_FILE, CondorFilePart(g_CondorFileOffsets[CONDOR_SCREEN_DIGITS]), 0x8000);
+    memmove((u8*)CONDOR_MORE_TEXT_FILE, CondorFilePart(g_CondorFileOffsets[CONDOR_SCREEN_MORE_TEXTS]), 0x8000);
+    memmove((u8*)CONDOR_UNIT_DESC_FILE, CondorFilePart(g_CondorFileOffsets[CONDOR_SCREEN_UNIT_DESCS]), 0x8000);
 }
 
 #ifdef CONDOR_WIDE_TEXT
@@ -252,7 +253,7 @@ void CondorInitStageUnits(void) {
     CondorLoadFile(CONDOR_FILE_DATA, 0x10000, (u32*)CONDOR_DATA);
     CondorLoadFileLzs(CONDOR_FILE_STAGE, 0x40000, (u32*)CONDOR_FILE);
     CondorLoadNav((CondorNavFile*)CondorFilePart(g_CondorFileOffsets[CONDOR_STAGE_GROUND]), &g_CondorNav);
-    bcopy(CondorFilePart(g_CondorFileOffsets[CONDOR_STAGE_SHAPES]), (u8*)CONDOR_FILE, 0x40000);
+    memmove((u8*)CONDOR_FILE, CondorFilePart(g_CondorFileOffsets[CONDOR_STAGE_SHAPES]), 0x40000);
 #ifdef CONDOR_WIDE_TEXT
     CondorUploadYesNo();
 #endif

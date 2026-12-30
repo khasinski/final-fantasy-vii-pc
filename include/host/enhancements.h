@@ -2,6 +2,7 @@
 #define HOST_ENHANCEMENTS_H
 
 #include <common.h>
+#include <host/environment.h>
 
 // Host-side enhancements hooked from the decompiled game modules.
 // All functions are no-ops or return original PlayStation behavior when their settings are off.
@@ -50,8 +51,7 @@ void HostHdBgLoadField(u32 fieldId);
 void HostHdBgTagTile(void* ot, u32 cell);
 void HostHdBgReset(void);
 
-// Storage & diagnostics
-const char* HostUserDataDir(void);
+// Diagnostics
 void HostInstallCrashHandler(void);
 
 #endif

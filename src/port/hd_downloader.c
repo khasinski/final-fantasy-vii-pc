@@ -1,7 +1,8 @@
 #include "hd_downloader.h"
 #include "hd_backgrounds.h"
 #include "settings.h"
-#include <host/enhancements.h>
+#include <host/environment.h>
+#include <stdint.h>
 #include <SDL3/SDL.h>
 #include <cJSON.h>
 #include <curl/curl.h>

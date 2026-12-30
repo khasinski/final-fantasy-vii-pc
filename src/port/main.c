@@ -309,8 +309,12 @@ int main(int argc, char** argv) {
             discArgs[discArgCount++] = argv[i];
         }
     }
-    if (getenv("PSYZ_HEADLESS") != NULL) {
+    if (getenv("PSYZ_HEADLESS") != NULL && getenv("PSYZ_AUDIO_CLOCK") == NULL) {
+#ifdef _WIN32
+        _putenv_s("PSYZ_AUDIO_CLOCK", "video");
+#else
         setenv("PSYZ_AUDIO_CLOCK", "video", 0);
+#endif
     }
     HostInstallCrashHandler();
     LoadSettings();

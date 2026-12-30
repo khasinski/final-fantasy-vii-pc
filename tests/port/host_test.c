@@ -47,10 +47,18 @@ static void TestPacketLengths(void) {
     CHECK(PACKET_WORDS(SPRT) == 4);
 }
 
+static void SetTestEnv(const char* name, const char* value) {
+#ifdef _WIN32
+    CHECK(_putenv_s(name, value) == 0);
+#else
+    CHECK(setenv(name, value, 1) == 0);
+#endif
+}
+
 static void TestCards(void) {
     char path[256];
 
-    setenv("FF7_CARDS", "cards-test", 1);
+    SetTestEnv("FF7_CARDS", "cards-test");
     UseMemoryCardFolder();
     Psyz_AdjustPath(path, "bu10:BASCUS-94163FF7-S01", sizeof(path));
     CHECK(strcmp(path, "cards-test/bu10/BASCUS-94163FF7-S01") == 0);
@@ -69,7 +77,7 @@ static void TestSettings(void) {
     enum { CIRCLE = 5, CROSS = 6 };
 
     remove("settings-test.txt");
-    setenv("FF7_SETTINGS", "settings-test.txt", 1);
+    SetTestEnv("FF7_SETTINGS", "settings-test.txt");
     LoadSettings();
     CHECK(g_Settings[SETTING_RESOLUTION] == 0);
     CHECK(g_Settings[SETTING_VOLUME] == VOLUME_STEPS);

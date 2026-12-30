@@ -194,7 +194,8 @@ void AddBackgroundToRender(FieldRenderData* renderData) {
     s32 minTileX = 0x7FFF;
     s32 maxTileX = -0x7FFF;
 
-    HostHdBgLoadField(Savemap.current_location_id);
+    // The savemap may still describe the previous field during a gateway transition.
+    HostHdBgLoadField(g_FieldCurrentMap);
     data = FIELD_SECTION(FieldTilemap, g_FieldTilemapP)->data;
 
     while (1) {

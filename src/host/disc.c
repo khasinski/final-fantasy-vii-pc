@@ -97,6 +97,12 @@ s32 HostDiscOpen(const char* cuePath) {
     }
     fseeko(cue, 0, SEEK_SET);
     slash = strrchr(cuePath, '/');
+#ifdef _WIN32
+    const char* backslash = strrchr(cuePath, '\\');
+    if (backslash != NULL && (slash == NULL || backslash > slash)) {
+        slash = backslash;
+    }
+#endif
     folderLength = slash != NULL ? (s32)(slash - cuePath + 1) : 0;
     while (s_Image == NULL && fgets(line, sizeof(line), cue) != NULL) {
         if (strstr(line, "FILE") == NULL || (name = strchr(line, '"')) == NULL ||
