@@ -1,0 +1,17 @@
+// Names of magic_ayasii that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_ayasii__MagicBeginAnimation
+#define MagicDispatch magic_ayasii__MagicDispatch
+#define MagicDrawPuffs magic_ayasii__MagicDrawPuffs
+#define MagicSelectPage magic_ayasii__MagicSelectPage
+#define MagicStart magic_ayasii__MagicStart
+#define MagicUpdateSmoke magic_ayasii__MagicUpdateSmoke
+#define g_MagicNextPuff magic_ayasii__g_MagicNextPuff
+#define g_MagicPageTask magic_ayasii__g_MagicPageTask
+#define g_MagicPages magic_ayasii__g_MagicPages
+#define g_MagicPrimBuffer magic_ayasii__g_MagicPrimBuffer
+#define g_MagicPuff magic_ayasii__g_MagicPuff
+#define g_MagicPuffs magic_ayasii__g_MagicPuffs
+#define g_MagicTargets magic_ayasii__g_MagicTargets
+#define g_MagicTexture magic_ayasii__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

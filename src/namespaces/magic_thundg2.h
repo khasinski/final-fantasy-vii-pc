@@ -1,0 +1,25 @@
+// Names of magic_thundg2 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_thundg2__MagicDispatch
+#define MagicDrawBolt magic_thundg2__MagicDrawBolt
+#define MagicDrawBoltGround magic_thundg2__MagicDrawBoltGround
+#define MagicDrawBoltSpark magic_thundg2__MagicDrawBoltSpark
+#define MagicDrawRock magic_thundg2__MagicDrawRock
+#define MagicFlipPage magic_thundg2__MagicFlipPage
+#define MagicStart magic_thundg2__MagicStart
+#define MagicUpdateBolt magic_thundg2__MagicUpdateBolt
+#define g_MagicBoltAnim magic_thundg2__g_MagicBoltAnim
+#define g_MagicBoltGround magic_thundg2__g_MagicBoltGround
+#define g_MagicBoltGroundMatrix magic_thundg2__g_MagicBoltGroundMatrix
+#define g_MagicBoltMatrix magic_thundg2__g_MagicBoltMatrix
+#define g_MagicBoltSpark magic_thundg2__g_MagicBoltSpark
+#define g_MagicBoltSparkFrames magic_thundg2__g_MagicBoltSparkFrames
+#define g_MagicPage magic_thundg2__g_MagicPage
+#define g_MagicPrimBuffer magic_thundg2__g_MagicPrimBuffer
+#define g_MagicRock magic_thundg2__g_MagicRock
+#define g_MagicRockShadow magic_thundg2__g_MagicRockShadow
+#define g_MagicShadowMatrix magic_thundg2__g_MagicShadowMatrix
+#define g_MagicTargetCenter magic_thundg2__g_MagicTargetCenter
+#define g_MagicTargets magic_thundg2__g_MagicTargets
+#define g_MagicTexture magic_thundg2__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

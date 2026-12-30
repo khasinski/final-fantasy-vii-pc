@@ -1,0 +1,10 @@
+// Data that magic_kaen takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x00FE8, g_MagicTexture)
+DISC_ASSET(0x210C8, g_KaenFireballModel1)
+DISC_ASSET(0x215FC, g_KaenFireballModel2)
+DISC_ASSET(0x21B30, g_KaenFireballModel3)
+DISC_ASSET(0x22064, g_KaenFireballModel4)
+DISC_ASSET(0x22598, g_KaenFireballModel5)
+DISC_ASSET(0x22ACC, g_KaenFireballModel6)
+DISC_ASSET(0x23000, g_KaenFireballModel7)
+DISC_ASSET(0x23534, g_KaenFireballModel8)

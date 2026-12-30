@@ -1,0 +1,25 @@
+// Names of magic_harrier that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_harrier__MagicAttachTarget
+#define MagicDispatch magic_harrier__MagicDispatch
+#define MagicDrawBurst magic_harrier__MagicDrawBurst
+#define MagicDrawMuzzle magic_harrier__MagicDrawMuzzle
+#define MagicDrawShot magic_harrier__MagicDrawShot
+#define MagicFlipPage magic_harrier__MagicFlipPage
+#define MagicStart magic_harrier__MagicStart
+#define MagicUpdatePath magic_harrier__MagicUpdatePath
+#define g_MagicBurst magic_harrier__g_MagicBurst
+#define g_MagicBurstFrames magic_harrier__g_MagicBurstFrames
+#define g_MagicHeading magic_harrier__g_MagicHeading
+#define g_MagicMuzzle magic_harrier__g_MagicMuzzle
+#define g_MagicMuzzleAngles magic_harrier__g_MagicMuzzleAngles
+#define g_MagicMuzzleFrames magic_harrier__g_MagicMuzzleFrames
+#define g_MagicMuzzleScale magic_harrier__g_MagicMuzzleScale
+#define g_MagicPages magic_harrier__g_MagicPages
+#define g_MagicPrimBuffer magic_harrier__g_MagicPrimBuffer
+#define g_MagicShot magic_harrier__g_MagicShot
+#define g_MagicShotGlow magic_harrier__g_MagicShotGlow
+#define g_MagicShotRotation magic_harrier__g_MagicShotRotation
+#define g_MagicShotScale magic_harrier__g_MagicShotScale
+#define g_MagicTexture magic_harrier__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

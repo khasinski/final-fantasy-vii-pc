@@ -1,0 +1,24 @@
+// Names of magic_angermax that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_angermax__MagicDispatch
+#define MagicDrawExplosion magic_angermax__MagicDrawExplosion
+#define MagicDrawHit magic_angermax__MagicDrawHit
+#define MagicDrawSpark magic_angermax__MagicDrawSpark
+#define MagicFlipPage magic_angermax__MagicFlipPage
+#define MagicStart magic_angermax__MagicStart
+#define g_MagicCaster magic_angermax__g_MagicCaster
+#define g_MagicEntryData magic_angermax__g_MagicEntryData
+#define g_MagicExplosion magic_angermax__g_MagicExplosion
+#define g_MagicExplosionFrames magic_angermax__g_MagicExplosionFrames
+#define g_MagicHit magic_angermax__g_MagicHit
+#define g_MagicHitFrames magic_angermax__g_MagicHitFrames
+#define g_MagicMuzzle magic_angermax__g_MagicMuzzle
+#define g_MagicMuzzleWork magic_angermax__g_MagicMuzzleWork
+#define g_MagicPages magic_angermax__g_MagicPages
+#define g_MagicPrimBuffer magic_angermax__g_MagicPrimBuffer
+#define g_MagicTarget magic_angermax__g_MagicTarget
+#define g_MagicTargets magic_angermax__g_MagicTargets
+#define g_MagicTexture magic_angermax__g_MagicTexture
+#define g_MagicTipOffset magic_angermax__g_MagicTipOffset
+#define g_MagicUnusedColor magic_angermax__g_MagicUnusedColor
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

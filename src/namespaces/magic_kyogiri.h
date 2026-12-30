@@ -1,0 +1,10 @@
+// Names of magic_kyogiri that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDrawFlash magic_kyogiri__MagicDrawFlash
+#define MagicFlipPage magic_kyogiri__MagicFlipPage
+#define MagicStart magic_kyogiri__MagicStart
+#define g_MagicEntryData magic_kyogiri__g_MagicEntryData
+#define g_MagicPages magic_kyogiri__g_MagicPages
+#define g_MagicPrimBuffer magic_kyogiri__g_MagicPrimBuffer
+#define g_MagicTexture magic_kyogiri__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

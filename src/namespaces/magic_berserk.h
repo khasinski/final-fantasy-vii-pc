@@ -1,0 +1,12 @@
+// Names of magic_berserk that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_berserk__MagicDispatch
+#define MagicDrawCracks magic_berserk__MagicDrawCracks
+#define MagicDrawFlame magic_berserk__MagicDrawFlame
+#define MagicFlipPage magic_berserk__MagicFlipPage
+#define MagicStart magic_berserk__MagicStart
+#define g_MagicFlame magic_berserk__g_MagicFlame
+#define g_MagicPages magic_berserk__g_MagicPages
+#define g_MagicPrimBuffer magic_berserk__g_MagicPrimBuffer
+#define g_MagicTexture magic_berserk__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,24 @@
+// Names of magic_hmoon that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_hmoon__MagicBeginAnimation
+#define MagicDispatch magic_hmoon__MagicDispatch
+#define MagicDrawDust magic_hmoon__MagicDrawDust
+#define MagicDrawMoon magic_hmoon__MagicDrawMoon
+#define MagicGetRotationAxis magic_hmoon__MagicGetRotationAxis
+#define MagicProjectOntoPlane magic_hmoon__MagicProjectOntoPlane
+#define MagicRotateAboutAxis magic_hmoon__MagicRotateAboutAxis
+#define MagicSelectPage magic_hmoon__MagicSelectPage
+#define MagicStart magic_hmoon__MagicStart
+#define MagicVerticalDistance magic_hmoon__MagicVerticalDistance
+#define g_MagicCaster magic_hmoon__g_MagicCaster
+#define g_MagicDust magic_hmoon__g_MagicDust
+#define g_MagicEntryData magic_hmoon__g_MagicEntryData
+#define g_MagicFacing magic_hmoon__g_MagicFacing
+#define g_MagicForward magic_hmoon__g_MagicForward
+#define g_MagicPageTask magic_hmoon__g_MagicPageTask
+#define g_MagicPages magic_hmoon__g_MagicPages
+#define g_MagicPrimBuffer magic_hmoon__g_MagicPrimBuffer
+#define g_MagicTargets magic_hmoon__g_MagicTargets
+#define g_MagicTexture magic_hmoon__g_MagicTexture
+#define g_MagicUnusedSprite magic_hmoon__g_MagicUnusedSprite
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

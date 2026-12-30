@@ -1,0 +1,13 @@
+// Names of magic_smkball that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_smkball__MagicDispatch
+#define MagicDrawPuff magic_smkball__MagicDrawPuff
+#define MagicFlipPage magic_smkball__MagicFlipPage
+#define MagicStart magic_smkball__MagicStart
+#define MagicUpdateSmoke magic_smkball__MagicUpdateSmoke
+#define g_MagicPages magic_smkball__g_MagicPages
+#define g_MagicPrimBuffer magic_smkball__g_MagicPrimBuffer
+#define g_MagicPuff magic_smkball__g_MagicPuff
+#define g_MagicPuffFrames magic_smkball__g_MagicPuffFrames
+#define g_MagicTexture magic_smkball__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

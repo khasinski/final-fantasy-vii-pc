@@ -1,0 +1,40 @@
+diff --git a/psyz/src/platform/sdl3_gl.c b/psyz/src/platform/sdl3_gl.c
+index 75775ef..8446091 100644
+--- a/psyz/src/platform/sdl3_gl.c
++++ b/psyz/src/platform/sdl3_gl.c
+@@ -1390,6 +1390,8 @@ int Draw_PushPrim(u_long* packets, int max_len) {
+                 clut = -1;
+                 tpage = cur_tpage | TPAGE_NOTEXTURE;
+             } else {
++                // as on the PS1: sprites after a textured polygon use its texture page
++                cur_tpage = tpage & 0x1FF;
+                 tpage = (u16)((tpage & 0x1FF) | ExtraTextureBits(tpage));
+             }
+             if (CanPolyDither(isGouraud, isTextured, isShadeTex)) {
+diff --git a/psyz/src/platform/sdl3_gpu.c b/psyz/src/platform/sdl3_gpu.c
+index 46b3daf..a2fc31e 100644
+--- a/psyz/src/platform/sdl3_gpu.c
++++ b/psyz/src/platform/sdl3_gpu.c
+@@ -4894,6 +4894,9 @@ int Draw_PushPrim(u_long* packets, int max_len) {
+             if (!isTextured) {
+                 clut = -1;
+                 tpage = cur_tpage | TPAGE_NOTEXTURE;
++            } else {
++                // as on the PS1: sprites after a textured polygon use its texture page
++                cur_tpage = tpage & 0x1FF;
+             }
+             if (CanPolyDither(isGouraud, isTextured, isShadeTex)) {
+                 tpage |= TPAGE_DITHER;
+diff --git a/psyz/src/platform/sdl3_software.c b/psyz/src/platform/sdl3_software.c
+index ce0b82a..7044852 100644
+--- a/psyz/src/platform/sdl3_software.c
++++ b/psyz/src/platform/sdl3_software.c
+@@ -902,6 +902,8 @@ static int Software_PushPrim(u_long* words, int max_len) {
+                     clut = uv >> 16;
+                 } else if (i == 1) {
+                     tpage = uv >> 16;
++                    // as on the PS1: sprites after it use this texture page
++                    cur_tpage = tpage & 0x1ff;
+                 }
+             }
+             if (gouraud && i + 1 < count && at < max_len) {

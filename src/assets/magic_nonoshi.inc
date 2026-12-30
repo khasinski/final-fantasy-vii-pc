@@ -1,0 +1,10 @@
+// Data that magic_nonoshi takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x02484, g_MagicTexture)
+DISC_ASSET(0x124E4, g_NonoshiLetterModel0)
+DISC_ASSET(0x12FE8, g_NonoshiLetterModel1)
+DISC_ASSET(0x138AC, g_NonoshiLetterModel2)
+DISC_ASSET(0x13F30, g_NonoshiLetterModel3)
+DISC_ASSET(0x148B4, g_NonoshiLetterModel4)
+DISC_ASSET(0x154D8, g_NonoshiBlastModel)
+DISC_ASSET(0x15870, g_MagicExplosionFrames)
+DISC_ASSET(0x15938, g_MagicBattleImpactFrameCount)

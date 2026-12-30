@@ -1,0 +1,27 @@
+// Names of magic_frog that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddModelPrims magic_frog__MagicAddModelPrims
+#define MagicAddScatteredPrims magic_frog__MagicAddScatteredPrims
+#define MagicAttachTarget magic_frog__MagicAttachTarget
+#define MagicDispatch magic_frog__MagicDispatch
+#define MagicDrawBeam magic_frog__MagicDrawBeam
+#define MagicDrawImpactExact magic_frog__MagicDrawImpactExact
+#define MagicDrawPulse magic_frog__MagicDrawPulse
+#define MagicDrawSmoke magic_frog__MagicDrawSmoke
+#define MagicFlipPage magic_frog__MagicFlipPage
+#define MagicStart magic_frog__MagicStart
+#define MagicUpdatePath magic_frog__MagicUpdatePath
+#define g_MagicBeam magic_frog__g_MagicBeam
+#define g_MagicBeamLevel magic_frog__g_MagicBeamLevel
+#define g_MagicDirection magic_frog__g_MagicDirection
+#define g_MagicHeading magic_frog__g_MagicHeading
+#define g_MagicImpactExact magic_frog__g_MagicImpactExact
+#define g_MagicImpactExactFrameCount magic_frog__g_MagicImpactExactFrameCount
+#define g_MagicPages magic_frog__g_MagicPages
+#define g_MagicPrimBuffer magic_frog__g_MagicPrimBuffer
+#define g_MagicPulseModel magic_frog__g_MagicPulseModel
+#define g_MagicPulseRotation magic_frog__g_MagicPulseRotation
+#define g_MagicSmoke magic_frog__g_MagicSmoke
+#define g_MagicSmokeFrames magic_frog__g_MagicSmokeFrames
+#define g_MagicTexture magic_frog__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

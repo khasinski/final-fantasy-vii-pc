@@ -1,0 +1,18 @@
+// Names of magic_faiga that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_faiga__MagicBeginAnimation
+#define MagicDispatch magic_faiga__MagicDispatch
+#define MagicDrawBall magic_faiga__MagicDrawBall
+#define MagicDrawFlame magic_faiga__MagicDrawFlame
+#define MagicSelectPage magic_faiga__MagicSelectPage
+#define MagicStart magic_faiga__MagicStart
+#define MagicUpdateFire magic_faiga__MagicUpdateFire
+#define MagicUpdateFlames magic_faiga__MagicUpdateFlames
+#define g_MagicBall magic_faiga__g_MagicBall
+#define g_MagicFlame magic_faiga__g_MagicFlame
+#define g_MagicPageTask magic_faiga__g_MagicPageTask
+#define g_MagicPages magic_faiga__g_MagicPages
+#define g_MagicPrimBuffer magic_faiga__g_MagicPrimBuffer
+#define g_MagicTargets magic_faiga__g_MagicTargets
+#define g_MagicTexture magic_faiga__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

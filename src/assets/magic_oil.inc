@@ -1,0 +1,11 @@
+// Data that magic_oil takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x00B40, g_MagicTexture)
+DISC_ASSET(0x20BE0, g_OilJetModel)
+DISC_ASSET(0x22504, g_OilFlameModel1)
+DISC_ASSET(0x228D8, g_OilFlameModel2)
+DISC_ASSET(0x22CAC, g_OilFlameModel3)
+DISC_ASSET(0x23080, g_OilFlameModel4)
+DISC_ASSET(0x23454, g_OilFlameModel5)
+DISC_ASSET(0x23828, g_OilFlameModel6)
+DISC_ASSET(0x23BFC, g_OilFlameModel7)
+DISC_ASSET(0x23FD4, g_OilFlameModel8)

@@ -1,0 +1,18 @@
+// Names of magic_zenbaku that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_zenbaku__MagicBeginAnimation
+#define MagicDispatch magic_zenbaku__MagicDispatch
+#define MagicDrawSmoke magic_zenbaku__MagicDrawSmoke
+#define MagicSelectPage magic_zenbaku__MagicSelectPage
+#define MagicStart magic_zenbaku__MagicStart
+#define MagicUpdateBlasts magic_zenbaku__MagicUpdateBlasts
+#define g_MagicFire magic_zenbaku__g_MagicFire
+#define g_MagicNextPuff magic_zenbaku__g_MagicNextPuff
+#define g_MagicPageTask magic_zenbaku__g_MagicPageTask
+#define g_MagicPages magic_zenbaku__g_MagicPages
+#define g_MagicPrimBuffer magic_zenbaku__g_MagicPrimBuffer
+#define g_MagicPuffs magic_zenbaku__g_MagicPuffs
+#define g_MagicSmoke magic_zenbaku__g_MagicSmoke
+#define g_MagicTargets magic_zenbaku__g_MagicTargets
+#define g_MagicTexture magic_zenbaku__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

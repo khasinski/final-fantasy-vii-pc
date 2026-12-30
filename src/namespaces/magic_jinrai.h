@@ -1,0 +1,12 @@
+// Names of magic_jinrai that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_jinrai__MagicDispatch
+#define MagicDrawBattleImpact magic_jinrai__MagicDrawBattleImpact
+#define MagicSpawnAttack magic_jinrai__MagicSpawnAttack
+#define MagicStart magic_jinrai__MagicStart
+#define MagicUpdateAttack magic_jinrai__MagicUpdateAttack
+#define g_MagicBattleImpact magic_jinrai__g_MagicBattleImpact
+#define g_MagicBattleImpactFrameCount magic_jinrai__g_MagicBattleImpactFrameCount
+#define g_MagicEntryData magic_jinrai__g_MagicEntryData
+#define g_MagicTexture magic_jinrai__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

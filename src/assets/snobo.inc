@@ -1,0 +1,12 @@
+// Data that snobo takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x2000C, g_SnowTiles)
+DISC_ASSET(0x3067C, g_SnowSectionTiles)
+DISC_ASSET(0x308D8, g_SnowSectionModels)
+DISC_ASSET(0x3123C, g_SnowSectionOrigins)
+DISC_ASSET(0x32E68, g_SnowSectionHeadings)
+DISC_ASSET(0x3331C, g_SnowSectionFlags)
+DISC_ASSET(0x33578, g_SnowSectionTilesAhead)
+DISC_ASSET(0x339E4, g_SnowPoses)
+DISC_ASSET(0x36EE8, g_SnowOffsets)
+DISC_ASSET(0x3B23C, g_SnowCameraPitch)
+DISC_ASSET(0x3B504, g_SnowBones)

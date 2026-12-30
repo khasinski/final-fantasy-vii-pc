@@ -1,0 +1,16 @@
+// Names of magic_aqua that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_aqua__MagicBeginAnimation
+#define MagicDispatch magic_aqua__MagicDispatch
+#define MagicDrawBubbles magic_aqua__MagicDrawBubbles
+#define MagicSelectPage magic_aqua__MagicSelectPage
+#define MagicStart magic_aqua__MagicStart
+#define MagicUpdateBubbles magic_aqua__MagicUpdateBubbles
+#define g_MagicBubble magic_aqua__g_MagicBubble
+#define g_MagicBubbles magic_aqua__g_MagicBubbles
+#define g_MagicPageTask magic_aqua__g_MagicPageTask
+#define g_MagicPages magic_aqua__g_MagicPages
+#define g_MagicPrimBuffer magic_aqua__g_MagicPrimBuffer
+#define g_MagicTargets magic_aqua__g_MagicTargets
+#define g_MagicTexture magic_aqua__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,19 @@
+// Names of magic_tsurara that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_tsurara__MagicDispatch
+#define MagicDrawBurst magic_tsurara__MagicDrawBurst
+#define MagicDrawDrift magic_tsurara__MagicDrawDrift
+#define MagicDrawFlake magic_tsurara__MagicDrawFlake
+#define MagicFlipPage magic_tsurara__MagicFlipPage
+#define MagicStart magic_tsurara__MagicStart
+#define g_MagicBurst magic_tsurara__g_MagicBurst
+#define g_MagicBurstMatrix magic_tsurara__g_MagicBurstMatrix
+#define g_MagicDrift magic_tsurara__g_MagicDrift
+#define g_MagicDriftFrames magic_tsurara__g_MagicDriftFrames
+#define g_MagicFlake magic_tsurara__g_MagicFlake
+#define g_MagicIcicle magic_tsurara__g_MagicIcicle
+#define g_MagicIcicleScale magic_tsurara__g_MagicIcicleScale
+#define g_MagicPages magic_tsurara__g_MagicPages
+#define g_MagicPrimBuffer magic_tsurara__g_MagicPrimBuffer
+#define g_MagicTexture magic_tsurara__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

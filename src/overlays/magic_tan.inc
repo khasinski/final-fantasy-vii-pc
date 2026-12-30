@@ -1,0 +1,13 @@
+// magic_tan: written by tools/port/gen_overlays.py.
+OVERLAY(magic_tan, 0x801B0000, 0x1A058, 0x9AECFE39)
+ENTRY(0x801B0000, MagicFlipPage)
+ENTRY(0x801B006C, MagicDrawImpactExact)
+ENTRY(0x801B0634, MagicStart)
+DISC_ASSET(0x006E8, g_MagicShotTexture, 0x840)
+DISC_ASSET(0x00F2C, g_MagicImpactExactFrameCount, 0x4)
+DISC_ASSET(0x00FF0, g_MagicImpactTexture, 0x1040)
+STATE(g_MagicImpactExactFrameCount, 0x4)
+STATE(g_MagicImpactTexture, 0x1040)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicShotTexture, 0x840)

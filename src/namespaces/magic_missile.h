@@ -1,0 +1,20 @@
+// Names of magic_missile that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_missile__MagicDispatch
+#define MagicDrawImpact magic_missile__MagicDrawImpact
+#define MagicDrawMissile magic_missile__MagicDrawMissile
+#define MagicFlipPage magic_missile__MagicFlipPage
+#define MagicSpawnPath magic_missile__MagicSpawnPath
+#define MagicStart magic_missile__MagicStart
+#define MagicUpdatePath magic_missile__MagicUpdatePath
+#define g_MagicFlame magic_missile__g_MagicFlame
+#define g_MagicFlameFrames magic_missile__g_MagicFlameFrames
+#define g_MagicImpact magic_missile__g_MagicImpact
+#define g_MagicImpactFrameCount magic_missile__g_MagicImpactFrameCount
+#define g_MagicMissile magic_missile__g_MagicMissile
+#define g_MagicMissileScale magic_missile__g_MagicMissileScale
+#define g_MagicPages magic_missile__g_MagicPages
+#define g_MagicPrimBuffer magic_missile__g_MagicPrimBuffer
+#define g_MagicTail magic_missile__g_MagicTail
+#define g_MagicTexture magic_missile__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

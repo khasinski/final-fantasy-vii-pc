@@ -1,0 +1,21 @@
+// Names of magic_yu_waku that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_yu_waku__MagicDispatch
+#define MagicDrawBubble magic_yu_waku__MagicDrawBubble
+#define MagicDrawFallingStar magic_yu_waku__MagicDrawFallingStar
+#define MagicDrawHeart magic_yu_waku__MagicDrawHeart
+#define MagicDrawStar magic_yu_waku__MagicDrawStar
+#define MagicFlipPage magic_yu_waku__MagicFlipPage
+#define MagicSpawnPath magic_yu_waku__MagicSpawnPath
+#define MagicStart magic_yu_waku__MagicStart
+#define MagicUpdatePath magic_yu_waku__MagicUpdatePath
+#define g_MagicBubble magic_yu_waku__g_MagicBubble
+#define g_MagicFallingStar magic_yu_waku__g_MagicFallingStar
+#define g_MagicFlashLevel magic_yu_waku__g_MagicFlashLevel
+#define g_MagicHeart magic_yu_waku__g_MagicHeart
+#define g_MagicPages magic_yu_waku__g_MagicPages
+#define g_MagicPrimBuffer magic_yu_waku__g_MagicPrimBuffer
+#define g_MagicStar magic_yu_waku__g_MagicStar
+#define g_MagicStarFrames magic_yu_waku__g_MagicStarFrames
+#define g_MagicTexture magic_yu_waku__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

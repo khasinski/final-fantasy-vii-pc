@@ -1,0 +1,21 @@
+// Names of magic_lv4jibak that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddWorldLine magic_lv4jibak__MagicAddWorldLine
+#define MagicDispatch magic_lv4jibak__MagicDispatch
+#define MagicDrawFuse magic_lv4jibak__MagicDrawFuse
+#define MagicDrawPuff magic_lv4jibak__MagicDrawPuff
+#define MagicGetRotationAxis magic_lv4jibak__MagicGetRotationAxis
+#define MagicProjectOntoPlane magic_lv4jibak__MagicProjectOntoPlane
+#define MagicRotateAboutAxis magic_lv4jibak__MagicRotateAboutAxis
+#define MagicSelectPage magic_lv4jibak__MagicSelectPage
+#define MagicStart magic_lv4jibak__MagicStart
+#define MagicVerticalDistance magic_lv4jibak__MagicVerticalDistance
+#define g_MagicCasterPos magic_lv4jibak__g_MagicCasterPos
+#define g_MagicForward magic_lv4jibak__g_MagicForward
+#define g_MagicPageTask magic_lv4jibak__g_MagicPageTask
+#define g_MagicPages magic_lv4jibak__g_MagicPages
+#define g_MagicPrimBuffer magic_lv4jibak__g_MagicPrimBuffer
+#define g_MagicPuff magic_lv4jibak__g_MagicPuff
+#define g_MagicTexture magic_lv4jibak__g_MagicTexture
+#define g_MagicUnusedUp magic_lv4jibak__g_MagicUnusedUp
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

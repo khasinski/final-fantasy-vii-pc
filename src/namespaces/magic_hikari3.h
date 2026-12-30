@@ -1,0 +1,24 @@
+// Names of magic_hikari3 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachLight magic_hikari3__MagicAttachLight
+#define MagicDispatch magic_hikari3__MagicDispatch
+#define MagicDrawFade magic_hikari3__MagicDrawFade
+#define MagicDrawImpact magic_hikari3__MagicDrawImpact
+#define MagicDrawImpactExact magic_hikari3__MagicDrawImpactExact
+#define MagicFadeIn magic_hikari3__MagicFadeIn
+#define MagicFadeOut magic_hikari3__MagicFadeOut
+#define MagicFlipPage magic_hikari3__MagicFlipPage
+#define MagicStart magic_hikari3__MagicStart
+#define MagicUpdateLight magic_hikari3__MagicUpdateLight
+#define g_MagicFadeLevel magic_hikari3__g_MagicFadeLevel
+#define g_MagicFadeStep magic_hikari3__g_MagicFadeStep
+#define g_MagicImpact magic_hikari3__g_MagicImpact
+#define g_MagicImpactExact magic_hikari3__g_MagicImpactExact
+#define g_MagicImpactExactFrameCount magic_hikari3__g_MagicImpactExactFrameCount
+#define g_MagicImpactFrameCount magic_hikari3__g_MagicImpactFrameCount
+#define g_MagicImpactTexture magic_hikari3__g_MagicImpactTexture
+#define g_MagicPages magic_hikari3__g_MagicPages
+#define g_MagicPrimBuffer magic_hikari3__g_MagicPrimBuffer
+#define g_MagicSavedModelFlags magic_hikari3__g_MagicSavedModelFlags
+#define g_MagicTexture magic_hikari3__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

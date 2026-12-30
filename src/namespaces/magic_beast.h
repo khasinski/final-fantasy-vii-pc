@@ -1,0 +1,20 @@
+// Names of magic_beast that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_beast__MagicBeginAnimation
+#define MagicDispatch magic_beast__MagicDispatch
+#define MagicDrawSpark magic_beast__MagicDrawSpark
+#define MagicDrawSphere magic_beast__MagicDrawSphere
+#define MagicSelectPage magic_beast__MagicSelectPage
+#define MagicStart magic_beast__MagicStart
+#define MagicUpdateAttack magic_beast__MagicUpdateAttack
+#define MagicUpdateSparks magic_beast__MagicUpdateSparks
+#define g_MagicCaster magic_beast__g_MagicCaster
+#define g_MagicCasterPos magic_beast__g_MagicCasterPos
+#define g_MagicForward magic_beast__g_MagicForward
+#define g_MagicPageTask magic_beast__g_MagicPageTask
+#define g_MagicPages magic_beast__g_MagicPages
+#define g_MagicPrimBuffer magic_beast__g_MagicPrimBuffer
+#define g_MagicSphereModel magic_beast__g_MagicSphereModel
+#define g_MagicTargets magic_beast__g_MagicTargets
+#define g_MagicTexture magic_beast__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,12 @@
+// Names of magic_ito that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddLine magic_ito__MagicAddLine
+#define MagicDispatch magic_ito__MagicDispatch
+#define MagicFlipPage magic_ito__MagicFlipPage
+#define MagicStart magic_ito__MagicStart
+#define MagicUpdateThread magic_ito__MagicUpdateThread
+#define g_MagicPages magic_ito__g_MagicPages
+#define g_MagicPrimBuffer magic_ito__g_MagicPrimBuffer
+#define g_MagicTexture magic_ito__g_MagicTexture
+#define g_MagicTurn magic_ito__g_MagicTurn
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

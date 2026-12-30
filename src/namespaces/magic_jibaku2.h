@@ -1,0 +1,26 @@
+// Names of magic_jibaku2 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_jibaku2__MagicAttachTarget
+#define MagicDispatch magic_jibaku2__MagicDispatch
+#define MagicDrawBurst magic_jibaku2__MagicDrawBurst
+#define MagicDrawDebris magic_jibaku2__MagicDrawDebris
+#define MagicDrawDust magic_jibaku2__MagicDrawDust
+#define MagicDrawShockwave magic_jibaku2__MagicDrawShockwave
+#define MagicDrawSpike magic_jibaku2__MagicDrawSpike
+#define MagicFlipPage magic_jibaku2__MagicFlipPage
+#define MagicGetTargetCenter magic_jibaku2__MagicGetTargetCenter
+#define MagicRandomOffset magic_jibaku2__MagicRandomOffset
+#define MagicSetViewTransform magic_jibaku2__MagicSetViewTransform
+#define MagicStart magic_jibaku2__MagicStart
+#define MagicUpdateAttack magic_jibaku2__MagicUpdateAttack
+#define g_MagicBurst magic_jibaku2__g_MagicBurst
+#define g_MagicBurstFrames magic_jibaku2__g_MagicBurstFrames
+#define g_MagicDebris magic_jibaku2__g_MagicDebris
+#define g_MagicDust magic_jibaku2__g_MagicDust
+#define g_MagicPages magic_jibaku2__g_MagicPages
+#define g_MagicPrimBuffer magic_jibaku2__g_MagicPrimBuffer
+#define g_MagicShockwave magic_jibaku2__g_MagicShockwave
+#define g_MagicShockwaveScale magic_jibaku2__g_MagicShockwaveScale
+#define g_MagicSpike magic_jibaku2__g_MagicSpike
+#define g_MagicTexture magic_jibaku2__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,14 @@
+// Names of magic_w_wind that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDrawSparkle magic_w_wind__MagicDrawSparkle
+#define MagicFlipPage magic_w_wind__MagicFlipPage
+#define MagicStart magic_w_wind__MagicStart
+#define MagicUpdateSparkles magic_w_wind__MagicUpdateSparkles
+#define g_MagicDirection magic_w_wind__g_MagicDirection
+#define g_MagicPages magic_w_wind__g_MagicPages
+#define g_MagicPrimBuffer magic_w_wind__g_MagicPrimBuffer
+#define g_MagicSparkleCount magic_w_wind__g_MagicSparkleCount
+#define g_MagicTargets magic_w_wind__g_MagicTargets
+#define g_MagicTexture magic_w_wind__g_MagicTexture
+#define g_MagicUnusedCount magic_w_wind__g_MagicUnusedCount
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

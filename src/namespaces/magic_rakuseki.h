@@ -1,0 +1,15 @@
+// Names of magic_rakuseki that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_rakuseki__MagicDispatch
+#define MagicDrawImpact magic_rakuseki__MagicDrawImpact
+#define MagicFlipPage magic_rakuseki__MagicFlipPage
+#define MagicShakeCamera magic_rakuseki__MagicShakeCamera
+#define MagicStart magic_rakuseki__MagicStart
+#define MagicUpdateFall magic_rakuseki__MagicUpdateFall
+#define g_MagicImpact magic_rakuseki__g_MagicImpact
+#define g_MagicImpactFrameCount magic_rakuseki__g_MagicImpactFrameCount
+#define g_MagicPages magic_rakuseki__g_MagicPages
+#define g_MagicPrimBuffer magic_rakuseki__g_MagicPrimBuffer
+#define g_MagicShadow magic_rakuseki__g_MagicShadow
+#define g_MagicTexture magic_rakuseki__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

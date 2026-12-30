@@ -1,0 +1,17 @@
+// Names of magic_magikal that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_magikal__MagicBeginAnimation
+#define MagicDispatch magic_magikal__MagicDispatch
+#define MagicDrawPuff magic_magikal__MagicDrawPuff
+#define MagicSelectPage magic_magikal__MagicSelectPage
+#define MagicStart magic_magikal__MagicStart
+#define MagicUpdateBreath magic_magikal__MagicUpdateBreath
+#define g_MagicCaster magic_magikal__g_MagicCaster
+#define g_MagicMouth magic_magikal__g_MagicMouth
+#define g_MagicPageTask magic_magikal__g_MagicPageTask
+#define g_MagicPages magic_magikal__g_MagicPages
+#define g_MagicPrimBuffer magic_magikal__g_MagicPrimBuffer
+#define g_MagicPuff magic_magikal__g_MagicPuff
+#define g_MagicTargets magic_magikal__g_MagicTargets
+#define g_MagicTexture magic_magikal__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

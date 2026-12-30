@@ -1,0 +1,16 @@
+# Build products, pictures and logs of tests: they hold pictures and data of the game
+/build*/
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.vscode/
+
+# Discs and memory cards of the player
+/disc/
+*.cue
+*.bin
+*.chd
+*.mcd
+bu00/
+bu10/

@@ -1,0 +1,19 @@
+// Names of magic_goblinp that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_goblinp__MagicBeginAnimation
+#define MagicDispatch magic_goblinp__MagicDispatch
+#define MagicDrawHit magic_goblinp__MagicDrawHit
+#define MagicDrawSparks magic_goblinp__MagicDrawSparks
+#define MagicDrawStar magic_goblinp__MagicDrawStar
+#define MagicSelectPage magic_goblinp__MagicSelectPage
+#define MagicStart magic_goblinp__MagicStart
+#define g_MagicHit magic_goblinp__g_MagicHit
+#define g_MagicPageTask magic_goblinp__g_MagicPageTask
+#define g_MagicPages magic_goblinp__g_MagicPages
+#define g_MagicPrimBuffer magic_goblinp__g_MagicPrimBuffer
+#define g_MagicSparkCount magic_goblinp__g_MagicSparkCount
+#define g_MagicSparks magic_goblinp__g_MagicSparks
+#define g_MagicStar magic_goblinp__g_MagicStar
+#define g_MagicTarget magic_goblinp__g_MagicTarget
+#define g_MagicTexture magic_goblinp__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

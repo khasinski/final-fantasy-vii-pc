@@ -1,0 +1,21 @@
+// Names of magic_hari1000 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDrawDebris magic_hari1000__MagicDrawDebris
+#define MagicDrawPuff magic_hari1000__MagicDrawPuff
+#define MagicFlipPage magic_hari1000__MagicFlipPage
+#define MagicGetTargetCenter magic_hari1000__MagicGetTargetCenter
+#define MagicRandomOffset magic_hari1000__MagicRandomOffset
+#define MagicSetTurnedMatrix magic_hari1000__MagicSetTurnedMatrix
+#define MagicSetViewTransform magic_hari1000__MagicSetViewTransform
+#define MagicSpawnPath magic_hari1000__MagicSpawnPath
+#define MagicStart magic_hari1000__MagicStart
+#define MagicUpdatePath magic_hari1000__MagicUpdatePath
+#define g_MagicDebris magic_hari1000__g_MagicDebris
+#define g_MagicPages magic_hari1000__g_MagicPages
+#define g_MagicPrimBuffer magic_hari1000__g_MagicPrimBuffer
+#define g_MagicPuff magic_hari1000__g_MagicPuff
+#define g_MagicPuffFrameCount magic_hari1000__g_MagicPuffFrameCount
+#define g_MagicPuffTexture magic_hari1000__g_MagicPuffTexture
+#define g_MagicTurn magic_hari1000__g_MagicTurn
+#define g_MagicUnusedLevel magic_hari1000__g_MagicUnusedLevel
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

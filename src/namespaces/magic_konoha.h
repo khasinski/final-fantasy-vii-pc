@@ -1,0 +1,11 @@
+// Names of magic_konoha that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_konoha__MagicDispatch
+#define MagicFlipPage magic_konoha__MagicFlipPage
+#define MagicStart magic_konoha__MagicStart
+#define MagicUpdateAttack magic_konoha__MagicUpdateAttack
+#define g_MagicPages magic_konoha__g_MagicPages
+#define g_MagicPrimBuffer magic_konoha__g_MagicPrimBuffer
+#define g_MagicTargets magic_konoha__g_MagicTargets
+#define g_MagicTexture magic_konoha__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

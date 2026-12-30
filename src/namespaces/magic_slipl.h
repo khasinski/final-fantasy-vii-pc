@@ -1,0 +1,16 @@
+// Names of magic_slipl that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_slipl__MagicDispatch
+#define MagicDrawSpark magic_slipl__MagicDrawSpark
+#define MagicDrawStar magic_slipl__MagicDrawStar
+#define MagicSelectPage magic_slipl__MagicSelectPage
+#define MagicStart magic_slipl__MagicStart
+#define MagicUpdateSparks magic_slipl__MagicUpdateSparks
+#define g_MagicPageTask magic_slipl__g_MagicPageTask
+#define g_MagicPages magic_slipl__g_MagicPages
+#define g_MagicPrimBuffer magic_slipl__g_MagicPrimBuffer
+#define g_MagicSpark magic_slipl__g_MagicSpark
+#define g_MagicSparkMatrix magic_slipl__g_MagicSparkMatrix
+#define g_MagicStar magic_slipl__g_MagicStar
+#define g_MagicTexture magic_slipl__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

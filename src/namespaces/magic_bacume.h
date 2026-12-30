@@ -1,0 +1,19 @@
+// Names of magic_bacume that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddTrail magic_bacume__MagicAddTrail
+#define MagicDispatch magic_bacume__MagicDispatch
+#define MagicDrawSpark magic_bacume__MagicDrawSpark
+#define MagicDrawTrail magic_bacume__MagicDrawTrail
+#define MagicFlipPage magic_bacume__MagicFlipPage
+#define MagicSpawnPath magic_bacume__MagicSpawnPath
+#define MagicStart magic_bacume__MagicStart
+#define MagicUpdatePath magic_bacume__MagicUpdatePath
+#define MagicUpdateStreak magic_bacume__MagicUpdateStreak
+#define g_MagicMouth magic_bacume__g_MagicMouth
+#define g_MagicMouthOffset magic_bacume__g_MagicMouthOffset
+#define g_MagicPages magic_bacume__g_MagicPages
+#define g_MagicPrimBuffer magic_bacume__g_MagicPrimBuffer
+#define g_MagicSpark magic_bacume__g_MagicSpark
+#define g_MagicTexture magic_bacume__g_MagicTexture
+#define g_MagicTrails magic_bacume__g_MagicTrails
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

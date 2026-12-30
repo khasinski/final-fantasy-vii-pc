@@ -1,0 +1,13 @@
+// Names of magic_hanmmer that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_hanmmer__MagicDispatch
+#define MagicDrawBurst magic_hanmmer__MagicDrawBurst
+#define MagicDrawHammer magic_hanmmer__MagicDrawHammer
+#define MagicSelectPage magic_hanmmer__MagicSelectPage
+#define MagicStart magic_hanmmer__MagicStart
+#define MagicUpdateBursts magic_hanmmer__MagicUpdateBursts
+#define g_MagicBurst magic_hanmmer__g_MagicBurst
+#define g_MagicPageTask magic_hanmmer__g_MagicPageTask
+#define g_MagicPages magic_hanmmer__g_MagicPages
+#define g_MagicPrimBuffer magic_hanmmer__g_MagicPrimBuffer
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

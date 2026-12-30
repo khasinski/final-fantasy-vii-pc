@@ -1,0 +1,19 @@
+// Names of magic_toboe that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_toboe__MagicDispatch
+#define MagicDrawCircle magic_toboe__MagicDrawCircle
+#define MagicDrawPulse magic_toboe__MagicDrawPulse
+#define MagicDrawRing magic_toboe__MagicDrawRing
+#define MagicFlipPage magic_toboe__MagicFlipPage
+#define MagicSpawnWaves magic_toboe__MagicSpawnWaves
+#define MagicStart magic_toboe__MagicStart
+#define MagicUpdateWaves magic_toboe__MagicUpdateWaves
+#define g_MagicCircle magic_toboe__g_MagicCircle
+#define g_MagicPages magic_toboe__g_MagicPages
+#define g_MagicPrimBuffer magic_toboe__g_MagicPrimBuffer
+#define g_MagicPulseModel magic_toboe__g_MagicPulseModel
+#define g_MagicPulseRotation magic_toboe__g_MagicPulseRotation
+#define g_MagicRing magic_toboe__g_MagicRing
+#define g_MagicRingRotation magic_toboe__g_MagicRingRotation
+#define g_MagicTexture magic_toboe__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

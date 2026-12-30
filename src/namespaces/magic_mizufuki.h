@@ -1,0 +1,21 @@
+// Names of magic_mizufuki that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_mizufuki__MagicDispatch
+#define MagicDrawDrop magic_mizufuki__MagicDrawDrop
+#define MagicDrawImpactExact magic_mizufuki__MagicDrawImpactExact
+#define MagicDrawJet magic_mizufuki__MagicDrawJet
+#define MagicDrawSplash magic_mizufuki__MagicDrawSplash
+#define MagicDrawSpray magic_mizufuki__MagicDrawSpray
+#define MagicFlipPage magic_mizufuki__MagicFlipPage
+#define MagicLaunch magic_mizufuki__MagicLaunch
+#define MagicStart magic_mizufuki__MagicStart
+#define g_MagicDrop magic_mizufuki__g_MagicDrop
+#define g_MagicImpactExact magic_mizufuki__g_MagicImpactExact
+#define g_MagicImpactExactFrameCount magic_mizufuki__g_MagicImpactExactFrameCount
+#define g_MagicJet magic_mizufuki__g_MagicJet
+#define g_MagicPages magic_mizufuki__g_MagicPages
+#define g_MagicPrimBuffer magic_mizufuki__g_MagicPrimBuffer
+#define g_MagicSplash magic_mizufuki__g_MagicSplash
+#define g_MagicTarget magic_mizufuki__g_MagicTarget
+#define g_MagicTexture magic_mizufuki__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

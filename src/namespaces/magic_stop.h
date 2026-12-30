@@ -1,0 +1,19 @@
+// Names of magic_stop that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_stop__MagicAttachTarget
+#define MagicDispatch magic_stop__MagicDispatch
+#define MagicDrawClockBody magic_stop__MagicDrawClockBody
+#define MagicDrawClockDial magic_stop__MagicDrawClockDial
+#define MagicDrawClockHand magic_stop__MagicDrawClockHand
+#define MagicSelectPage magic_stop__MagicSelectPage
+#define MagicStart magic_stop__MagicStart
+#define g_MagicClockBodyModel magic_stop__g_MagicClockBodyModel
+#define g_MagicClockDialModel magic_stop__g_MagicClockDialModel
+#define g_MagicClockHandModel magic_stop__g_MagicClockHandModel
+#define g_MagicClockTrailAngles magic_stop__g_MagicClockTrailAngles
+#define g_MagicClockTrailFades magic_stop__g_MagicClockTrailFades
+#define g_MagicPageTask magic_stop__g_MagicPageTask
+#define g_MagicPages magic_stop__g_MagicPages
+#define g_MagicPrimBuffer magic_stop__g_MagicPrimBuffer
+#define g_MagicTexture magic_stop__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

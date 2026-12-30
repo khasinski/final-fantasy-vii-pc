@@ -1,0 +1,18 @@
+// Names of magic_bioga1 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_bioga1__MagicDispatch
+#define MagicDrawBlob magic_bioga1__MagicDrawBlob
+#define MagicDrawSlime magic_bioga1__MagicDrawSlime
+#define MagicDrawSphere magic_bioga1__MagicDrawSphere
+#define MagicFlipPage magic_bioga1__MagicFlipPage
+#define MagicStart magic_bioga1__MagicStart
+#define g_MagicBlob magic_bioga1__g_MagicBlob
+#define g_MagicBlobMatrix magic_bioga1__g_MagicBlobMatrix
+#define g_MagicBlobModels magic_bioga1__g_MagicBlobModels
+#define g_MagicBlobShapes magic_bioga1__g_MagicBlobShapes
+#define g_MagicPage magic_bioga1__g_MagicPage
+#define g_MagicPrimBuffer magic_bioga1__g_MagicPrimBuffer
+#define g_MagicSlime magic_bioga1__g_MagicSlime
+#define g_MagicSphere magic_bioga1__g_MagicSphere
+#define g_MagicTexture magic_bioga1__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

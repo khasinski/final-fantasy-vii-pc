@@ -1,0 +1,25 @@
+// Names of magic_dejon that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_dejon__MagicDispatch
+#define MagicDrawGround magic_dejon__MagicDrawGround
+#define MagicDrawPillar magic_dejon__MagicDrawPillar
+#define MagicDrawSparkle magic_dejon__MagicDrawSparkle
+#define MagicFlipPage magic_dejon__MagicFlipPage
+#define MagicStart magic_dejon__MagicStart
+#define MagicUpdateAttack magic_dejon__MagicUpdateAttack
+#define MagicUpdateDying magic_dejon__MagicUpdateDying
+#define g_MagicCenter magic_dejon__g_MagicCenter
+#define g_MagicGround magic_dejon__g_MagicGround
+#define g_MagicGroundGlow magic_dejon__g_MagicGroundGlow
+#define g_MagicGroundMatrix magic_dejon__g_MagicGroundMatrix
+#define g_MagicPages magic_dejon__g_MagicPages
+#define g_MagicPaletteRect magic_dejon__g_MagicPaletteRect
+#define g_MagicPalettes magic_dejon__g_MagicPalettes
+#define g_MagicPillar magic_dejon__g_MagicPillar
+#define g_MagicPillarRotation magic_dejon__g_MagicPillarRotation
+#define g_MagicPillarSize magic_dejon__g_MagicPillarSize
+#define g_MagicPrimBuffer magic_dejon__g_MagicPrimBuffer
+#define g_MagicSparkle magic_dejon__g_MagicSparkle
+#define g_MagicTargetMask magic_dejon__g_MagicTargetMask
+#define g_MagicTexture magic_dejon__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,15 @@
+// Names of magic_lunatic that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_lunatic__MagicBeginAnimation
+#define MagicDispatch magic_lunatic__MagicDispatch
+#define MagicSelectPage magic_lunatic__MagicSelectPage
+#define MagicStart magic_lunatic__MagicStart
+#define g_MagicCaster magic_lunatic__g_MagicCaster
+#define g_MagicEntryData magic_lunatic__g_MagicEntryData
+#define g_MagicFirstTarget magic_lunatic__g_MagicFirstTarget
+#define g_MagicPageTask magic_lunatic__g_MagicPageTask
+#define g_MagicPages magic_lunatic__g_MagicPages
+#define g_MagicPrimBuffer magic_lunatic__g_MagicPrimBuffer
+#define g_MagicTargetMask magic_lunatic__g_MagicTargetMask
+#define g_MagicTexture magic_lunatic__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

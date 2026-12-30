@@ -1,0 +1,19 @@
+// Names of magic_fubuki that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_fubuki__MagicDispatch
+#define MagicDrawBattleImpact magic_fubuki__MagicDrawBattleImpact
+#define MagicDrawCrystal magic_fubuki__MagicDrawCrystal
+#define MagicDrawFog magic_fubuki__MagicDrawFog
+#define MagicDrawSnow magic_fubuki__MagicDrawSnow
+#define MagicFlipPage magic_fubuki__MagicFlipPage
+#define MagicStart magic_fubuki__MagicStart
+#define g_MagicBattleImpact magic_fubuki__g_MagicBattleImpact
+#define g_MagicBattleImpactFrameCount magic_fubuki__g_MagicBattleImpactFrameCount
+#define g_MagicCone magic_fubuki__g_MagicCone
+#define g_MagicConeAngles magic_fubuki__g_MagicConeAngles
+#define g_MagicCrystal magic_fubuki__g_MagicCrystal
+#define g_MagicFog magic_fubuki__g_MagicFog
+#define g_MagicPages magic_fubuki__g_MagicPages
+#define g_MagicPrimBuffer magic_fubuki__g_MagicPrimBuffer
+#define g_MagicTexture magic_fubuki__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

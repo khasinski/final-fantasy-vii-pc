@@ -1,0 +1,24 @@
+// Names of magic_lasboss3 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_lasboss3__MagicDispatch
+#define MagicEaseCamera magic_lasboss3__MagicEaseCamera
+#define MagicFlipPage magic_lasboss3__MagicFlipPage
+#define MagicGetTargetCenter magic_lasboss3__MagicGetTargetCenter
+#define MagicRandomOffset magic_lasboss3__MagicRandomOffset
+#define MagicReadScriptValue magic_lasboss3__MagicReadScriptValue
+#define MagicSetViewTransform magic_lasboss3__MagicSetViewTransform
+#define MagicSpawnCamera magic_lasboss3__MagicSpawnCamera
+#define MagicStart magic_lasboss3__MagicStart
+#define MagicUpdateCamera magic_lasboss3__MagicUpdateCamera
+#define g_MagicCameraMatrix magic_lasboss3__g_MagicCameraMatrix
+#define g_MagicCameraRotation magic_lasboss3__g_MagicCameraRotation
+#define g_MagicCameraScript magic_lasboss3__g_MagicCameraScript
+#define g_MagicCameraVars magic_lasboss3__g_MagicCameraVars
+#define g_MagicCaster magic_lasboss3__g_MagicCaster
+#define g_MagicEye magic_lasboss3__g_MagicEye
+#define g_MagicOther magic_lasboss3__g_MagicOther
+#define g_MagicPath magic_lasboss3__g_MagicPath
+#define g_MagicPrimBuffer magic_lasboss3__g_MagicPrimBuffer
+#define g_MagicTarget magic_lasboss3__g_MagicTarget
+#define g_MagicTargets magic_lasboss3__g_MagicTargets
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

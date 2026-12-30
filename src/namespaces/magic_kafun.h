@@ -1,0 +1,26 @@
+// Names of magic_kafun that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddSpark magic_kafun__MagicAddSpark
+#define MagicAttachTarget magic_kafun__MagicAttachTarget
+#define MagicDrawBeam magic_kafun__MagicDrawBeam
+#define MagicDrawImpact magic_kafun__MagicDrawImpact
+#define MagicDrawMist magic_kafun__MagicDrawMist
+#define MagicDrawSparks magic_kafun__MagicDrawSparks
+#define MagicFlipPage magic_kafun__MagicFlipPage
+#define MagicStart magic_kafun__MagicStart
+#define MagicStartAlternate magic_kafun__MagicStartAlternate
+#define MagicUpdateAttack magic_kafun__MagicUpdateAttack
+#define MagicUpdateSparks magic_kafun__MagicUpdateSparks
+#define g_MagicBeam magic_kafun__g_MagicBeam
+#define g_MagicBeamLevel magic_kafun__g_MagicBeamLevel
+#define g_MagicBeamScale magic_kafun__g_MagicBeamScale
+#define g_MagicIdentity magic_kafun__g_MagicIdentity
+#define g_MagicImpact magic_kafun__g_MagicImpact
+#define g_MagicImpactFrameCount magic_kafun__g_MagicImpactFrameCount
+#define g_MagicMist magic_kafun__g_MagicMist
+#define g_MagicPages magic_kafun__g_MagicPages
+#define g_MagicPrimBuffer magic_kafun__g_MagicPrimBuffer
+#define g_MagicSourcePart magic_kafun__g_MagicSourcePart
+#define g_MagicSparks magic_kafun__g_MagicSparks
+#define g_MagicTexture magic_kafun__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,9 @@
+// Names of magic_wall that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_wall__MagicDispatch
+#define MagicDrawBarrier magic_wall__MagicDrawBarrier
+#define MagicFlipPage magic_wall__MagicFlipPage
+#define MagicStart magic_wall__MagicStart
+#define g_MagicPages magic_wall__g_MagicPages
+#define g_MagicPrimBuffer magic_wall__g_MagicPrimBuffer
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

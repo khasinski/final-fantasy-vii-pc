@@ -1,0 +1,22 @@
+// Names of magic_climb that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_climb__MagicDispatch
+#define MagicDrawFlash magic_climb__MagicDrawFlash
+#define MagicDrawTrail magic_climb__MagicDrawTrail
+#define MagicExtendLine magic_climb__MagicExtendLine
+#define MagicFlipPage magic_climb__MagicFlipPage
+#define MagicStart magic_climb__MagicStart
+#define MagicUpdateAttack magic_climb__MagicUpdateAttack
+#define MagicUpdateTrail magic_climb__MagicUpdateTrail
+#define g_MagicCaster magic_climb__g_MagicCaster
+#define g_MagicEntryData magic_climb__g_MagicEntryData
+#define g_MagicFlash magic_climb__g_MagicFlash
+#define g_MagicFlashFrames magic_climb__g_MagicFlashFrames
+#define g_MagicFlashWork magic_climb__g_MagicFlashWork
+#define g_MagicPages magic_climb__g_MagicPages
+#define g_MagicPrimBuffer magic_climb__g_MagicPrimBuffer
+#define g_MagicTargets magic_climb__g_MagicTargets
+#define g_MagicTexture magic_climb__g_MagicTexture
+#define g_MagicTrail magic_climb__g_MagicTrail
+#define g_MagicTrailWork magic_climb__g_MagicTrailWork
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,26 @@
+// Names of magic_jammer2 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_jammer2__MagicDispatch
+#define MagicDrawPuff magic_jammer2__MagicDrawPuff
+#define MagicDrawPulse magic_jammer2__MagicDrawPulse
+#define MagicDrawRing magic_jammer2__MagicDrawRing
+#define MagicDrawScreenWave magic_jammer2__MagicDrawScreenWave
+#define MagicFlipPage magic_jammer2__MagicFlipPage
+#define MagicStart magic_jammer2__MagicStart
+#define MagicUpdateAttack magic_jammer2__MagicUpdateAttack
+#define g_MagicOffsetX magic_jammer2__g_MagicOffsetX
+#define g_MagicOffsetY magic_jammer2__g_MagicOffsetY
+#define g_MagicPages magic_jammer2__g_MagicPages
+#define g_MagicPrimBuffer magic_jammer2__g_MagicPrimBuffer
+#define g_MagicPuff magic_jammer2__g_MagicPuff
+#define g_MagicPuffAnims magic_jammer2__g_MagicPuffAnims
+#define g_MagicPulseModel magic_jammer2__g_MagicPulseModel
+#define g_MagicPulseRotation magic_jammer2__g_MagicPulseRotation
+#define g_MagicRing magic_jammer2__g_MagicRing
+#define g_MagicRingFrames magic_jammer2__g_MagicRingFrames
+#define g_MagicTargets magic_jammer2__g_MagicTargets
+#define g_MagicTexture magic_jammer2__g_MagicTexture
+#define g_MagicWave magic_jammer2__g_MagicWave
+#define g_MagicWaveLevel magic_jammer2__g_MagicWaveLevel
+#define g_MagicWaveScale magic_jammer2__g_MagicWaveScale
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

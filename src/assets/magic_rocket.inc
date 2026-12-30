@@ -1,0 +1,10 @@
+// Data that magic_rocket takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x01800, g_MagicTexture)
+DISC_ASSET(0x21940, g_RocketMissileModel)
+DISC_ASSET(0x22024, g_MagicExplosionFromModel)
+DISC_ASSET(0x23DC8, g_MagicExplosionToModel)
+DISC_ASSET(0x25B6C, g_MagicExplosionModel)
+DISC_ASSET(0x27910, g_MagicExplosionCrownModel)
+DISC_ASSET(0x27A54, g_MagicExplosionDiscModel)
+DISC_ASSET(0x27C28, g_RocketBlastModel)
+DISC_ASSET(0x28180, g_MagicDustFrames)

@@ -1,0 +1,20 @@
+// Names of magic_search that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDrawImpact magic_search__MagicDrawImpact
+#define MagicDrawSight magic_search__MagicDrawSight
+#define MagicFlipPage magic_search__MagicFlipPage
+#define MagicSetScaledMatrix magic_search__MagicSetScaledMatrix
+#define MagicStart magic_search__MagicStart
+#define MagicUpdateSight magic_search__MagicUpdateSight
+#define g_MagicBeam magic_search__g_MagicBeam
+#define g_MagicBeamBasis magic_search__g_MagicBeamBasis
+#define g_MagicBeamLevel magic_search__g_MagicBeamLevel
+#define g_MagicBeamModel magic_search__g_MagicBeamModel
+#define g_MagicBeamOddModel magic_search__g_MagicBeamOddModel
+#define g_MagicDirection magic_search__g_MagicDirection
+#define g_MagicImpact magic_search__g_MagicImpact
+#define g_MagicImpactFrameCount magic_search__g_MagicImpactFrameCount
+#define g_MagicPages magic_search__g_MagicPages
+#define g_MagicPrimBuffer magic_search__g_MagicPrimBuffer
+#define g_MagicTexture magic_search__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

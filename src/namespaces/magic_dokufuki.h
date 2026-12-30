@@ -1,0 +1,18 @@
+// Names of magic_dokufuki that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDrawCloud magic_dokufuki__MagicDrawCloud
+#define MagicDrawPuff magic_dokufuki__MagicDrawPuff
+#define MagicFlipPage magic_dokufuki__MagicFlipPage
+#define MagicSpawnPath magic_dokufuki__MagicSpawnPath
+#define MagicStart magic_dokufuki__MagicStart
+#define MagicUpdateBreath magic_dokufuki__MagicUpdateBreath
+#define MagicUpdatePath magic_dokufuki__MagicUpdatePath
+#define g_MagicCloud magic_dokufuki__g_MagicCloud
+#define g_MagicCloudAnimations magic_dokufuki__g_MagicCloudAnimations
+#define g_MagicPages magic_dokufuki__g_MagicPages
+#define g_MagicPrimBuffer magic_dokufuki__g_MagicPrimBuffer
+#define g_MagicPuff magic_dokufuki__g_MagicPuff
+#define g_MagicPuffAnimation magic_dokufuki__g_MagicPuffAnimation
+#define g_MagicSourcePart magic_dokufuki__g_MagicSourcePart
+#define g_MagicTexture magic_dokufuki__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

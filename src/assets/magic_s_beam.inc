@@ -1,0 +1,10 @@
+// Data that magic_s_beam takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x02308, g_MagicTexture)
+DISC_ASSET(0x12408, g_SBeamCornerModel)
+DISC_ASSET(0x12448, g_SBeamBeamModel)
+DISC_ASSET(0x1284C, g_MagicCoreMesh2)
+DISC_ASSET(0x12B70, g_SBeamRingModel)
+DISC_ASSET(0x12F1C, g_MagicCoreMesh1)
+DISC_ASSET(0x13288, g_MagicCoreMesh0)
+DISC_ASSET(0x13694, g_SBeamFlashModel)
+DISC_ASSET(0x13740, g_MagicEntryData)

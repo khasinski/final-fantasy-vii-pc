@@ -1,0 +1,12 @@
+// magic_minimam: written by tools/port/gen_overlays.py.
+OVERLAY(magic_minimam, 0x801B0000, 0x1D698, 0x69D003D6)
+ENTRY(0x801B0000, MagicSelectPage)
+ENTRY(0x801B0054, MagicDispatch)
+ENTRY(0x801B0074, MagicDrawPuffs)
+DISC_ASSET(0x005B8, g_MagicTexture, 0x4040)
+STATE(g_MagicNextPuff, 0x4)
+STATE(g_MagicPageTask, 0x8)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicPuffs, 0xDE0)
+STATE(g_MagicTexture, 0x4040)

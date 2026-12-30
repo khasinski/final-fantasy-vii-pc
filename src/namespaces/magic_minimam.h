@@ -1,0 +1,16 @@
+// Names of magic_minimam that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_minimam__MagicDispatch
+#define MagicDrawPuffs magic_minimam__MagicDrawPuffs
+#define MagicSelectPage magic_minimam__MagicSelectPage
+#define MagicSpawnSmoke magic_minimam__MagicSpawnSmoke
+#define MagicStart magic_minimam__MagicStart
+#define MagicUpdateSmoke magic_minimam__MagicUpdateSmoke
+#define g_MagicNextPuff magic_minimam__g_MagicNextPuff
+#define g_MagicPageTask magic_minimam__g_MagicPageTask
+#define g_MagicPages magic_minimam__g_MagicPages
+#define g_MagicPrimBuffer magic_minimam__g_MagicPrimBuffer
+#define g_MagicPuff magic_minimam__g_MagicPuff
+#define g_MagicPuffs magic_minimam__g_MagicPuffs
+#define g_MagicTexture magic_minimam__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

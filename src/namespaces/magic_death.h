@@ -1,0 +1,22 @@
+// Names of magic_death that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddWorldLine magic_death__MagicAddWorldLine
+#define MagicBeginAnimation magic_death__MagicBeginAnimation
+#define MagicDispatch magic_death__MagicDispatch
+#define MagicGetBonePoint magic_death__MagicGetBonePoint
+#define MagicGetRotationAxis magic_death__MagicGetRotationAxis
+#define MagicProjectOntoPlane magic_death__MagicProjectOntoPlane
+#define MagicRotateAboutAxis magic_death__MagicRotateAboutAxis
+#define MagicSelectPage magic_death__MagicSelectPage
+#define MagicStart magic_death__MagicStart
+#define MagicUpdateDeath magic_death__MagicUpdateDeath
+#define MagicVerticalDistance magic_death__MagicVerticalDistance
+#define g_MagicCaster magic_death__g_MagicCaster
+#define g_MagicEntryData magic_death__g_MagicEntryData
+#define g_MagicPageTask magic_death__g_MagicPageTask
+#define g_MagicPages magic_death__g_MagicPages
+#define g_MagicPrimBuffer magic_death__g_MagicPrimBuffer
+#define g_MagicPuffs magic_death__g_MagicPuffs
+#define g_MagicTargets magic_death__g_MagicTargets
+#define g_MagicTexture magic_death__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

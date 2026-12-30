@@ -1,0 +1,12 @@
+// Names of chocobo that other modules have too. Written by tools/port/namespaces.py.
+#define KawaiAddColorToModel chocobo__KawaiAddColorToModel
+#define KawaiAddColorToPart chocobo__KawaiAddColorToPart
+#define KawaiBuildBoneMatrices chocobo__KawaiBuildBoneMatrices
+#define KawaiCreatePartPackets chocobo__KawaiCreatePartPackets
+#define KawaiDrawModel chocobo__KawaiDrawModel
+#define KawaiDrawPart chocobo__KawaiDrawPart
+#define KawaiInitModel chocobo__KawaiInitModel
+#define KawaiScaleAnimationTranslations chocobo__KawaiScaleAnimationTranslations
+#define KawaiScaleModel chocobo__KawaiScaleModel
+#define KawaiScaleVertices chocobo__KawaiScaleVertices
+#define g_KawaiBufferIndex chocobo__g_KawaiBufferIndex

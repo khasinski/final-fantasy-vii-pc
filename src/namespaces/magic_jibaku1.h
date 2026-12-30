@@ -1,0 +1,12 @@
+// Names of magic_jibaku1 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDrawImpact magic_jibaku1__MagicDrawImpact
+#define MagicFlipPage magic_jibaku1__MagicFlipPage
+#define MagicStart magic_jibaku1__MagicStart
+#define MagicUpdateBlast magic_jibaku1__MagicUpdateBlast
+#define g_MagicImpact magic_jibaku1__g_MagicImpact
+#define g_MagicImpactFrameCount magic_jibaku1__g_MagicImpactFrameCount
+#define g_MagicPages magic_jibaku1__g_MagicPages
+#define g_MagicPrimBuffer magic_jibaku1__g_MagicPrimBuffer
+#define g_MagicTexture magic_jibaku1__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

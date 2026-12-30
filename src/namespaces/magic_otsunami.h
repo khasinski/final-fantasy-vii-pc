@@ -1,0 +1,21 @@
+// Names of magic_otsunami that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_otsunami__MagicDispatch
+#define MagicDrawSequence magic_otsunami__MagicDrawSequence
+#define MagicDrawWave magic_otsunami__MagicDrawWave
+#define MagicFlipPage magic_otsunami__MagicFlipPage
+#define MagicMirrorTexels magic_otsunami__MagicMirrorTexels
+#define MagicStart magic_otsunami__MagicStart
+#define MagicUpdateWave magic_otsunami__MagicUpdateWave
+#define MagicWaveHeight magic_otsunami__MagicWaveHeight
+#define g_MagicAnimations magic_otsunami__g_MagicAnimations
+#define g_MagicPages magic_otsunami__g_MagicPages
+#define g_MagicPrimBuffer magic_otsunami__g_MagicPrimBuffer
+#define g_MagicSequence magic_otsunami__g_MagicSequence
+#define g_MagicSineTable magic_otsunami__g_MagicSineTable
+#define g_MagicTargets magic_otsunami__g_MagicTargets
+#define g_MagicTexture magic_otsunami__g_MagicTexture
+#define g_MagicWaveDirection magic_otsunami__g_MagicWaveDirection
+#define g_MagicWaveLevel magic_otsunami__g_MagicWaveLevel
+#define g_MagicWaveSpeed magic_otsunami__g_MagicWaveSpeed
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

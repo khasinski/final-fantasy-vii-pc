@@ -1,0 +1,21 @@
+// Names of magic_lgirl that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_lgirl__MagicBeginAnimation
+#define MagicDispatch magic_lgirl__MagicDispatch
+#define MagicDrawHeart magic_lgirl__MagicDrawHeart
+#define MagicSelectPage magic_lgirl__MagicSelectPage
+#define MagicStart magic_lgirl__MagicStart
+#define MagicTrailPush magic_lgirl__MagicTrailPush
+#define MagicUpdateAttack magic_lgirl__MagicUpdateAttack
+#define g_MagicCaster magic_lgirl__g_MagicCaster
+#define g_MagicHeart magic_lgirl__g_MagicHeart
+#define g_MagicPageTask magic_lgirl__g_MagicPageTask
+#define g_MagicPages magic_lgirl__g_MagicPages
+#define g_MagicPicture magic_lgirl__g_MagicPicture
+#define g_MagicPrimBuffer magic_lgirl__g_MagicPrimBuffer
+#define g_MagicSourcePos magic_lgirl__g_MagicSourcePos
+#define g_MagicTargets magic_lgirl__g_MagicTargets
+#define g_MagicTexture magic_lgirl__g_MagicTexture
+#define g_MagicTrailPoints magic_lgirl__g_MagicTrailPoints
+#define g_MagicTrails magic_lgirl__g_MagicTrails
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,11 @@
+// Data that magic_napalm takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x018F0, g_MagicTexture)
+DISC_ASSET(0x21A30, g_NapalmMissileModel)
+DISC_ASSET(0x22114, g_MagicExplosionFromModel)
+DISC_ASSET(0x23EB8, g_MagicExplosionToModel)
+DISC_ASSET(0x25C5C, g_MagicExplosionModel)
+DISC_ASSET(0x27A00, g_MagicExplosionCrownModel)
+DISC_ASSET(0x27B44, g_MagicExplosionDiscModel)
+DISC_ASSET(0x27D18, g_NapalmUnusedBurstModel)
+DISC_ASSET(0x2808C, g_NapalmBlastModel)
+DISC_ASSET(0x285E4, g_MagicDustFrames)

@@ -1,0 +1,18 @@
+// Names of magic_hikari that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachLight magic_hikari__MagicAttachLight
+#define MagicDrawImpact magic_hikari__MagicDrawImpact
+#define MagicDrawImpactExact magic_hikari__MagicDrawImpactExact
+#define MagicFlipPage magic_hikari__MagicFlipPage
+#define MagicStart magic_hikari__MagicStart
+#define MagicUpdateLight magic_hikari__MagicUpdateLight
+#define g_MagicImpact magic_hikari__g_MagicImpact
+#define g_MagicImpactExact magic_hikari__g_MagicImpactExact
+#define g_MagicImpactExactFrameCount magic_hikari__g_MagicImpactExactFrameCount
+#define g_MagicImpactFrameCount magic_hikari__g_MagicImpactFrameCount
+#define g_MagicImpactTexture magic_hikari__g_MagicImpactTexture
+#define g_MagicPages magic_hikari__g_MagicPages
+#define g_MagicPrimBuffer magic_hikari__g_MagicPrimBuffer
+#define g_MagicSavedModelFlags magic_hikari__g_MagicSavedModelFlags
+#define g_MagicTexture magic_hikari__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

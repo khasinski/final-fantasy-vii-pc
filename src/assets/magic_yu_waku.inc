@@ -1,0 +1,11 @@
+// Data that magic_yu_waku takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x00E74, g_MagicTexture)
+DISC_ASSET(0x1CF74, g_MagicHeartGlowSphere)
+DISC_ASSET(0x1D518, g_YuWakuHeartModel)
+DISC_ASSET(0x1DBAC, g_YuWakuHeartModel2)
+DISC_ASSET(0x1E240, g_YuWakuHeartModel3)
+DISC_ASSET(0x1E8D4, g_YuWakuHeartModel4)
+DISC_ASSET(0x1EF68, g_YuWakuHeartModel5)
+DISC_ASSET(0x1F5FC, g_YuWakuHeartModel6)
+DISC_ASSET(0x1FC90, g_YuWakuHeartModel7)
+DISC_ASSET(0x20588, g_MagicBubbleFrameCount)

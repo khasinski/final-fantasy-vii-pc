@@ -1,0 +1,11 @@
+// magic_threat: written by tools/port/gen_overlays.py.
+OVERLAY(magic_threat, 0x801B0000, 0x8554, 0x0E357372)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicDrawSprite)
+ENTRY(0x801B0364, MagicStart)
+DISC_ASSET(0x00410, g_MagicTexture, 0x8040)
+DISC_ASSET(0x08454, g_MagicSpriteFrames, 0x4)
+STATE(g_MagicPages, 0x60000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicSpriteFrames, 0x4)
+STATE(g_MagicTexture, 0x8040)

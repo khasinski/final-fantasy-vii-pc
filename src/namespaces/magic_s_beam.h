@@ -1,0 +1,22 @@
+// Names of magic_s_beam that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_s_beam__MagicDispatch
+#define MagicDrawBeamRing magic_s_beam__MagicDrawBeamRing
+#define MagicFlipPage magic_s_beam__MagicFlipPage
+#define MagicStart magic_s_beam__MagicStart
+#define g_MagicBeamModel magic_s_beam__g_MagicBeamModel
+#define g_MagicCoreModel magic_s_beam__g_MagicCoreModel
+#define g_MagicCornerModel magic_s_beam__g_MagicCornerModel
+#define g_MagicDebrisDesc magic_s_beam__g_MagicDebrisDesc
+#define g_MagicEntryData magic_s_beam__g_MagicEntryData
+#define g_MagicFlashMat magic_s_beam__g_MagicFlashMat
+#define g_MagicFlashModel magic_s_beam__g_MagicFlashModel
+#define g_MagicFlashWork magic_s_beam__g_MagicFlashWork
+#define g_MagicPages magic_s_beam__g_MagicPages
+#define g_MagicPrimBuffer magic_s_beam__g_MagicPrimBuffer
+#define g_MagicRingMat magic_s_beam__g_MagicRingMat
+#define g_MagicRingModel magic_s_beam__g_MagicRingModel
+#define g_MagicTargetCenter magic_s_beam__g_MagicTargetCenter
+#define g_MagicTargetMask magic_s_beam__g_MagicTargetMask
+#define g_MagicTexture magic_s_beam__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

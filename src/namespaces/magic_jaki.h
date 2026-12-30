@@ -1,0 +1,25 @@
+// Names of magic_jaki that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddParticle magic_jaki__MagicAddParticle
+#define MagicAttachTarget magic_jaki__MagicAttachTarget
+#define MagicClearParticles magic_jaki__MagicClearParticles
+#define MagicDispatch magic_jaki__MagicDispatch
+#define MagicDrawSpark magic_jaki__MagicDrawSpark
+#define MagicDrawStreak magic_jaki__MagicDrawStreak
+#define MagicFlipPage magic_jaki__MagicFlipPage
+#define MagicStart magic_jaki__MagicStart
+#define MagicUpdateParticles magic_jaki__MagicUpdateParticles
+#define MagicUpdateTarget magic_jaki__MagicUpdateTarget
+#define g_MagicEntryData magic_jaki__g_MagicEntryData
+#define g_MagicMatrices magic_jaki__g_MagicMatrices
+#define g_MagicNextMatrix magic_jaki__g_MagicNextMatrix
+#define g_MagicPages magic_jaki__g_MagicPages
+#define g_MagicParticleTasks magic_jaki__g_MagicParticleTasks
+#define g_MagicParticles magic_jaki__g_MagicParticles
+#define g_MagicPrimBuffer magic_jaki__g_MagicPrimBuffer
+#define g_MagicSpark magic_jaki__g_MagicSpark
+#define g_MagicSparkCount magic_jaki__g_MagicSparkCount
+#define g_MagicStreak magic_jaki__g_MagicStreak
+#define g_MagicTargets magic_jaki__g_MagicTargets
+#define g_MagicTexture magic_jaki__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

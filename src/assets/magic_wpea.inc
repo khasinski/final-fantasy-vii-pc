@@ -1,0 +1,12 @@
+// Data that magic_wpea takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x01438, g_MagicWeaponResource00)
+DISC_ASSET(0x019FC, g_MagicWeaponResource01)
+DISC_ASSET(0x02310, g_MagicWeaponResource02)
+DISC_ASSET(0x02A74, g_MagicWeaponResource03)
+DISC_ASSET(0x03308, g_MagicWeaponResource04)
+DISC_ASSET(0x03C04, g_MagicWeaponResource05)
+DISC_ASSET(0x04458, g_MagicWeaponResource06)
+DISC_ASSET(0x04E1C, g_MagicWeaponResource07)
+DISC_ASSET(0x058CC, g_MagicWeaponResource08)
+DISC_ASSET(0x06310, g_MagicWeaponResource09)
+DISC_ASSET(0x06D8C, g_MagicWeaponResource10)

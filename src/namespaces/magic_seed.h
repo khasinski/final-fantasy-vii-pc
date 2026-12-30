@@ -1,0 +1,13 @@
+// Names of magic_seed that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDrawPuff magic_seed__MagicDrawPuff
+#define MagicFlipPage magic_seed__MagicFlipPage
+#define MagicSpawnPath magic_seed__MagicSpawnPath
+#define MagicStart magic_seed__MagicStart
+#define MagicUpdatePath magic_seed__MagicUpdatePath
+#define g_MagicPages magic_seed__g_MagicPages
+#define g_MagicPrimBuffer magic_seed__g_MagicPrimBuffer
+#define g_MagicPuff magic_seed__g_MagicPuff
+#define g_MagicPuffFrameCount magic_seed__g_MagicPuffFrameCount
+#define g_MagicPuffTexture magic_seed__g_MagicPuffTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,21 @@
+// Names of magic_dethper that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddShards magic_dethper__MagicAddShards
+#define MagicDispatch magic_dethper__MagicDispatch
+#define MagicDrawCrystal magic_dethper__MagicDrawCrystal
+#define MagicDrawLight magic_dethper__MagicDrawLight
+#define MagicGetRotationAxis magic_dethper__MagicGetRotationAxis
+#define MagicProjectOntoPlane magic_dethper__MagicProjectOntoPlane
+#define MagicRotateAboutAxis magic_dethper__MagicRotateAboutAxis
+#define MagicSelectPage magic_dethper__MagicSelectPage
+#define MagicStart magic_dethper__MagicStart
+#define MagicVerticalDistance magic_dethper__MagicVerticalDistance
+#define g_MagicCornerModel magic_dethper__g_MagicCornerModel
+#define g_MagicCrystalModel magic_dethper__g_MagicCrystalModel
+#define g_MagicPageTask magic_dethper__g_MagicPageTask
+#define g_MagicPages magic_dethper__g_MagicPages
+#define g_MagicPrimBuffer magic_dethper__g_MagicPrimBuffer
+#define g_MagicShards magic_dethper__g_MagicShards
+#define g_MagicSineTable magic_dethper__g_MagicSineTable
+#define g_MagicTexture magic_dethper__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

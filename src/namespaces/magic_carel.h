@@ -1,0 +1,13 @@
+// Names of magic_carel that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_carel__MagicDispatch
+#define MagicDrawSparkle magic_carel__MagicDrawSparkle
+#define MagicFlipPage magic_carel__MagicFlipPage
+#define MagicUpdateMixedSparkles magic_carel__MagicUpdateMixedSparkles
+#define MagicUpdateSparkles magic_carel__MagicUpdateSparkles
+#define g_MagicPages magic_carel__g_MagicPages
+#define g_MagicPrimBuffer magic_carel__g_MagicPrimBuffer
+#define g_MagicSparkleCluts magic_carel__g_MagicSparkleCluts
+#define g_MagicSparkleColumns magic_carel__g_MagicSparkleColumns
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested
+#define MagicStart MagicStartEnemyAttack // two names of one address in the original

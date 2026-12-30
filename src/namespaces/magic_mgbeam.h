@@ -1,0 +1,25 @@
+// Names of magic_mgbeam that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_mgbeam__MagicAttachTarget
+#define MagicDispatch magic_mgbeam__MagicDispatch
+#define MagicDrawBolt magic_mgbeam__MagicDrawBolt
+#define MagicDrawMuzzle magic_mgbeam__MagicDrawMuzzle
+#define MagicDrawPuff magic_mgbeam__MagicDrawPuff
+#define MagicFlipPage magic_mgbeam__MagicFlipPage
+#define MagicStart magic_mgbeam__MagicStart
+#define MagicUpdatePath magic_mgbeam__MagicUpdatePath
+#define g_MagicBolt magic_mgbeam__g_MagicBolt
+#define g_MagicBoltAngles magic_mgbeam__g_MagicBoltAngles
+#define g_MagicBoltScale magic_mgbeam__g_MagicBoltScale
+#define g_MagicHeading magic_mgbeam__g_MagicHeading
+#define g_MagicMuzzle magic_mgbeam__g_MagicMuzzle
+#define g_MagicMuzzleAngles magic_mgbeam__g_MagicMuzzleAngles
+#define g_MagicMuzzleFrames magic_mgbeam__g_MagicMuzzleFrames
+#define g_MagicMuzzleScale magic_mgbeam__g_MagicMuzzleScale
+#define g_MagicPages magic_mgbeam__g_MagicPages
+#define g_MagicPrimBuffer magic_mgbeam__g_MagicPrimBuffer
+#define g_MagicPuff magic_mgbeam__g_MagicPuff
+#define g_MagicPuffFrameCount magic_mgbeam__g_MagicPuffFrameCount
+#define g_MagicPuffTexture magic_mgbeam__g_MagicPuffTexture
+#define g_MagicTexture magic_mgbeam__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

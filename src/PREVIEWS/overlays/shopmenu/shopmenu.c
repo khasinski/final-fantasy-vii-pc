@@ -1,0 +1,2217 @@
+//! PSYQ=3.3 CC1=2.7.2
+#include "menu/menu.h"
+
+#ifndef MENU_LOCALIZED
+#define SHOP_SELL_STEP 48
+#define SHOP_ITEM_NAME_X 48
+#define SHOP_ITEM_COUNT_X 142
+#define SHOP_ITEM_COLON_X 141
+#define SHOP_ITEM_ICON_X 30
+#define SHOP_OWNED_X 35
+#define SHOP_OWNED_DIGITS 8
+#endif
+
+#define SHOP_MASTER_PRICE_RATE 70 // a mastered materia sells for this many times its price
+#define SHOP_BUY_ROWS 5           // lines of the list of goods
+#define SHOP_SELL_ROWS 10         // lines of the lists of items and materia
+
+typedef enum {
+    SHOP_STATE_COMMAND,       // "Buy", "Sell" or "Exit"
+    SHOP_STATE_BUY,           // the list of goods
+    SHOP_STATE_SELL_ITEM,     // the item inventory
+    SHOP_STATE_SELL_MATERIA,  // the materia inventory
+    SHOP_STATE_BUY_QUANTITY,  // how many to buy
+    SHOP_STATE_SELL_QUANTITY, // how many to sell
+    SHOP_STATE_SELL,          // "Item" or "Materia"
+} ShopState;
+
+typedef enum {
+    SHOP_COMMAND_BUY,
+    SHOP_COMMAND_SELL,
+    SHOP_COMMAND_EXIT,
+    NUM_SHOP_COMMANDS,
+} ShopCommand;
+
+typedef enum {
+    SHOP_SELL_KIND_ITEM,
+    SHOP_SELL_KIND_MATERIA,
+    NUM_SHOP_SELL_KINDS,
+} ShopSellKind;
+
+typedef enum {
+    SHOP_ENTRY_ITEM,
+    SHOP_ENTRY_MATERIA,
+    SHOP_ENTRY_NONE,
+} ShopEntryType;
+
+typedef enum {
+    SHOP_GEAR_NONE,
+    SHOP_GEAR_WEAPON,
+    SHOP_GEAR_ARMOR,
+} ShopGearType;
+
+// Rows of g_ShopText.
+typedef enum {
+    SHOP_TEXT_COMMANDS,
+    SHOP_TEXT_GIL,
+    SHOP_TEXT_OWNED,
+    SHOP_TEXT_EQUIPPED,
+    SHOP_TEXT_TOTAL,
+    SHOP_TEXT_QUANTITY,
+    SHOP_TEXT_SELL_KIND,
+    SHOP_TEXT_GIL_AFTER,
+    SHOP_TEXT_MASTER_PRICE,
+    SHOP_TEXT_PRICE, // of a materia for sale, by its AP
+} ShopText;
+
+// What the shopkeeper says.
+typedef enum {
+    SHOP_MESSAGE_WELCOME,
+    SHOP_MESSAGE_BUY,
+    SHOP_MESSAGE_BUY_QUANTITY,
+    SHOP_MESSAGE_SELL,
+    SHOP_MESSAGE_SELL_QUANTITY,
+    // never shown
+    SHOP_MESSAGE_THANKS,
+    SHOP_MESSAGE_GOODBYE,
+    SHOP_MESSAGE_TOO_EXPENSIVE,
+} ShopMessage;
+
+// Rows of g_ShopTitles.
+typedef enum {
+    SHOP_TITLE_ITEM_UNUSED, // no shop has it
+    SHOP_TITLE_WEAPON,
+    SHOP_TITLE_ITEM,
+    SHOP_TITLE_MATERIA,
+    SHOP_TITLE_GENERAL,
+    SHOP_TITLE_VEGETABLE,
+    SHOP_TITLE_ACCESSORY,
+    SHOP_TITLE_TOOL,
+    SHOP_TITLE_HOTEL,
+} ShopTitle;
+
+typedef struct {
+    s16 type; // ShopEntryType
+    s32 id;
+} ShopEntry;
+
+typedef struct {
+    u8 title;      // ShopTitle
+    u8 messageSet; // index of g_ShopMessages, 0 in every shop
+    s16 count;
+    ShopEntry entries[10];
+} Shop;
+
+typedef struct {
+    u32 item[0x180];
+    u32 materia[129]; // by MateriaId, 1 = always sold for 1 gil; the last entry is never read
+} ShopPrices;
+
+#ifdef MENU_LOCALIZED
+#include "../../../retail/shopmenu/messages.inc"
+#else
+// Bug of the original without the last row (demo, JP): shop 32 has that title and shows what follows the
+// table, the first greeting.
+u8 g_ShopTitles[][20] = {
+    {0x6A, 0x6C, 0x64, 0x80, 0x56, 0xA2, 0x9C, 0x2D, 0xFF} /* "アイテムショップ" */,
+    {0xFA, 0x34, 0xFA, 0x67, 0xFB, 0x0F, 0xFF} /* "武器屋" */,
+    {0x6A, 0x6C, 0x64, 0x80, 0xFB, 0x0F, 0xFF} /* "アイテム屋" */,
+    {0x7C, 0x64, 0x88, 0x6A, 0xFB, 0x0F, 0xFF} /* "マテリア屋" */,
+    {0x95, 0x8F, 0x19, 0xFB, 0x0F, 0xFF} /* "よろず屋" */,
+    {0x91, 0x71, 0x91, 0xFF} /* "やおや" */,
+    {0x6A, 0x4E, 0x5A, 0x54, 0x88, 0xD0, 0xFB, 0x0F, 0xFF} /* "アクセサリー屋" */,
+    {0x27, 0x69, 0x0F, 0xFB, 0x0F, 0xFF} /* "どうぐ屋" */,
+#ifdef RETAIL_JP_INT
+    {0x48, 0x64, 0x8A, 0x56, 0xA2, 0x9C, 0x2D, 0xFF} /* "ホテルショップ" */,
+#endif
+};
+u8 g_ShopMessages[5][10][20] = {
+    {
+        {0x6D, 0x87, 0x9D, 0x57, 0x9F, 0x6D, 0x7D, 0x5B, 0xAE, 0xFF} /* "いらっしゃいませ！" */,
+        {0x73, 0x75, 0x9B, 0x4B, 0x6D, 0x7D, 0x59, 0x4B, 0xAF, 0xAE, 0xFF} /* "なにをかいますか？！" */,
+        {0x6D, 0x4F, 0x63, 0x4B, 0x6D, 0x7D, 0x59, 0x4B, 0xAF, 0xAE, 0xFF} /* "いくつかいますか？！" */,
+        {0x73, 0x75, 0x9B, 0x69, 0x89, 0x7D, 0x59, 0x4B, 0xAF, 0xAE, 0xFF} /* "なにをうりますか？！" */,
+        {0x6D, 0x4F, 0x63, 0x69, 0x89, 0x7D, 0x59, 0x4B, 0xAF, 0xAE, 0xFF} /* "いくつうりますか？！" */,
+        {0x7D, 0x6D, 0x27, 0x3F, 0x27, 0xD0, 0x85, 0xAE, 0xFF} /* "まいど　どーも！" */,
+        {0x6B, 0x89, 0x0B, 0x67, 0x69, 0x13, 0x15, 0x6D, 0x7D, 0x57, 0x5F, 0xAE, 0xFF} /* "ありがとうございました！" */,
+        {0x71, 0xFA, 0x99, 0x0B, 0xFB, 0xBA, 0x89, 0x7D, 0x5B, 0x99, 0x79, 0xAE, 0xFF} /* "お金が足りませんね！" */,
+        {0xFF} /* "" */,
+    },
+    {
+        {0x6D, 0x87, 0x9D, 0x57, 0x9F, 0x6D, 0x7D, 0x5B, 0xAE, 0xFF} /* "いらっしゃいませ！" */,
+        {0x73, 0x75, 0x49, 0x57, 0x6D, 0x79, 0x99, 0xAF, 0xAE, 0xFF} /* "なにほしいねん？！" */,
+        {0x6D, 0x4F, 0x63, 0x6D, 0x8B, 0x79, 0x99, 0xAF, 0xAE, 0xFF} /* "いくついるねん？！" */,
+        {0x73, 0x75, 0xFC, 0xA1, 0x9D, 0x65, 0x4F, 0x8D, 0x99, 0xAF, 0xAE, 0xFF} /* "なに売ってくれん？！" */,
+        {0x6D, 0x4F, 0x63, 0xFC, 0xA1, 0x8B, 0x79, 0x99, 0xAF, 0xAE, 0xFF} /* "いくつ売るねん？！" */,
+        {0x71, 0x71, 0x4D, 0x75, 0xAE, 0xFF} /* "おおきに！" */,
+        {0x7D, 0x5F, 0x4D, 0x65, 0x91, 0xAE, 0xFF} /* "またきてや！" */,
+        {0x75, 0xD0, 0x61, 0x9F, 0x99, 0xFB, 0xBA, 0x87, 0x47, 0x99, 0x25, 0xAE, 0xFF} /* "にーちゃん足らへんで！" */,
+        {0xFF} /* "" */,
+    },
+    {
+        {0x95, 0x4F, 0x4D, 0x5F, 0x73, 0xAE, 0xFF} /* "よくきたな！" */,
+        {0x55, 0x9D, 0x55, 0x67, 0x4D, 0x83, 0x65, 0x4F, 0x8D, 0xAF, 0xAE, 0xFF} /* "さっさときめてくれ？！" */,
+        {0x73, 0x99, 0x53, 0x4B, 0x69, 0x99, 0x1F, 0xAF, 0xAE, 0xFF} /* "なんこかうんだ？！" */,
+        {0x73, 0x75, 0xFC, 0xA1, 0x8F, 0x9D, 0x65, 0x99, 0x1F, 0xAF, 0xAE, 0xFF} /* "なに売ろってんだ？！" */,
+        {0x6D, 0x4F, 0x63, 0xFC, 0xA1, 0x8F, 0x9D, 0x65, 0x99, 0x1F, 0xAF, 0xAE, 0xFF} /* "いくつ売ろってんだ？！" */,
+        {0x6B, 0x99, 0x0B, 0x67, 0x95, 0xAE, 0xFF} /* "あんがとよ！" */,
+        {0x61, 0xA3, 0x4F, 0x61, 0xA3, 0x4F, 0x3D, 0xFC, 0xD0, 0xFA, 0x6F, 0x5B, 0x95, 0xAE, 0xFF} /* "ちょくちょく、顔出せよ！" */,
+        {0xFA, 0x99, 0xFA, 0x70, 0x9D, 0x65, 0x79, 0xD0, 0x17, 0x9F, 0x79, 0xD0, 0x4B, 0xAE, 0xFF} /* "金持ってねーじゃねーか！" */,
+        {0xFF} /* "" */,
+    },
+    {
+        {0x71, 0x6D, 0x25, 0x91, 0x59, 0xAE, 0xFF} /* "おいでやす！" */,
+        {0x73, 0x99, 0x75, 0x57, 0x73, 0x41, 0x89, 0x91, 0x59, 0xAF, 0xAE, 0xFF} /* "なんにしなはりやす？！" */,
+        {0x73, 0x99, 0x09, 0x6D, 0x89, 0x73, 0x41, 0x89, 0x7D, 0x59, 0xAF, 0xAE, 0xFF} /* "なんぼいりなはります？！" */,
+        {0x73, 0x75, 0xFC, 0xA1, 0x9D, 0x65, 0x71, 0x4F, 0x8D, 0x25, 0x91, 0x59, 0xAF, 0xAE, 0xFF} /* "なに売っておくれでやす？！" */,
+        {0x73, 0x99, 0x09, 0xFC, 0xA1, 0x9D, 0x65, 0x71, 0x4F, 0x8D, 0x25, 0x91, 0x59, 0xAF, 0xAE, 0xFF} /* "なんぼ売っておくれでやす？！" */,
+        {0x6B, 0x89, 0x0B, 0x67, 0x91, 0x59, 0xAE, 0xFF} /* "ありがとやす！" */,
+        {0x6B, 0x99, 0x17, 0xA3, 0x69, 0x3D, 0x13, 0x43, 0x6D, 0x4D, 0x75, 0xAE, 0xFF} /* "あんじょう、ごひいきに！" */,
+        {0x71, 0x6B, 0x57, 0x0B, 0x5F, 0x89, 0x7D, 0x47, 0x99, 0x73, 0xA5, 0xAE, 0xFF} /* "おあしがたりまへんなぁ！" */,
+        {0xFF} /* "" */,
+    },
+    {
+        {0x6D, 0x87, 0x9D, 0x57, 0x9F, 0x6D, 0x6A, 0x8A, 0xAE, 0xFF} /* "いらっしゃいアル！" */,
+        {0x73, 0x99, 0x75, 0x59, 0x8B, 0x6A, 0x8A, 0x4B, 0xAF, 0xAE, 0xFF} /* "なんにするアルか？！" */,
+        {0x6D, 0x4F, 0x63, 0xFD, 0x45, 0x69, 0x6A, 0x8A, 0x4B, 0xAF, 0xAE, 0xFF} /* "いくつ買うアルか？！" */,
+        {0x73, 0x75, 0xFC, 0xA1, 0x8B, 0x6A, 0x8A, 0x4B, 0xAF, 0xAE, 0xFF} /* "なに売るアルか？！" */,
+        {0x6D, 0x4F, 0x63, 0xFC, 0xA1, 0x8B, 0x6A, 0x8A, 0x4B, 0xAF, 0xAE, 0xFF} /* "いくつ売るアルか？！" */,
+        {0x6B, 0x89, 0x0B, 0x67, 0x69, 0x6A, 0x8A, 0xAE, 0xFF} /* "ありがとうアル！" */,
+        {0x7D, 0x5F, 0x4F, 0x8B, 0x95, 0x8F, 0x57, 0x6A, 0x8A, 0x79, 0xAE, 0xFF} /* "またくるよろしアルね！" */,
+        {0x71, 0xFA, 0x99, 0xFB, 0xBA, 0x89, 0x73, 0x6D, 0x6A, 0x8A, 0x95, 0xAE, 0xFF} /* "お金足りないアルよ！" */,
+        {0xFF} /* "" */,
+    },
+};
+#endif
+Shop g_Shops[80] = {
+    {SHOP_TITLE_WEAPON, 0, 3, {
+        {SHOP_ENTRY_ITEM, ITEM_IRON_BANGLE},
+        {SHOP_ENTRY_ITEM, ITEM_ASSAULT_GUN},
+        {SHOP_ENTRY_ITEM, ITEM_GRENADE},
+    }},
+    {SHOP_TITLE_ITEM, 0, 4, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ANTIDOTE},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 7, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ANTIDOTE},
+        {SHOP_ENTRY_MATERIA, MATERIA_FIRE},
+        {SHOP_ENTRY_MATERIA, MATERIA_ICE},
+        {SHOP_ENTRY_MATERIA, MATERIA_LIGHTNING},
+        {SHOP_ENTRY_MATERIA, MATERIA_RESTORE},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 2, {
+        {SHOP_ENTRY_ITEM, ITEM_TITAN_BANGLE},
+        {SHOP_ENTRY_ITEM, ITEM_GRENADE},
+    }},
+    {SHOP_TITLE_ITEM, 0, 4, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ANTIDOTE},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_MATERIA, 0, 4, {
+        {SHOP_ENTRY_MATERIA, MATERIA_FIRE},
+        {SHOP_ENTRY_MATERIA, MATERIA_ICE},
+        {SHOP_ENTRY_MATERIA, MATERIA_LIGHTNING},
+        {SHOP_ENTRY_MATERIA, MATERIA_RESTORE},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_MYTHRIL_ROD},
+        {SHOP_ENTRY_ITEM, ITEM_METAL_KNUCKLE},
+        {SHOP_ENTRY_ITEM, ITEM_ASSAULT_GUN},
+        {SHOP_ENTRY_ITEM, ITEM_TITAN_BANGLE},
+        {SHOP_ENTRY_ITEM, ITEM_MYTHRIL_ARMLET},
+    }},
+    {SHOP_TITLE_MATERIA, 0, 5, {
+        {SHOP_ENTRY_MATERIA, MATERIA_FIRE},
+        {SHOP_ENTRY_MATERIA, MATERIA_ICE},
+        {SHOP_ENTRY_MATERIA, MATERIA_LIGHTNING},
+        {SHOP_ENTRY_MATERIA, MATERIA_RESTORE},
+        {SHOP_ENTRY_MATERIA, MATERIA_COVER},
+    }},
+    {SHOP_TITLE_ITEM, 0, 9, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ANTIDOTE},
+        {SHOP_ENTRY_ITEM, ITEM_ECHOSCREEN},
+        {SHOP_ENTRY_ITEM, ITEM_EYEDROP},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_GENERAL, 0, 7, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ANTIDOTE},
+        {SHOP_ENTRY_ITEM, ITEM_GRENADE},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ANTIDOTE},
+        {SHOP_ENTRY_ITEM, ITEM_EYEDROP},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_MYTHRIL_SABER},
+        {SHOP_ENTRY_ITEM, ITEM_CANNON_BALL},
+        {SHOP_ENTRY_ITEM, ITEM_MYTHRIL_CLAW},
+        {SHOP_ENTRY_ITEM, ITEM_FULL_METAL_STAFF},
+        {SHOP_ENTRY_ITEM, ITEM_MYTHRIL_ARMLET},
+    }},
+    {SHOP_TITLE_ITEM, 0, 7, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ANTIDOTE},
+        {SHOP_ENTRY_ITEM, ITEM_EYEDROP},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_MATERIA, 0, 5, {
+        {SHOP_ENTRY_MATERIA, MATERIA_EARTH},
+        {SHOP_ENTRY_MATERIA, MATERIA_POISON},
+        {SHOP_ENTRY_MATERIA, MATERIA_STEAL},
+        {SHOP_ENTRY_MATERIA, MATERIA_SENSE},
+        {SHOP_ENTRY_MATERIA, MATERIA_HEAL},
+    }},
+    {SHOP_TITLE_VEGETABLE, 0, 6, {
+        {SHOP_ENTRY_ITEM, ITEM_MIMETT_GREENS},
+        {SHOP_ENTRY_ITEM, ITEM_CURIEL_GREENS},
+        {SHOP_ENTRY_ITEM, ITEM_PAHSANA_GREENS},
+        {SHOP_ENTRY_ITEM, ITEM_TANTAL_GREENS},
+        {SHOP_ENTRY_ITEM, ITEM_KRAKKA_GREENS},
+        {SHOP_ENTRY_ITEM, ITEM_GYSAHL_GREENS},
+    }},
+    {SHOP_TITLE_VEGETABLE, 0, 10, {
+        {SHOP_ENTRY_ITEM, ITEM_LASAN_NUT},
+        {SHOP_ENTRY_ITEM, ITEM_SARAHA_NUT},
+        {SHOP_ENTRY_ITEM, ITEM_LUCHILE_NUT},
+        {SHOP_ENTRY_ITEM, ITEM_PEPIO_NUT},
+        {SHOP_ENTRY_ITEM, ITEM_MIMETT_GREENS},
+        {SHOP_ENTRY_ITEM, ITEM_CURIEL_GREENS},
+        {SHOP_ENTRY_ITEM, ITEM_PAHSANA_GREENS},
+        {SHOP_ENTRY_ITEM, ITEM_TANTAL_GREENS},
+        {SHOP_ENTRY_ITEM, ITEM_KRAKKA_GREENS},
+        {SHOP_ENTRY_ITEM, ITEM_GYSAHL_GREENS},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_MATERIA, 0, 4, {
+        {SHOP_ENTRY_MATERIA, MATERIA_FIRE},
+        {SHOP_ENTRY_MATERIA, MATERIA_LIGHTNING},
+        {SHOP_ENTRY_MATERIA, MATERIA_ICE},
+        {SHOP_ENTRY_MATERIA, MATERIA_RESTORE},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_MYTHRIL_ARMLET},
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_GRENADE},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_MYTHRIL_SABER},
+        {SHOP_ENTRY_ITEM, ITEM_CANNON_BALL},
+        {SHOP_ENTRY_ITEM, ITEM_MYTHRIL_CLAW},
+        {SHOP_ENTRY_ITEM, ITEM_FULL_METAL_STAFF},
+        {SHOP_ENTRY_ITEM, ITEM_MYTHRIL_CLIP},
+    }},
+    {SHOP_TITLE_ITEM, 0, 9, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ANTIDOTE},
+        {SHOP_ENTRY_ITEM, ITEM_EYEDROP},
+        {SHOP_ENTRY_ITEM, ITEM_ECHOSCREEN},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_MATERIA, 0, 5, {
+        {SHOP_ENTRY_MATERIA, MATERIA_SENSE},
+        {SHOP_ENTRY_MATERIA, MATERIA_SEAL},
+        {SHOP_ENTRY_MATERIA, MATERIA_RESTORE},
+        {SHOP_ENTRY_MATERIA, MATERIA_HEAL},
+        {SHOP_ENTRY_MATERIA, MATERIA_REVIVE},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 6, {
+        {SHOP_ENTRY_ITEM, ITEM_HARDEDGE},
+        {SHOP_ENTRY_ITEM, ITEM_GRAND_GLOVE},
+        {SHOP_ENTRY_ITEM, ITEM_ATOMIC_SCISSORS},
+        {SHOP_ENTRY_ITEM, ITEM_STRIKING_STAFF},
+        {SHOP_ENTRY_ITEM, ITEM_DIAMOND_PIN},
+        {SHOP_ENTRY_ITEM, ITEM_BOOMERANG},
+    }},
+    {SHOP_TITLE_ACCESSORY, 0, 2, {
+        {SHOP_ENTRY_ITEM, ITEM_SILVER_GLASSES},
+        {SHOP_ENTRY_ITEM, ITEM_HEADBAND},
+    }},
+    {SHOP_TITLE_MATERIA, 0, 5, {
+        {SHOP_ENTRY_MATERIA, MATERIA_FIRE},
+        {SHOP_ENTRY_MATERIA, MATERIA_ICE},
+        {SHOP_ENTRY_MATERIA, MATERIA_LIGHTNING},
+        {SHOP_ENTRY_MATERIA, MATERIA_EARTH},
+        {SHOP_ENTRY_MATERIA, MATERIA_POISON},
+    }},
+    {SHOP_TITLE_ITEM, 0, 2, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 4, {
+        {SHOP_ENTRY_ITEM, ITEM_PLATINUM_BANGLE},
+        {SHOP_ENTRY_ITEM, ITEM_CARBON_BANGLE},
+        {SHOP_ENTRY_ITEM, ITEM_FOUR_SLOTS},
+        {SHOP_ENTRY_ITEM, ITEM_MOLOTOV},
+    }},
+    {SHOP_TITLE_MATERIA, 0, 7, {
+        {SHOP_ENTRY_MATERIA, MATERIA_HEAL},
+        {SHOP_ENTRY_MATERIA, MATERIA_REVIVE},
+        {SHOP_ENTRY_MATERIA, MATERIA_RESTORE},
+        {SHOP_ENTRY_MATERIA, MATERIA_SEAL},
+        {SHOP_ENTRY_MATERIA, MATERIA_FIRE},
+        {SHOP_ENTRY_MATERIA, MATERIA_ICE},
+        {SHOP_ENTRY_MATERIA, MATERIA_LIGHTNING},
+    }},
+    {SHOP_TITLE_ITEM, 0, 9, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_SOFT},
+        {SHOP_ENTRY_ITEM, ITEM_ANTIDOTE},
+        {SHOP_ENTRY_ITEM, ITEM_EYEDROP},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 3, {
+        {SHOP_ENTRY_ITEM, ITEM_CARBON_BANGLE},
+        {SHOP_ENTRY_ITEM, ITEM_FORCE_STEALER},
+        {SHOP_ENTRY_ITEM, ITEM_MOLOTOV},
+    }},
+    {SHOP_TITLE_TOOL, 0, 3, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_GENERAL, 0, 6, {
+        {SHOP_ENTRY_MATERIA, MATERIA_TRANSFORM},
+        {SHOP_ENTRY_ITEM, ITEM_MAIDENS_KISS},
+        {SHOP_ENTRY_ITEM, ITEM_CORNUCOPIA},
+        {SHOP_ENTRY_ITEM, ITEM_SOFT},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+    }},
+    {SHOP_TITLE_HOTEL, 0, 10, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_ANTIDOTE},
+        {SHOP_ENTRY_ITEM, ITEM_MAIDENS_KISS},
+        {SHOP_ENTRY_ITEM, ITEM_CORNUCOPIA},
+        {SHOP_ENTRY_ITEM, ITEM_SOFT},
+        {SHOP_ENTRY_ITEM, ITEM_ECHOSCREEN},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+    }},
+    {SHOP_TITLE_GENERAL, 0, 3, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 9, {
+        {SHOP_ENTRY_ITEM, ITEM_HARDEDGE},
+        {SHOP_ENTRY_ITEM, ITEM_GRAND_GLOVE},
+        {SHOP_ENTRY_ITEM, ITEM_ATOMIC_SCISSORS},
+        {SHOP_ENTRY_ITEM, ITEM_STRIKING_STAFF},
+        {SHOP_ENTRY_ITEM, ITEM_DIAMOND_PIN},
+        {SHOP_ENTRY_ITEM, ITEM_BOOMERANG},
+        {SHOP_ENTRY_ITEM, ITEM_IMPALER},
+        {SHOP_ENTRY_ITEM, ITEM_SHRIVEL},
+        {SHOP_ENTRY_ITEM, ITEM_MOLOTOV},
+    }},
+    {SHOP_TITLE_ITEM, 0, 9, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+        {SHOP_ENTRY_ITEM, ITEM_MAIDENS_KISS},
+        {SHOP_ENTRY_ITEM, ITEM_CORNUCOPIA},
+        {SHOP_ENTRY_ITEM, ITEM_SOFT},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+    }},
+    {SHOP_TITLE_ACCESSORY, 0, 10, {
+        {SHOP_ENTRY_ITEM, ITEM_HEADBAND},
+        {SHOP_ENTRY_ITEM, ITEM_SILVER_GLASSES},
+        {SHOP_ENTRY_ITEM, ITEM_STAR_PENDANT},
+        {SHOP_ENTRY_ITEM, ITEM_TALISMAN},
+        {SHOP_ENTRY_ITEM, ITEM_WHITE_CAPE},
+        {SHOP_ENTRY_ITEM, ITEM_FURY_RING},
+        {SHOP_ENTRY_MATERIA, MATERIA_MYSTIFY},
+        {SHOP_ENTRY_MATERIA, MATERIA_TIME},
+        {SHOP_ENTRY_MATERIA, MATERIA_HEAL},
+        {SHOP_ENTRY_MATERIA, MATERIA_TRANSFORM},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 8, {
+        {SHOP_ENTRY_ITEM, ITEM_BUTTERFLY_EDGE},
+        {SHOP_ENTRY_ITEM, ITEM_TIGER_FANG},
+        {SHOP_ENTRY_ITEM, ITEM_HEAVY_VULCAN},
+        {SHOP_ENTRY_ITEM, ITEM_PRISM_STAFF},
+        {SHOP_ENTRY_ITEM, ITEM_SILVER_BARRETTE},
+        {SHOP_ENTRY_ITEM, ITEM_PINWHEEL},
+        {SHOP_ENTRY_ITEM, ITEM_GREEN_MPHONE},
+        {SHOP_ENTRY_ITEM, ITEM_SILVER_ARMLET},
+    }},
+    {SHOP_TITLE_GENERAL, 0, 10, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+        {SHOP_ENTRY_ITEM, ITEM_MAIDENS_KISS},
+        {SHOP_ENTRY_ITEM, ITEM_CORNUCOPIA},
+        {SHOP_ENTRY_ITEM, ITEM_SOFT},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+    }},
+    {SHOP_TITLE_MATERIA, 0, 4, {
+        {SHOP_ENTRY_MATERIA, MATERIA_MP_PLUS},
+        {SHOP_ENTRY_MATERIA, MATERIA_HP_PLUS},
+        {SHOP_ENTRY_MATERIA, MATERIA_MYSTIFY},
+        {SHOP_ENTRY_MATERIA, MATERIA_TRANSFORM},
+    }},
+    {SHOP_TITLE_GENERAL, 0, 4, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 6, {
+        {SHOP_ENTRY_ITEM, ITEM_SHOTGUN},
+        {SHOP_ENTRY_ITEM, ITEM_GOLD_ARMLET},
+        {SHOP_ENTRY_ITEM, ITEM_POWER_WRIST},
+        {SHOP_ENTRY_ITEM, ITEM_PROTECT_VEST},
+        {SHOP_ENTRY_ITEM, ITEM_EARRING},
+        {SHOP_ENTRY_ITEM, ITEM_TALISMAN},
+    }},
+    {SHOP_TITLE_ITEM, 0, 10, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+        {SHOP_ENTRY_MATERIA, MATERIA_BARRIER},
+        {SHOP_ENTRY_MATERIA, MATERIA_EXIT},
+        {SHOP_ENTRY_MATERIA, MATERIA_TIME},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 9, {
+        {SHOP_ENTRY_ITEM, ITEM_MURASAME},
+        {SHOP_ENTRY_ITEM, ITEM_DIAMOND_KNUCKLE},
+        {SHOP_ENTRY_ITEM, ITEM_CHAINSAW},
+        {SHOP_ENTRY_ITEM, ITEM_AURORA_ROD},
+        {SHOP_ENTRY_ITEM, ITEM_GOLD_BARRETTE},
+        {SHOP_ENTRY_ITEM, ITEM_SLASH_LANCE},
+        {SHOP_ENTRY_ITEM, ITEM_BLUE_MPHONE},
+        {SHOP_ENTRY_ITEM, ITEM_RAZOR_RING},
+        {SHOP_ENTRY_ITEM, ITEM_SHORTBARREL},
+    }},
+    {SHOP_TITLE_ITEM, 0, 9, {
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+        {SHOP_ENTRY_ITEM, ITEM_FIRE_VEIL},
+        {SHOP_ENTRY_ITEM, ITEM_SWIFT_BOLT},
+        {SHOP_ENTRY_ITEM, ITEM_CHOCO_FEATHER},
+    }},
+    {SHOP_TITLE_ITEM, 0, 8, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+        {SHOP_ENTRY_ITEM, ITEM_MAIDENS_KISS},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 10, {
+        {SHOP_ENTRY_ITEM, ITEM_ORGANICS},
+        {SHOP_ENTRY_ITEM, ITEM_DRAGON_CLAW},
+        {SHOP_ENTRY_ITEM, ITEM_MICROLASER},
+        {SHOP_ENTRY_ITEM, ITEM_ADAMAN_CLIP},
+        {SHOP_ENTRY_ITEM, ITEM_HAWKEYE},
+        {SHOP_ENTRY_ITEM, ITEM_RED_MPHONE},
+        {SHOP_ENTRY_ITEM, ITEM_MAST_AX},
+        {SHOP_ENTRY_ITEM, ITEM_LARIAT},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 10, {
+        {SHOP_ENTRY_ITEM, ITEM_CRYSTAL_SWORD},
+        {SHOP_ENTRY_ITEM, ITEM_CRYSTAL_GLOVE},
+        {SHOP_ENTRY_ITEM, ITEM_AMCANNON},
+        {SHOP_ENTRY_ITEM, ITEM_CRYSTAL_COMB},
+        {SHOP_ENTRY_ITEM, ITEM_CRYSTAL_CROSS},
+        {SHOP_ENTRY_ITEM, ITEM_CRYSTAL_MPHONE},
+        {SHOP_ENTRY_ITEM, ITEM_PARTISAN},
+        {SHOP_ENTRY_ITEM, ITEM_WINCHESTER},
+        {SHOP_ENTRY_ITEM, ITEM_CRYSTAL_BANGLE},
+        {SHOP_ENTRY_ITEM, ITEM_WIZARD_BRACELET},
+    }},
+    {SHOP_TITLE_ACCESSORY, 0, 7, {
+        {SHOP_ENTRY_ITEM, ITEM_AMULET},
+        {SHOP_ENTRY_ITEM, ITEM_FIRE_RING},
+        {SHOP_ENTRY_ITEM, ITEM_ICE_RING},
+        {SHOP_ENTRY_ITEM, ITEM_BOLT_RING},
+        {SHOP_ENTRY_ITEM, ITEM_FAIRY_RING},
+        {SHOP_ENTRY_ITEM, ITEM_JEM_RING},
+        {SHOP_ENTRY_ITEM, ITEM_WHITE_CAPE},
+    }},
+    {SHOP_TITLE_ITEM, 0, 7, {
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+        {SHOP_ENTRY_ITEM, ITEM_REMEDY},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_MATERIA, 0, 5, {
+        {SHOP_ENTRY_MATERIA, MATERIA_HP_PLUS},
+        {SHOP_ENTRY_MATERIA, MATERIA_MP_PLUS},
+        {SHOP_ENTRY_MATERIA, MATERIA_TRANSFORM},
+        {SHOP_ENTRY_MATERIA, MATERIA_GRAVITY},
+        {SHOP_ENTRY_MATERIA, MATERIA_DESTRUCT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 7, {
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+        {SHOP_ENTRY_ITEM, ITEM_SMINE},
+    }},
+    {SHOP_TITLE_MATERIA, 0, 5, {
+        {SHOP_ENTRY_MATERIA, MATERIA_THROW},
+        {SHOP_ENTRY_MATERIA, MATERIA_MANIPULATE},
+        {SHOP_ENTRY_MATERIA, MATERIA_DEATHBLOW},
+        {SHOP_ENTRY_MATERIA, MATERIA_DESTRUCT},
+        {SHOP_ENTRY_MATERIA, MATERIA_ALL},
+    }},
+    {SHOP_TITLE_GENERAL, 0, 4, {
+        {SHOP_ENTRY_ITEM, ITEM_POROV_NUT},
+        {SHOP_ENTRY_ITEM, ITEM_PRAM_NUT},
+        {SHOP_ENTRY_ITEM, ITEM_SYLKIS_GREENS},
+        {SHOP_ENTRY_ITEM, ITEM_REAGAN_GREENS},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 9, {
+        {SHOP_ENTRY_ITEM, ITEM_ATOMIC_SCISSORS},
+        {SHOP_ENTRY_ITEM, ITEM_GRAND_GLOVE},
+        {SHOP_ENTRY_ITEM, ITEM_STRIKING_STAFF},
+        {SHOP_ENTRY_ITEM, ITEM_DIAMOND_PIN},
+        {SHOP_ENTRY_ITEM, ITEM_BOOMERANG},
+        {SHOP_ENTRY_ITEM, ITEM_YELLOW_MPHONE},
+        {SHOP_ENTRY_ITEM, ITEM_SPEAR},
+        {SHOP_ENTRY_ITEM, ITEM_TRIDENT},
+        {SHOP_ENTRY_ITEM, ITEM_QUICKSILVER},
+    }},
+    {SHOP_TITLE_ITEM, 0, 10, {
+        {SHOP_ENTRY_ITEM, ITEM_WIND_SLASH},
+        {SHOP_ENTRY_ITEM, ITEM_TWIN_VIPER},
+        {SHOP_ENTRY_ITEM, ITEM_VIPER_HALBERD},
+        {SHOP_ENTRY_ITEM, ITEM_DRAGOON_LANCE},
+        {SHOP_ENTRY_ITEM, ITEM_PEACEMAKER},
+        {SHOP_ENTRY_ITEM, ITEM_BUNTLINE},
+        {SHOP_ENTRY_ITEM, ITEM_MAGIC_COMB},
+        {SHOP_ENTRY_ITEM, ITEM_PLUS_BARRETTE},
+        {SHOP_ENTRY_ITEM, ITEM_WIZARD_STAFF},
+        {SHOP_ENTRY_ITEM, ITEM_WIZER_STAFF},
+    }},
+    {SHOP_TITLE_MATERIA, 0, 6, {
+        {SHOP_ENTRY_MATERIA, MATERIA_MAGIC_PLUS},
+        {SHOP_ENTRY_MATERIA, MATERIA_REVIVE},
+        {SHOP_ENTRY_MATERIA, MATERIA_MP_PLUS},
+        {SHOP_ENTRY_MATERIA, MATERIA_BARRIER},
+        {SHOP_ENTRY_MATERIA, MATERIA_EXIT},
+        {SHOP_ENTRY_MATERIA, MATERIA_ALL},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 7, {
+        {SHOP_ENTRY_ITEM, ITEM_RUNE_BLADE},
+        {SHOP_ENTRY_ITEM, ITEM_ENHANCE_SWORD},
+        {SHOP_ENTRY_ITEM, ITEM_WMACHINE_GUN},
+        {SHOP_ENTRY_ITEM, ITEM_DRILL_ARM},
+        {SHOP_ENTRY_ITEM, ITEM_PLATINUM_FIST},
+        {SHOP_ENTRY_ITEM, ITEM_KAISER_KNUCKLE},
+        {SHOP_ENTRY_ITEM, ITEM_FAIRY_TALE},
+    }},
+    {SHOP_TITLE_ACCESSORY, 0, 8, {
+        {SHOP_ENTRY_ITEM, ITEM_PLATINUM_BANGLE},
+        {SHOP_ENTRY_ITEM, ITEM_POWERSOUL},
+        {SHOP_ENTRY_ITEM, ITEM_ENEMY_LAUNCHER},
+        {SHOP_ENTRY_ITEM, ITEM_MAGIC_SHURIKEN},
+        {SHOP_ENTRY_ITEM, ITEM_WHITE_MPHONE},
+        {SHOP_ENTRY_ITEM, ITEM_BLACK_MPHONE},
+        {SHOP_ENTRY_ITEM, ITEM_SILVER_MPHONE},
+        {SHOP_ENTRY_ITEM, ITEM_SNIPER_CR},
+    }},
+    {SHOP_TITLE_ITEM, 0, 8, {
+        {SHOP_ENTRY_ITEM, ITEM_NAIL_BAT},
+        {SHOP_ENTRY_ITEM, ITEM_ROCKET_PUNCH},
+        {SHOP_ENTRY_ITEM, ITEM_WORK_GLOVE},
+        {SHOP_ENTRY_ITEM, ITEM_HAIRPIN},
+        {SHOP_ENTRY_ITEM, ITEM_SUPERBALL},
+        {SHOP_ENTRY_ITEM, ITEM_TRUMPET_SHELL},
+        {SHOP_ENTRY_ITEM, ITEM_MOP},
+        {SHOP_ENTRY_ITEM, ITEM_SILVER_RIFLE},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 6, {
+        {SHOP_ENTRY_ITEM, ITEM_SOLID_BAZOOKA},
+        {SHOP_ENTRY_ITEM, ITEM_CENTCLIP},
+        {SHOP_ENTRY_ITEM, ITEM_SPIRAL_SHURIKEN},
+        {SHOP_ENTRY_ITEM, ITEM_LONG_BARREL_R},
+        {SHOP_ENTRY_ITEM, ITEM_GOLD_MPHONE},
+        {SHOP_ENTRY_ITEM, ITEM_SMINE},
+    }},
+    {SHOP_TITLE_MATERIA, 0, 6, {
+        {SHOP_ENTRY_MATERIA, MATERIA_FIRE},
+        {SHOP_ENTRY_MATERIA, MATERIA_ICE},
+        {SHOP_ENTRY_MATERIA, MATERIA_LIGHTNING},
+        {SHOP_ENTRY_MATERIA, MATERIA_EARTH},
+        {SHOP_ENTRY_MATERIA, MATERIA_GRAVITY},
+        {SHOP_ENTRY_MATERIA, MATERIA_POISON},
+    }},
+    {SHOP_TITLE_ITEM, 0, 7, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_WEAPON, 0, 9, {
+        {SHOP_ENTRY_ITEM, ITEM_SMINE},
+        {SHOP_ENTRY_ITEM, ITEM_GOLD_ARMLET},
+        {SHOP_ENTRY_ITEM, ITEM_EDINCOAT},
+        {SHOP_ENTRY_ITEM, ITEM_POWER_WRIST},
+        {SHOP_ENTRY_ITEM, ITEM_PROTECT_VEST},
+        {SHOP_ENTRY_ITEM, ITEM_EARRING},
+        {SHOP_ENTRY_ITEM, ITEM_TALISMAN},
+        {SHOP_ENTRY_ITEM, ITEM_PEACE_RING},
+        {SHOP_ENTRY_ITEM, ITEM_SAFETY_BIT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 10, {
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+        {SHOP_ENTRY_MATERIA, MATERIA_BARRIER},
+        {SHOP_ENTRY_MATERIA, MATERIA_EXIT},
+        {SHOP_ENTRY_MATERIA, MATERIA_TIME},
+        {SHOP_ENTRY_MATERIA, MATERIA_THROW},
+        {SHOP_ENTRY_MATERIA, MATERIA_DEATHBLOW},
+        {SHOP_ENTRY_MATERIA, MATERIA_MANIPULATE},
+    }},
+    {SHOP_TITLE_ITEM, 0, 9, {
+        {SHOP_ENTRY_ITEM, ITEM_DIAMOND_BANGLE},
+        {SHOP_ENTRY_ITEM, ITEM_RUNE_ARMLET},
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_HYPER},
+        {SHOP_ENTRY_ITEM, ITEM_TRANQUILIZER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        {SHOP_ENTRY_ITEM, ITEM_TENT},
+    }},
+    {SHOP_TITLE_ITEM, 0, 5, {
+        {SHOP_ENTRY_ITEM, ITEM_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_HI_POTION},
+        {SHOP_ENTRY_ITEM, ITEM_PHOENIXDOWN},
+        {SHOP_ENTRY_ITEM, ITEM_ETHER},
+        // the fifth one is empty, which makes it another Potion
+    }},
+};
+#define g_MateriaText g_ShopMateriaText
+#ifdef MENU_LOCALIZED
+#define g_MateriaElements g_ShopMateriaElements
+#define g_MateriaDiscardText g_ShopMateriaDiscardText
+#include "../../../retail/materia_labels.inc"
+#undef g_MateriaDiscardText
+#undef g_MateriaElements
+#else
+u8 g_ShopMateriaDiscardText[3][16] = {
+    {0x49, 0x99, 0x67, 0x69, 0x75, 0x3D, 0x59, 0x65, 0x65, 0x6D, 0x6D, 0x25, 0x59, 0x4B, 0xAF, 0xFF} /* "ほんとうに、すてていいですか？" */,
+    {0x41, 0x6D, 0xFF} /* "はい" */,
+    {0x6D, 0x6D, 0x6F, 0xFF} /* "いいえ" */,
+};
+u8 g_ShopMateriaLockedText[16] = {0x5A, 0x44, 0xA6, 0x8E, 0x58, 0xDD, 0xCE, 0xCE, 0xCE, 0xCE, 0xCE, 0xCE, 0xDE, 0xFF} /* "セフィロス「・・・・・・」" */; // unused in the original
+#include "../materia_labels.inc"
+#endif
+#undef g_MateriaText
+
+s32 g_ShopFadeLevel = 255;
+#ifdef MENU_LOCALIZED
+#include "../../../retail/shopmenu/labels.inc"
+#else
+u8 g_ShopEquipText[24][14] = {
+    {0x05, 0x3F, 0x4D, 0xD5, 0xFF} /* "ぶ　き：" */,
+    {0x09, 0x69, 0x0F, 0xD5, 0xFF} /* "ぼうぐ：" */,
+    {0x6A, 0x4E, 0x5A, 0x54, 0x88, 0xD5, 0xFF} /* "アクセサリ：" */,
+    {0x6A, 0x4E, 0x5A, 0x54, 0x88, 0xD5, 0xFF} /* "アクセサリ：" */,
+    {0x61, 0x4B, 0x87, 0xFF} /* "ちから" */,
+    {0x59, 0x01, 0x91, 0x55, 0xFF} /* "すばやさ" */,
+    {0x5F, 0x6D, 0x89, 0xA3, 0x4F, 0xFF} /* "たいりょく" */,
+    {0x5B, 0x6D, 0x57, 0x99, 0xFF} /* "せいしん" */,
+    {0x7D, 0x89, 0xA3, 0x4F, 0xFF} /* "まりょく" */,
+    {0x69, 0x99, 0xFF} /* "うん" */,
+    {0x53, 0x69, 0x11, 0x4D, 0x89, 0xA3, 0x4F, 0xFF} /* "こうげきりょく" */,
+    {0x83, 0x6D, 0x61, 0xA1, 0x69, 0x89, 0x63, 0xFF} /* "めいちゅうりつ" */,
+    {0x09, 0x69, 0x0D, 0xA3, 0x89, 0xA3, 0x4F, 0xFF} /* "ぼうぎょりょく" */,
+    {0x4B, 0x6D, 0x43, 0x89, 0x63, 0xFF} /* "かいひりつ" */,
+    {0x7D, 0x49, 0x69, 0x53, 0x69, 0x11, 0x4D, 0xFF} /* "まほうこうげき" */,
+    {0x7D, 0x49, 0x69, 0x09, 0x69, 0x0D, 0xA3, 0xFF} /* "まほうぼうぎょ" */,
+    {0x7D, 0x49, 0x69, 0x4B, 0x6D, 0x43, 0x89, 0x63, 0xFF} /* "まほうかいひりつ" */,
+    {0x7C, 0x64, 0x88, 0x6A, 0x6B, 0x73, 0xFF} /* "マテリアあな" */,
+    {0x7C, 0x64, 0x88, 0x6A, 0x5B, 0x6D, 0x61, 0xA3, 0x69, 0xFF} /* "マテリアせいちょう" */,
+    {0x73, 0x57, 0xFF} /* "なし" */,
+    {0x63, 0x69, 0x17, 0xA3, 0x69, 0xFF} /* "つうじょう" */,
+    {0x35, 0x01, 0x6D, 0xFF} /* "２ばい" */,
+    {0x36, 0x01, 0x6D, 0xFF} /* "３ばい" */,
+    {0x69, 0x99, 0x53, 0xFF} /* "うんこ" */,
+};
+// g_ShopMateriaLockedText without the terminator, unused in the original
+u8 g_ShopEquipLockedText[16] = {90, 68, 166, 142, 88, 221, 206, 206, 206, 206, 206, 206, 222};
+u8 g_ShopText[10][16] = {
+    {0x4B, 0x69, 0x3F, 0x69, 0x8B, 0x3F, 0x25, 0x8B, 0xFF} /* "かう　うる　でる" */,
+    {0x0C, 0x8A, 0xFF} /* "ギル" */,
+    {0x85, 0x9D, 0x65, 0x6D, 0x8B, 0x4B, 0x19, 0xFF} /* "もっているかず" */,
+    {0x5D, 0x69, 0x03, 0x57, 0x65, 0x8B, 0x4B, 0x19, 0xFF} /* "そうびしてるかず" */,
+    {0x13, 0x69, 0x51, 0x6D, 0xFF} /* "ごうけい" */,
+    {0x6D, 0x4F, 0x63, 0xFF} /* "いくつ" */,
+    {0x6A, 0x6C, 0x64, 0x80, 0x3F, 0x7C, 0x64, 0x88, 0x6A, 0xFF} /* "アイテム　マテリア" */,
+    {0x01, 0x6D, 0x4D, 0x9F, 0x4F, 0x13, 0x7B, 0x0C, 0x8A, 0xFF} /* "ばいきゃくごのギル" */,
+    {0xC0, 0xB4, 0xC6, 0xC7, 0xB8, 0xC5, 0x7B, 0x4B, 0x6D, 0x67, 0x89, 0x0B, 0x4F, 0xFF} /* "ＭＡＳＴＥＲのかいとりがく" */,
+    {0xB4, 0xC3, 0x75, 0x95, 0x8B, 0x4B, 0x6D, 0x67, 0x89, 0x0B, 0x4F, 0xFF} /* "ＡＰによるかいとりがく" */,
+};
+#endif
+ShopPrices g_ShopPriceTable = {
+    {
+        50, 300, 2, 1500, 2, 2, 2, 300, 80, 150, 150, 150, 100, 100, 100, 1000, 300, 1000, 2, 2, 80, 2, 2, 2, 2, 2,
+        2, 2, 2, 2, 2, 800, 2, 2, 2, 800, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 500, 500, 50, 400, 1000, 2, 2, 2,
+        2, 2, 2, 2, 5000, 3000, 1500, 1000, 800, 400, 250, 100, 500, 500, 500, 500, 500, 500, 500, 2, 2, 2000, 1500,
+        600, 400, 200, 100, 10, 2, 500, 500, 500, 500, 500, 500, 500, 500, 50, 50, 50, 500, 50, 50, 50,
+#ifdef MENU_LOCALIZED
+        2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+#elif defined(RETAIL_JP_INT)
+        500, 500, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+#else
+        500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500,
+        500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500,
+        500, 500,
+#endif
+        120, 1000, 1500, 2800, 12000, 12000, 18000, 2200, 3800, 6500, 2800, 4200, 2, 2, 2, 2, 120, 320,
+        750, 1200, 2500, 5800, 10000, 16000, 1800, 2700, 15000, 2200, 4200, 2, 2, 2, 120, 350, 950, 1400, 2700, 6300,
+        12000, 18000, 2000, 3300, 16000, 3200, 3300, 2, 2, 2, 800, 1300, 2500, 6000, 11000, 17000, 2000, 3500, 14000,
+        6000, 8000, 2, 2, 2, 140, 370, 800, 1300, 2600, 5800, 1800, 3200, 2500, 3800, 7500, 1200, 6500, 7500, 13000,
+        19000, 7000, 7500, 16000, 3200, 6200, 2, 15000, 2, 2, 600, 1400, 2600, 6000, 12000, 18000, 2000, 3200, 14000,
+        3000, 6000, 2, 2, 2, 500, 2400, 5500, 11000, 18000, 2300, 2800, 3300, 3000, 15000, 2, 2, 2, 1000, 3100, 6400,
+        12000, 18000, 3500, 6800, 13000, 3000, 3300, 2, 2, 2, 0xF423F, 100, 160, 280, 350, 800, 1300, 2000, 3200,
+        4800, 1800, 3700, 8000, 12000, 600, 800, 2, 2, 2, 1000, 950, 1500, 1300, 4800, 4800, 4800, 3800, 2, 2, 2, 2,
+        2, 2, 7500, 3500, 7500, 4000, 10000, 10000, 2, 20000, 2, 2, 4000, 3000, 3000, 7000, 7500, 5000, 500, 7500, 2,
+        8000, 8000, 8000, 2, 7500, 5000, 2, 9000, 2, 12000, 10000, 2, 2, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+    },
+    {
+        8000, 8000, 20000, 20000, 15000, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1000, 1, 1, 1, 1, 1,
+#ifdef MENU_LOCALIZED
+        0,
+#else
+        1,
+#endif
+        20000, 1, 1, 1, 1,
+        1, 1, 1, 1, 1, 1, 1, 1, 1200, 1000, 10000, 10000, 1, 10000, 10000, 1, 1, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        1, 600, 600, 1500, 600, 750, 1500, 3000, 3000, 6000, 5000, 10000, 1500, 8000, 10000,
+#if defined(MENU_LOCALIZED) || defined(RETAIL_JP_INT)
+        0, 20000, 6000, 0, 0,
+#else
+        8000, 20000, 6000, 10000, 10000,
+#endif
+        9000, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 255,
+    },
+};
+s32 g_ShopState = -1;
+// attack, defense
+#ifndef MENU_LOCALIZED
+u8 g_ShopStatLabels[2][8] = {
+    {0x53, 0x69, 0x11, 0x4D, 0x89, 0xA3, 0x4F, 0xFF} /* "こうげきりょく" */,
+    {0x09, 0x69, 0x0D, 0xA3, 0x89, 0xA3, 0x4F, 0xFF} /* "ぼうぎょりょく" */,
+};
+#endif
+typedef enum {
+    SHOP_WND_MESSAGE = 0,
+    SHOP_WND_DESC = 1,
+    SHOP_WND_GOODS = 2,
+    SHOP_WND_PARTY = 3,
+    SHOP_WND_GIL_OWNED = 6,
+    SHOP_WND_COMMANDS = 7,
+    SHOP_WND_SELL_LIST = 8,
+    SHOP_WND_QUANTITY = 9,
+    SHOP_WND_SELL_KIND = 10,
+    SHOP_WND_SELL_MAT_0 = 11, // prices, gil and how many there are
+    SHOP_WND_SELL_MAT_1 = 12, // description
+    SHOP_WND_SELL_MAT_2 = 13, // AP, abilities and stat changes
+    SHOP_WND_SELL_MAT_3 = 14, // the materia inventory
+    SHOP_WND_TITLE = 15,
+    NUM_SHOP_WINDOWS = 16,
+} ShopWindow;
+
+MenuRect g_ShopWindows[NUM_SHOP_WINDOWS] = {
+    {0, 5, 250, 24},
+    {0, 29, 364, 24},
+    {0, 49, 248, 92},
+    {0, 141, 364, 83},
+    {0, 0, 0, 0},
+    {0, 53, 364, 24},
+    {244, 49, 120, 92},
+#ifdef SHOP_VERTICAL
+    {146, 27, 76, 56},
+#else
+    {146, 11, 96, 24},
+#endif
+    {0, 29, 364, 192},
+    {143, 180, 118, 39},
+#ifdef SHOP_VERTICAL
+    {200, 61, 96, 40},
+#else
+    {140, 37, 109, 24},
+#endif
+    {0, 29, 364, 44},
+    {0, 73, 364, 24},
+    {0, 93, 222, 128},
+    {218, 93, 146, 128},
+    {246, 5, 118, 24},
+};
+MateriaInfo* g_ShopMateriaInfo;
+ShopPrices* g_ShopPrices;
+s32 g_ShopId;
+s32 g_ShopTitleId;
+s32 g_ShopMessageSet;
+s32 g_ShopFlag; // write-only, unused in the original
+s32 g_ShopFadeState;
+s32 g_ShopBuffer;
+OT_TYPE* g_ShopOt;
+OT_TYPE g_ShopOtags[2];
+MateriaInfo g_ShopMateriaInfoBuffer[256];
+DRAWENV g_ShopDrawEnv[2];
+DISPENV g_ShopDispEnv[2];
+MenuTable g_ShopMenuTables[10]; // by ShopState
+MenuScrollbar g_ShopScrollbar;
+u8 g_ShopWork[16]; // unused in the original
+u32 g_ShopAvatarClutVramBackup[AVATAR_CLUT_BACKUP_WORDS];
+u32 g_ShopFontVramBackup[FONT_BACKUP_WORDS];
+u32 g_ShopClutBackup[CLUT_BACKUP_WORDS];
+s32 g_ShopQuantity;
+s32 g_ShopPanelSlide; // frames until the sell window is in place
+
+#include "../menu_sound.inc"
+
+static void ShopDrawItemIcon(x, y, itemId, color)
+s16 x;
+s16 y;
+s32 itemId;
+s32 color; // not used
+{
+    s32 weaponId;
+    u32 icon;
+    s32 u;
+    s32 v;
+
+    if (itemId < INV_TYPE_ITEM_END) {
+        icon = ITEM_ICON_ITEM;
+    } else if (itemId < INV_TYPE_WEAPON_END) {
+        weaponId = itemId - INV_TYPE_WEAPON_START;
+        if (weaponId < WEAPON_INDEX_CLOUD_MAX) {
+            icon = ITEM_ICON_SWORD;
+        } else if (weaponId < WEAPON_INDEX_TIFA_MAX) {
+            icon = ITEM_ICON_GLOVE;
+        } else if (weaponId < WEAPON_INDEX_BARRET_MAX) {
+            icon = ITEM_ICON_GUN_ARM;
+        } else if (weaponId < WEAPON_INDEX_RED_XIII_MAX) {
+            icon = ITEM_ICON_CLIP;
+        } else if (weaponId < WEAPON_INDEX_AERIS_MAX) {
+            icon = ITEM_ICON_STAFF;
+        } else if (weaponId < WEAPON_INDEX_CID_MAX) {
+            icon = ITEM_ICON_SPEAR;
+        } else if (weaponId < WEAPON_INDEX_YUFFIE_MAX) {
+            icon = ITEM_ICON_SHURIKEN;
+        } else if (weaponId < WEAPON_INDEX_CAIT_SITH_MAX) {
+            icon = ITEM_ICON_MEGAPHONE;
+        } else {
+            icon = ITEM_ICON_GUN;
+        }
+    } else if (itemId < INV_TYPE_ARMOR_END) {
+        icon = ITEM_ICON_ARMOR;
+    } else {
+        icon = ITEM_ICON_ACCESSORY;
+    }
+    u = (icon & 1) * 16 | ITEM_ICON_BASE_U;
+    v = (icon >> 1) * 16 + ITEM_ICON_BASE_V;
+    SysMenuDrawTexturedRect(x, y, u, v, ITEM_ICON_SIZE, ITEM_ICON_SIZE, ITEM_ICON_CLUT, 0);
+}
+
+static s32 ShopIsNegative(s32 x) { return x < 0; }
+
+static s32 ShopAbs(s32 x) {
+    if (x < 0) {
+        x = -x;
+    }
+    return x;
+}
+
+// ShopDrawMateriaInfo describes a materia, ShopDrawMateriaStats lists its stat changes.
+#define MateriaDrawInfo ShopDrawMateriaInfo
+#define MateriaDrawStats ShopDrawMateriaStats
+#define MateriaIsNegative ShopIsNegative
+#define MateriaAbs ShopAbs
+#define g_MateriaMenuInfo g_ShopMateriaInfo
+#define g_MateriaText g_ShopMateriaText
+#define g_MateriaElements g_ShopMateriaElements
+#include "../materia_info.inc"
+#undef g_MateriaElements
+#undef g_MateriaText
+#undef g_MateriaMenuInfo
+#undef MateriaAbs
+#undef MateriaIsNegative
+#undef MateriaDrawStats
+#undef MateriaDrawInfo
+
+#define MenuDoFade ShopDoFade
+#define g_MenuFadeLevel g_ShopFadeLevel
+#include "../menu_fade.inc"
+#undef g_MenuFadeLevel
+#undef MenuDoFade
+
+#define DrawEmptySlots ShopDrawMateriaSlots
+#include "../empty_slots.inc"
+#undef DrawEmptySlots
+
+// Counts the materia of one kind in the inventory.
+static s32 ShopCountOwnedMateria(s32 id) {
+    s32 count;
+    s32 i;
+
+    if (id == MATERIA_NONE) {
+        return 0;
+    }
+    for (i = 0, count = 0; i < MAX_MATERIA_COUNT; i++) {
+        if (MATERIA_ID(Savemap.materia[i]) == id) {
+            count++;
+        }
+    }
+    return count;
+}
+
+static void ShopOpen(s32 shopId) {
+#ifdef MENU_LOCALIZED
+    g_MenuDrawModePerString = 1;
+#else
+    g_MenuDrawModePerString = 0;
+#endif
+    g_ShopId = shopId;
+    g_ShopMessageSet = g_Shops[shopId].messageSet;
+    g_ShopTitleId = g_Shops[shopId].title;
+    g_ShopFlag = 0;
+}
+
+// A materia sells for its AP, a mastered one for a multiple of its price, one with a price of 1 for 1 gil.
+static s32 ShopGetMateriaSellPrice(u32 materia) {
+    s32 price;
+
+    if (materia == MATERIA_EMPTY) {
+        return 0;
+    }
+    price = g_ShopPrices->materia[MATERIA_ID(materia)];
+    if (price == 1) {
+        return 1;
+    }
+    materia = MATERIA_AP(materia);
+    if (materia == MATERIA_AP_MASTER) {
+        materia = price * SHOP_MASTER_PRICE_RATE;
+    }
+    return materia;
+}
+
+// What the materia will sell for once it is mastered.
+static s32 ShopGetMateriaMasterPrice(u32 materia) {
+    s32 price;
+
+    if (materia == MATERIA_EMPTY) {
+        return 0;
+    }
+    price = g_ShopPrices->materia[MATERIA_ID(materia)];
+    if (price == 1) {
+        return 1;
+    }
+    return price * SHOP_MASTER_PRICE_RATE;
+}
+
+static void ShopDrawTitle(void) {
+    s32 offset;
+    MenuRect* window;
+
+    SysMenuDebugMark(0x80);
+    offset = SysGetSingleStringWidth(g_ShopTitles[g_ShopTitleId]);
+    window = &g_ShopWindows[SHOP_WND_TITLE];
+    offset = offset / 2 - 59;
+    SysMenuDrawString(window->x - offset, 11, g_ShopTitles[g_ShopTitleId], TEXT_WHITE);
+    SysMenuDrawWindow(window);
+}
+
+// Only the item inventory has two columns. Keep the expressions live:
+// a cursor move between drawing and confirmation changes the selection.
+#define SHOP_SELECTED_GOODS g_Shops[g_ShopId].entries[CURSOR_ROW(g_ShopMenuTables[SHOP_STATE_BUY])]
+#define SHOP_SELECTED_MATERIA Savemap.materia[CURSOR_ROW(g_ShopMenuTables[SHOP_STATE_SELL_MATERIA])]
+#define SHOP_ITEM_CURSOR g_ShopMenuTables[SHOP_STATE_SELL_ITEM]
+// Rendering adds the column first. The order affects register allocation.
+#define SHOP_DISPLAYED_STACK                                                                                           \
+    Savemap.inventory[SHOP_ITEM_CURSOR.column + SHOP_ITEM_CURSOR.row * 2 + SHOP_ITEM_CURSOR.rowOffset * 2]
+#define SHOP_SELECTED_STACK                                                                                            \
+    Savemap.inventory[SHOP_ITEM_CURSOR.rowOffset * 2 + (SHOP_ITEM_CURSOR.row * 2 + SHOP_ITEM_CURSOR.column)]
+
+// Draws the portraits of the available characters, the party members in a pulsing frame,
+// and how the attack and defense of those who can wear the chosen weapon or armor would change.
+static void ShopDrawPartyComparison(s32 frame) {
+    RECT rect;
+    s32 i;
+    s32 x;
+    s32 y;
+    s32 color;
+    s32 newAttack;
+    s32 oldAttack;
+    s32 newDefense;
+    s32 oldDefense;
+    s32 size; // 256; the number itself gives other code
+    s16 type;
+    s32 id;
+
+    for (i = 0; i < NUM_PARTY; i++) {
+        id = Savemap.partyID[i];
+        if (id != CHAR_EMPTY) {
+            x = (id % 3) * 114 + 14;
+            y = (id / 3) * 25 + 145;
+            color = frame & 0x7F;
+            if (color >= 0x40) {
+                color = 0x7F - color;
+            }
+            MENU_OutlineRect(x, y, 24, 24, color * 4);
+        }
+    }
+    SysMenuSetMaxStringLength(2); // the labels are cut to two letters
+    for (i = 0; i < NUM_CHARACTERS; i++) {
+        if ((Savemap.phs_visibility_mask >> i) & 1) {
+            x = (i % 3) * 114 + 14;
+            y = (i / 3) * 25 + 145;
+            SysMenuDrawAvatar2(x, y, 24, 24, i < 5 ? 0 : 48, (i % 5) * 48, 48, 48, i, 0);
+            rect.x = 0;
+            rect.y = 0;
+            size = 256;
+            rect.w = size;
+            rect.h = size;
+            SysMenuSetDrawMode(0, 1, MENU_TPAGE(1), &rect);
+            newAttack = g_WeaponTable[Savemap.party[i].weapon].attack;
+            newDefense = g_ArmorTable[Savemap.party[i].armor].defense;
+            type = SHOP_SELECTED_GOODS.type;
+            oldAttack = newAttack;
+            oldDefense = newDefense;
+            id = SHOP_SELECTED_GOODS.id;
+            switch (type) {
+            case SHOP_ENTRY_ITEM:
+                if (id < INV_TYPE_WEAPON_START) {
+                    continue;
+                }
+                if (id < INV_TYPE_WEAPON_END) {
+                    if (!((g_WeaponTable[id - INV_TYPE_WEAPON_START].equipMask >> i) & 1)) {
+                        continue;
+                    }
+                    newAttack = g_WeaponTable[id - INV_TYPE_WEAPON_START].attack;
+                } else if (id < INV_TYPE_ARMOR_END) {
+                    if (!((g_ArmorTable[id - INV_TYPE_ARMOR_START].equipMask >> i) & 1)) {
+                        continue;
+                    }
+                    newDefense = g_ArmorTable[id - INV_TYPE_ARMOR_START].defense;
+                } else if (id < INV_TYPE_ACCESSORY_END) {
+                    continue;
+                }
+                break;
+            case SHOP_ENTRY_MATERIA:
+                continue;
+            case SHOP_ENTRY_NONE:
+                continue;
+            }
+            if (oldAttack < newAttack) {
+                color = TEXT_YELLOW;
+            } else if (newAttack < oldAttack) {
+                color = TEXT_RED;
+            } else {
+                color = TEXT_WHITE;
+            }
+#ifdef MENU_LOCALIZED
+            SysMenuDrawString(x + 29, y + 14, g_ShopStatLabels[1], TEXT_CYAN);
+            SysMenuDrawString(x + 29, y + 2, g_ShopStatLabels[0], TEXT_CYAN);
+#else
+            SysMenuDraw8widthFont(x + 29, y + 4, g_ShopStatLabels[0], TEXT_CYAN);
+#endif
+            SysMenuDrawDigitsWithoutLeadingZeroes(x + 48, y + 4, oldAttack, 3, TEXT_WHITE);
+            SysMenuDrawSingleFontLetter(x + 69, y + 4, FONT_ARROW, TEXT_CYAN);
+            SysMenuDrawDigitsWithoutLeadingZeroes(x + 77, y + 4, newAttack, 3, color);
+            if (oldDefense < newDefense) {
+                color = TEXT_YELLOW;
+            } else if (newDefense < oldDefense) {
+                color = TEXT_RED;
+            } else {
+                color = TEXT_WHITE;
+            }
+#ifndef MENU_LOCALIZED
+            SysMenuDraw8widthFont(x + 29, y + 16, g_ShopStatLabels[1], TEXT_CYAN);
+#endif
+            SysMenuDrawDigitsWithoutLeadingZeroes(x + 48, y + 16, oldDefense, 3, TEXT_WHITE);
+            SysMenuDrawSingleFontLetter(x + 69, y + 16, FONT_ARROW, TEXT_CYAN);
+            SysMenuDrawDigitsWithoutLeadingZeroes(x + 77, y + 16, newDefense, 3, color);
+            setRECT(&rect, 0, 0, size = 256, size);
+            SysMenuSetDrawMode(0, 1, MENU_TPAGE(1), &rect);
+        }
+    }
+    SysMenuSetMaxStringLength(0x80); // the main program starts with 64; this stays after the shop is closed
+}
+
+// How many of the chosen goods are in the inventory.
+static s32 ShopCountOwned(void) {
+    s32 row = CURSOR_ROW(g_ShopMenuTables[SHOP_STATE_BUY]);
+    s32 type = g_Shops[g_ShopId].entries[row].type;
+    s32 id = g_Shops[g_ShopId].entries[row].id;
+    s32 count;
+
+    switch (type) {
+    case SHOP_ENTRY_ITEM:
+        count = SysMenuSearchItem(id);
+        if (count == INV_EMPTY) {
+            count = 0;
+        } else {
+            count = INV_COUNT(count);
+        }
+        break;
+    case SHOP_ENTRY_MATERIA:
+        count = ShopCountOwnedMateria(MATERIA_ID(id));
+        break;
+    case SHOP_ENTRY_NONE:
+        count = 0;
+        break;
+    }
+    return count;
+}
+
+// Counts the materia of one kind in the weapons and armor of the available characters.
+static s32 ShopCountEquippedMateria(s32 id) {
+    s32 count = 0;
+    s32 i;
+    s32 j;
+    u8 materiaId;
+    u16 available;
+
+    if (id == MATERIA_NONE) {
+        return 0;
+    }
+    available = Savemap.phs_visibility_mask;
+    materiaId = id;
+    for (i = 0; i < NUM_CHARACTERS; i++) {
+        if ((available >> i) & 1) {
+            for (j = 0; j < NUM_MATERIA_ROW; j++) {
+                if (MATERIA_ID(Savemap.party[i].materia_weapon[j]) == materiaId) {
+                    count++;
+                }
+            }
+            for (j = 0; j < NUM_MATERIA_ROW; j++) {
+                if (MATERIA_ID(Savemap.party[i].materia_armor[j]) == materiaId) {
+                    count++;
+                }
+            }
+        }
+    }
+    return count;
+}
+
+// How many of the chosen goods the available characters wear or have in their materia slots.
+static s32 ShopCountEquipped(void) {
+    s32 count = 0;
+    s32 i;
+    s32 j;
+    s32 type;
+    s32 id;
+    u8 materiaId;
+    u16 available;
+
+    available = Savemap.phs_visibility_mask;
+    id = SHOP_SELECTED_GOODS.id;
+    materiaId = id;
+    for (i = 0; i < NUM_CHARACTERS; i++) {
+        if ((available >> i) & 1) {
+            type = SHOP_SELECTED_GOODS.type;
+            switch (type) {
+            case SHOP_ENTRY_ITEM:
+                if (id >= INV_TYPE_WEAPON_START) {
+                    if (id < INV_TYPE_WEAPON_END) {
+                        if (Savemap.party[i].weapon + INV_TYPE_WEAPON_START == id) {
+                            count++;
+                        }
+                    } else if (id < INV_TYPE_ARMOR_END) {
+                        if (Savemap.party[i].armor + INV_TYPE_ARMOR_START == id) {
+                            count++;
+                        }
+                    } else if (id < INV_TYPE_ACCESSORY_END) {
+                        if (Savemap.party[i].accessory + INV_TYPE_ACCESSORY_START == id) {
+                            count++;
+                        }
+                    }
+                }
+                break;
+            case SHOP_ENTRY_MATERIA:
+                for (j = 0; j < NUM_MATERIA_ROW; j++) {
+                    if (MATERIA_ID(Savemap.party[i].materia_weapon[j]) == materiaId) {
+                        count++;
+                    }
+                }
+                for (j = 0; j < NUM_MATERIA_ROW; j++) {
+                    if (MATERIA_ID(Savemap.party[i].materia_armor[j]) == materiaId) {
+                        count++;
+                    }
+                }
+                break;
+            case SHOP_ENTRY_NONE:
+                break;
+            }
+        }
+    }
+    return count;
+}
+
+// How many of the available characters wear an item.
+static s32 ShopCountEquippedItem(s32 itemId) {
+    s32 count = 0;
+    s32 i;
+
+    for (i = 0; i < NUM_CHARACTERS; i++) {
+        if ((Savemap.phs_visibility_mask >> i) & 1) {
+            if (itemId >= INV_TYPE_WEAPON_START) {
+                if (itemId < INV_TYPE_WEAPON_END) {
+                    if (Savemap.party[i].weapon + INV_TYPE_WEAPON_START == itemId) {
+                        count++;
+                    }
+                } else if (itemId < INV_TYPE_ARMOR_END) {
+                    if (Savemap.party[i].armor + INV_TYPE_ARMOR_START == itemId) {
+                        count++;
+                    }
+                } else if (itemId < INV_TYPE_ACCESSORY_END) {
+#if defined(SHOP_VERTICAL) || defined(RETAIL_PAL)
+                    if (Savemap.party[i].accessory + INV_TYPE_ACCESSORY_START == itemId) {
+#else
+                    // Bug of the original in the demo, JP, JP_INT and USA: the armor is compared, not the accessory.
+                    if (Savemap.party[i].armor + INV_TYPE_ACCESSORY_START == itemId) {
+#endif
+                        count++;
+                    }
+                }
+            }
+        }
+    }
+    return count;
+}
+
+static void ShopInit(void) {
+    s32 unused[2]; // only takes up stack space
+
+    g_ShopPrices = &g_ShopPriceTable;
+#ifdef SHOP_VERTICAL
+    SysMenuSetCursorMovement(&g_ShopMenuTables[SHOP_STATE_COMMAND], 0, 0, 1, NUM_SHOP_COMMANDS, 0, 0, 1,
+                             NUM_SHOP_COMMANDS, 0, 0, WRAP_NONE, WRAP_SAME, SCROLL_NONE);
+#else
+    SysMenuSetCursorMovement(&g_ShopMenuTables[SHOP_STATE_COMMAND], 0, 0, NUM_SHOP_COMMANDS, 1, 0, 0, NUM_SHOP_COMMANDS,
+                             1, 0, 0, WRAP_SAME, WRAP_NONE, SCROLL_NONE);
+#endif
+    SysMenuSetCursorMovement(&g_ShopMenuTables[SHOP_STATE_SELL_ITEM], 0, 0, 2, SHOP_SELL_ROWS, 0, 0, 2,
+                             MAX_INVENTORY_COUNT / 2, 0, 0, WRAP_NEXT, WRAP_NONE, SCROLL_NONE);
+    SysMenuSetCursorMovement(&g_ShopMenuTables[SHOP_STATE_SELL_MATERIA], 0, 0, 1, SHOP_SELL_ROWS, 0, 0, 1,
+                             MAX_MATERIA_COUNT, 0, 0, WRAP_NONE, WRAP_NONE, SCROLL_NONE);
+    SysMenuStoreCharacterClutToRam(g_ShopClutBackup);
+    DrawSync(0);
+    SysMenuStoreFontPageVram(g_ShopFontVramBackup);
+    DrawSync(0);
+    SysMenuStoreAvatarClutVram(g_ShopAvatarClutVramBackup);
+    DrawSync(0);
+    SysMenuLoadAvatars();
+    g_ShopState = SHOP_STATE_COMMAND;
+}
+
+// How many more of the chosen goods the party can carry.
+static s32 ShopGetBuyLimit(void) {
+    s32 equipped = ShopCountEquipped();
+
+    return MAX_INVENTORY_STACK - ShopCountOwned() - equipped;
+}
+
+static s32 ShopHasFreeMateriaSlot(void) {
+    s32 found = 0;
+    s32 i;
+
+    for (i = 0; i < MAX_MATERIA_COUNT; i++) {
+        if (Savemap.materia[i] == MATERIA_EMPTY) {
+            found = 1;
+        }
+    }
+    return found;
+}
+
+static inline s32 ShopAdd(s32 a, s32 b) { return a + b; }
+
+// In the vertical layout the option and list loops share their index.
+#ifdef SHOP_VERTICAL
+#define SHOP_CHOICE(state) g_ShopMenuTables[state].row
+#define SHOP_LIST_INDEX j
+#else
+#define SHOP_CHOICE(state) g_ShopMenuTables[state].column
+#define SHOP_LIST_INDEX i
+#endif
+
+static inline void ShopHandleSellMateria(void) {
+    if (g_ShopMenuTables[SHOP_STATE_SELL_MATERIA].scrolling == SCROLL_NONE) {
+        if (g_Pad0KeysPressed & PAD_CIRCLE) {
+            if (SHOP_SELECTED_MATERIA != MATERIA_EMPTY) {
+                PlaySfx(SFX_PURCHASE);
+                Savemap.gil += ShopGetMateriaSellPrice(SHOP_SELECTED_MATERIA);
+                SHOP_SELECTED_MATERIA = MATERIA_EMPTY;
+            } else {
+                PlaySfx(SFX_MENU_BAD);
+            }
+        } else if (g_Pad0KeysPressed & PAD_CROSS) {
+            g_ShopState = SHOP_STATE_SELL;
+            PlaySfx(SFX_MENU_BACK);
+        }
+    }
+}
+
+// A step of ten may not reach the upper limit exactly, even when the
+// player can afford it. Decrements always stop at one.
+#define SHOP_QUANTITY_STEP 10
+
+static inline void ShopDecreaseQuantity(s32 step) {
+    g_ShopQuantity -= step;
+    if (g_ShopQuantity <= 0) {
+        g_ShopQuantity = 1;
+    }
+}
+
+static inline void ShopBuyItems(s32 id) {
+    SystemMenuRemovePartyGold(g_ShopPrices->item[id] * g_ShopQuantity);
+    PlaySfx(SFX_PURCHASE);
+    SysMenuAddItem(id | INV_STACK(g_ShopQuantity));
+    g_ShopState = SHOP_STATE_BUY;
+}
+
+static inline void ShopSellItems(s32 id) {
+    SysMenuRemoveItem(id | INV_STACK(g_ShopQuantity));
+    SystemMenuAddPartyGold((g_ShopPrices->item[id] >> 1) * g_ShopQuantity);
+    PlaySfx(SFX_PURCHASE);
+    g_ShopState = SHOP_STATE_SELL_ITEM;
+}
+
+// Returns nothing in spite of the s32; void compiles to other code.
+static s32 ShopUpdate(s32 frame) {
+#ifdef SHOP_VERTICAL
+    s32 optionX;
+#endif
+    MenuRect gearWindow;
+    RECT rect;
+    u8 unused[256]; // only takes up stack space
+    s32 i, j, k, off, top, row, id, owned, equipped, rows, x, y, color, type, growth, count;
+    const char* name;
+
+    if (g_ShopFadeState == MENU_FADE_IN) {
+        if (ShopDoFade(-10) == 0) {
+            g_ShopFadeState = MENU_FADE_ACTIVE;
+        }
+    } else if (g_ShopFadeState == MENU_FADE_OUT) {
+        if (ShopDoFade(10) == 255) {
+            g_ShopFadeState = MENU_FADE_DONE;
+        }
+    }
+    g_MateriaInfo = g_ShopMateriaInfo = g_ShopMateriaInfoBuffer;
+    ShopDrawTitle();
+    switch (g_ShopState) {
+    case SHOP_STATE_SELL:
+        SysMenuDebugMark(0x80);
+#ifdef SHOP_VERTICAL
+        optionX = g_ShopWindows[SHOP_WND_SELL_KIND].x - 13;
+        SysMenuDrawCursor(optionX,
+                          g_ShopWindows[SHOP_WND_SELL_KIND].y + ShopAdd(g_ShopMenuTables[SHOP_STATE_SELL].row * 16, 8));
+        for (j = 0; j < NUM_SHOP_SELL_KINDS; j++) {
+            optionX = g_ShopWindows[SHOP_WND_SELL_KIND].x + 12;
+            SysMenuDrawString(optionX, ShopAdd(g_ShopWindows[SHOP_WND_SELL_KIND].y, j * 16 + 6),
+                              g_ShopOptions[NUM_SHOP_COMMANDS + j], TEXT_WHITE);
+        }
+#else
+        SysMenuDrawCursor(g_ShopWindows[SHOP_WND_SELL_KIND].x +
+                              ShopAdd(g_ShopMenuTables[SHOP_STATE_SELL].column * SHOP_SELL_STEP, 6) - 19,
+                          g_ShopWindows[SHOP_WND_SELL_KIND].y + 8);
+        SysMenuDrawString(g_ShopWindows[SHOP_WND_SELL_KIND].x + 12, g_ShopWindows[SHOP_WND_SELL_KIND].y + 6,
+                          g_ShopText[SHOP_TEXT_SELL_KIND], TEXT_WHITE);
+#endif
+        SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_SELL_KIND]);
+#ifdef SHOP_VERTICAL
+        if (frame & 2) {
+            optionX = g_ShopWindows[SHOP_WND_COMMANDS].x - 19;
+            SysMenuDrawCursor(optionX, g_ShopWindows[SHOP_WND_COMMANDS].y +
+                                           ShopAdd(g_ShopMenuTables[SHOP_STATE_COMMAND].row * 16, 8));
+        }
+        for (j = 0; j < NUM_SHOP_COMMANDS; j++) {
+            optionX = g_ShopWindows[SHOP_WND_COMMANDS].x + 8;
+            SysMenuDrawString(optionX, ShopAdd(g_ShopWindows[SHOP_WND_COMMANDS].y, j * 16 + 6), g_ShopOptions[j],
+                              TEXT_WHITE);
+        }
+#else
+        if (frame & 2) {
+            SysMenuDrawCursor(g_ShopWindows[SHOP_WND_COMMANDS].x + g_ShopMenuTables[SHOP_STATE_COMMAND].column * 30 -
+                                  19,
+                              g_ShopWindows[SHOP_WND_COMMANDS].y + 8);
+        }
+        SysMenuDrawString(g_ShopWindows[SHOP_WND_COMMANDS].x + 8, g_ShopWindows[SHOP_WND_COMMANDS].y + 6,
+                          g_ShopText[SHOP_TEXT_COMMANDS], TEXT_WHITE);
+#endif
+        SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_COMMANDS]);
+        SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_SELL_LIST]);
+        SysMenuDrawString(12, 11, g_ShopMessages[g_ShopMessageSet][SHOP_MESSAGE_SELL], TEXT_WHITE);
+        break;
+    case SHOP_STATE_COMMAND:
+        SysMenuDebugMark(0x80);
+        SysMenuDrawString(12, 11, g_ShopMessages[g_ShopMessageSet][SHOP_MESSAGE_WELCOME], TEXT_WHITE);
+#ifdef SHOP_VERTICAL
+        optionX = g_ShopWindows[SHOP_WND_COMMANDS].x - 19;
+        SysMenuDrawCursor(optionX, g_ShopWindows[SHOP_WND_COMMANDS].y +
+                                       ShopAdd(g_ShopMenuTables[SHOP_STATE_COMMAND].row * 16, 8));
+        for (j = 0; j < NUM_SHOP_COMMANDS; j++) {
+            optionX = g_ShopWindows[SHOP_WND_COMMANDS].x + 8;
+            SysMenuDrawString(optionX, ShopAdd(g_ShopWindows[SHOP_WND_COMMANDS].y, j * 16 + 6), g_ShopOptions[j],
+                              TEXT_WHITE);
+        }
+#else
+        SysMenuDrawCursor(g_ShopWindows[SHOP_WND_COMMANDS].x + g_ShopMenuTables[SHOP_STATE_COMMAND].column * 30 - 19,
+                          g_ShopWindows[SHOP_WND_COMMANDS].y + 8);
+        SysMenuDrawString(g_ShopWindows[SHOP_WND_COMMANDS].x + 8, g_ShopWindows[SHOP_WND_COMMANDS].y + 6,
+                          g_ShopText[SHOP_TEXT_COMMANDS], TEXT_WHITE);
+#endif
+        SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_COMMANDS]);
+        break;
+    case SHOP_STATE_SELL_MATERIA:
+        owned = ShopCountOwnedMateria(MATERIA_ID(SHOP_SELECTED_MATERIA));
+        equipped = ShopCountEquippedMateria(MATERIA_ID(SHOP_SELECTED_MATERIA));
+        SysMenuDrawCursor(208, g_ShopMenuTables[SHOP_STATE_SELL_MATERIA].row * 12 + 100);
+        SysMenuDrawString(12, 11, g_ShopMessages[g_ShopMessageSet][SHOP_MESSAGE_SELL], TEXT_WHITE);
+        if (SHOP_SELECTED_MATERIA != MATERIA_EMPTY) {
+            SysMenuDrawString(16, g_ShopWindows[SHOP_WND_SELL_MAT_1].y + 6,
+                              SysKernGetString(STRING_MATERIA, MATERIA_ID(SHOP_SELECTED_MATERIA), KERNEL_DESCRIPTION),
+                              TEXT_WHITE);
+        }
+        SysMenuDebugMark(10);
+        g_MateriaInfoMode = 1;
+        SysParseMateriaEquip(SHOP_SELECTED_MATERIA);
+        ShopDrawMateriaInfo(SHOP_SELECTED_MATERIA, frame, &g_ShopDrawEnv[g_ShopBuffer]);
+        setRECT(&rect, 0, 5, 364, 219);
+        SysMenuSetDrawenv(&g_ShopDrawEnv[g_ShopBuffer], &rect);
+        rows = SHOP_SELL_ROWS;
+        if (g_ShopMenuTables[SHOP_STATE_SELL_MATERIA].scrolling != SCROLL_NONE) {
+            rows = SHOP_SELL_ROWS + 1;
+        }
+        for (SHOP_LIST_INDEX = 0; SHOP_LIST_INDEX < rows; SHOP_LIST_INDEX++) {
+            if (Savemap.materia[SHOP_LIST_INDEX + g_ShopMenuTables[SHOP_STATE_SELL_MATERIA].rowOffset] !=
+                MATERIA_EMPTY) {
+                name = SysGetMateriaName(
+                    MATERIA_ID(Savemap.materia[SHOP_LIST_INDEX + g_ShopMenuTables[SHOP_STATE_SELL_MATERIA].rowOffset]));
+                SysMenuDrawString(
+                    246, SHOP_LIST_INDEX * 12 + ShopAdd(g_ShopMenuTables[SHOP_STATE_SELL_MATERIA].scrollAnimY * 3, 98),
+                    name, TEXT_WHITE);
+            }
+        }
+        g_ShopScrollbar.visibleRows = SHOP_SELL_ROWS;
+        g_ShopScrollbar.totalRows = MAX_MATERIA_COUNT;
+        g_ShopScrollbar.topRow = g_ShopMenuTables[SHOP_STATE_SELL_MATERIA].rowOffset;
+        g_ShopScrollbar.track.x = 352;
+        g_ShopScrollbar.track.y = 97;
+        g_ShopScrollbar.track.w = 10;
+        g_ShopScrollbar.track.h = 121;
+        SysMenuDrawScrollbar(&g_ShopScrollbar);
+        for (SHOP_LIST_INDEX = 0; SHOP_LIST_INDEX < rows; SHOP_LIST_INDEX++) {
+            color = SysMenuGetMateriaColor(
+                MATERIA_ID(Savemap.materia[SHOP_LIST_INDEX + g_ShopMenuTables[SHOP_STATE_SELL_MATERIA].rowOffset]));
+            if (Savemap.materia[SHOP_LIST_INDEX + g_ShopMenuTables[SHOP_STATE_SELL_MATERIA].rowOffset] !=
+                MATERIA_EMPTY) {
+                SysMenuDrawTexturedRect(
+                    232, SHOP_LIST_INDEX * 12 + ShopAdd(g_ShopMenuTables[SHOP_STATE_SELL_MATERIA].scrollAnimY * 3, 98),
+                    128, 32, 16, 16, color, 0);
+            }
+        }
+        setRECT(&rect, 0, 97, 364, 121);
+        SysMenuSetDrawenv(&g_ShopDrawEnv[g_ShopBuffer], &rect);
+#ifndef MENU_LOCALIZED
+        SysMenuDraw8widthFont(g_ShopWindows[SHOP_WND_GIL_OWNED].x - 38, g_ShopWindows[SHOP_WND_GIL_OWNED].y - 4,
+                              g_ShopText[SHOP_TEXT_GIL_AFTER], TEXT_CYAN);
+#endif
+        SysMenuDrawDigitsWithoutLeadingZeroes(
+            g_ShopWindows[SHOP_WND_GIL_OWNED].x + 35, g_ShopWindows[SHOP_WND_GIL_OWNED].y - 4,
+            ShopGetMateriaSellPrice(SHOP_SELECTED_MATERIA) + Savemap.gil, 10, TEXT_WHITE);
+#ifndef MENU_LOCALIZED
+        SysMenuDraw8widthFont(18, g_ShopWindows[SHOP_WND_GIL_OWNED].y - 1, g_ShopText[SHOP_TEXT_MASTER_PRICE],
+                              TEXT_CYAN);
+#endif
+        SysMenuDrawDigitsWithoutLeadingZeroes(124, g_ShopWindows[SHOP_WND_GIL_OWNED].y - 1,
+                                              ShopGetMateriaMasterPrice(SHOP_SELECTED_MATERIA), 10, TEXT_WHITE);
+#ifndef MENU_LOCALIZED
+        SysMenuDraw8widthFont(18, g_ShopWindows[SHOP_WND_GIL_OWNED].y - 13, g_ShopText[SHOP_TEXT_PRICE], TEXT_CYAN);
+#endif
+        SysMenuDrawDigitsWithoutLeadingZeroes(124, g_ShopWindows[SHOP_WND_GIL_OWNED].y - 13,
+                                              ShopGetMateriaSellPrice(SHOP_SELECTED_MATERIA), 10, TEXT_WHITE);
+#ifndef MENU_LOCALIZED
+        SysMenuDraw8widthFont(g_ShopWindows[SHOP_WND_GIL_OWNED].x + 18, g_ShopWindows[SHOP_WND_GIL_OWNED].y + 11,
+                              g_ShopText[SHOP_TEXT_GIL], TEXT_CYAN);
+#endif
+        SysMenuDrawDigitsWithoutLeadingZeroes(g_ShopWindows[SHOP_WND_GIL_OWNED].x + 35,
+                                              g_ShopWindows[SHOP_WND_GIL_OWNED].y + 11, Savemap.gil, 10, TEXT_WHITE);
+#ifndef MENU_LOCALIZED
+        SysMenuDraw8widthFont(18, g_ShopWindows[SHOP_WND_GIL_OWNED].y + 11, g_ShopText[SHOP_TEXT_OWNED], TEXT_CYAN);
+#endif
+        SysMenuDrawDigitsWithoutLeadingZeroes(SHOP_OWNED_X, g_ShopWindows[SHOP_WND_GIL_OWNED].y + 11, owned,
+                                              SHOP_OWNED_DIGITS, TEXT_WHITE);
+#ifndef MENU_LOCALIZED
+        SysMenuDraw8widthFont(113, g_ShopWindows[SHOP_WND_GIL_OWNED].y + 11, g_ShopText[SHOP_TEXT_EQUIPPED], TEXT_CYAN);
+#endif
+        SysMenuDrawDigitsWithoutLeadingZeroes(138, g_ShopWindows[SHOP_WND_GIL_OWNED].y + 11, equipped, 8, TEXT_WHITE);
+        setRECT(&rect, 0, 0, 255, 255);
+        SysMenuSetDrawMode(0, 1, MENU_TPAGE(1), &rect);
+#ifdef MENU_LOCALIZED
+        SysMenuDrawString(g_ShopWindows[SHOP_WND_GIL_OWNED].x + 18, g_ShopWindows[SHOP_WND_GIL_OWNED].y + 9,
+                          g_ShopText[SHOP_TEXT_GIL], TEXT_CYAN);
+        SysMenuDrawString(18, g_ShopWindows[SHOP_WND_GIL_OWNED].y + 9, g_ShopText[SHOP_TEXT_OWNED], TEXT_CYAN);
+        SysMenuDrawString(SHOP_EQUIPPED_X, g_ShopWindows[SHOP_WND_GIL_OWNED].y + 9, g_ShopText[SHOP_TEXT_EQUIPPED],
+                          TEXT_CYAN);
+        SysMenuDrawString(g_ShopWindows[SHOP_WND_GIL_OWNED].x - SHOP_BALANCE_OFFSET,
+                          g_ShopWindows[SHOP_WND_GIL_OWNED].y - 6, g_ShopText[SHOP_TEXT_GIL_AFTER], TEXT_CYAN);
+        SysMenuDrawString(18, g_ShopWindows[SHOP_WND_GIL_OWNED].y - 3, g_ShopText[SHOP_TEXT_MASTER_PRICE], TEXT_CYAN);
+        SysMenuDrawString(18, g_ShopWindows[SHOP_WND_GIL_OWNED].y - 15, g_ShopText[SHOP_TEXT_PRICE], TEXT_CYAN);
+#endif
+        SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_SELL_MAT_0]);
+        SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_SELL_MAT_1]);
+        SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_SELL_MAT_2]);
+        SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_SELL_MAT_3]);
+        break;
+    case SHOP_STATE_BUY_QUANTITY:
+        id = SHOP_SELECTED_GOODS.id;
+        g_ShopWindows[SHOP_WND_QUANTITY].y =
+            g_ShopWindows[SHOP_WND_GOODS].y + ShopAdd(g_ShopMenuTables[SHOP_STATE_BUY].row * 16, 6);
+        setRECT(&rect, 0, 0, 256, 256);
+        SysMenuSetWindowRect(&gearWindow,
+                             g_ShopWindows[SHOP_WND_QUANTITY].x + ShopAdd(g_ShopWindows[SHOP_WND_QUANTITY].w, -230),
+                             g_ShopWindows[SHOP_WND_QUANTITY].y + g_ShopWindows[SHOP_WND_QUANTITY].h - 3, 230, 48);
+        SysMenuDrawDigitsWithoutLeadingZeroes(g_ShopWindows[SHOP_WND_QUANTITY].x + 40,
+                                              g_ShopWindows[SHOP_WND_QUANTITY].y + 10, g_ShopQuantity, 10, TEXT_WHITE);
+        SysMenuDrawDigitsWithoutLeadingZeroes(g_ShopWindows[SHOP_WND_QUANTITY].x + 40,
+                                              g_ShopWindows[SHOP_WND_QUANTITY].y + 23,
+                                              g_ShopPrices->item[INV_ID(id)] * g_ShopQuantity, 10, TEXT_WHITE);
+#ifndef MENU_LOCALIZED
+        SysMenuDraw8widthFont(g_ShopWindows[SHOP_WND_QUANTITY].x + 6, g_ShopWindows[SHOP_WND_QUANTITY].y + 10,
+                              g_ShopText[SHOP_TEXT_QUANTITY], TEXT_CYAN);
+        SysMenuDraw8widthFont(g_ShopWindows[SHOP_WND_QUANTITY].x + 6, g_ShopWindows[SHOP_WND_QUANTITY].y + 23,
+                              g_ShopText[SHOP_TEXT_TOTAL], TEXT_CYAN);
+#endif
+        SysMenuSetDrawMode(0, 1, MENU_TPAGE(1), &rect);
+#ifdef MENU_LOCALIZED
+        SysMenuDrawString(g_ShopWindows[SHOP_WND_QUANTITY].x + 6, g_ShopWindows[SHOP_WND_QUANTITY].y + 8,
+                          g_ShopText[SHOP_TEXT_QUANTITY], TEXT_CYAN);
+        SysMenuDrawString(g_ShopWindows[SHOP_WND_QUANTITY].x + 6, g_ShopWindows[SHOP_WND_QUANTITY].y + 21,
+                          g_ShopText[SHOP_TEXT_TOTAL], TEXT_CYAN);
+#endif
+        SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_QUANTITY]);
+        if (id >= INV_TYPE_WEAPON_START && id < INV_TYPE_WEAPON_END) {
+            type = SHOP_GEAR_WEAPON;
+        } else if (id >= INV_TYPE_ARMOR_START && id < INV_TYPE_ARMOR_END) {
+            type = SHOP_GEAR_ARMOR;
+        } else {
+            type = SHOP_GEAR_NONE;
+        }
+        if (type != SHOP_GEAR_NONE) {
+            SysMenuDrawString(gearWindow.x + 16, gearWindow.y + 9,
+                              SysKernGetString(STRING_BATTLE_MESSAGE, MENU_TEXT_SLOTS, KERNEL_NAME), TEXT_CYAN);
+            SysMenuDrawString(gearWindow.x + 16, gearWindow.y + 29,
+                              SysKernGetString(STRING_BATTLE_MESSAGE, MENU_TEXT_GROWTH, KERNEL_NAME), TEXT_CYAN);
+            switch (type) {
+            case SHOP_GEAR_WEAPON:
+                ShopDrawMateriaSlots(gearWindow.x + 92, gearWindow.y + 9,
+                                     g_WeaponTable[id - INV_TYPE_WEAPON_START].materiaSlot);
+                growth = g_WeaponTable[id - INV_TYPE_WEAPON_START].materiaGrowth;
+                break;
+            case SHOP_GEAR_ARMOR:
+                ShopDrawMateriaSlots(gearWindow.x + 92, gearWindow.y + 9,
+                                     g_ArmorTable[id - INV_TYPE_ARMOR_START].materiaSlot);
+                growth = g_ArmorTable[id - INV_TYPE_ARMOR_START].materiaGrowth;
+                break;
+            }
+            if (growth >= 4) { // does not occur; only some versions have a fifth text
+                growth = 4;
+            } else if (growth < 0) {
+                growth = 4;
+            }
+            x = SysGetSingleStringWidth(g_ShopEquipText[EQUIP_TEXT_GROWTH + growth]);
+            SysMenuDrawString(gearWindow.x - ShopAdd(x / 2, -146), gearWindow.y + 29,
+                              g_ShopEquipText[EQUIP_TEXT_GROWTH + growth], TEXT_WHITE);
+            SysMenuSetDrawMode(0, 1, MENU_TPAGE(1), &rect);
+            SysMenuDrawWindow(&gearWindow);
+        }
+    case SHOP_STATE_BUY:
+        SysMenuDebugMark(0x80);
+        owned = ShopCountOwned();
+        equipped = ShopCountEquipped();
+        switch (g_ShopState) {
+        case SHOP_STATE_BUY:
+            SysMenuDrawString(12, 11, g_ShopMessages[g_ShopMessageSet][SHOP_MESSAGE_BUY], TEXT_WHITE);
+            break;
+        case SHOP_STATE_BUY_QUANTITY:
+            SysMenuDrawString(12, 11, g_ShopMessages[g_ShopMessageSet][SHOP_MESSAGE_BUY_QUANTITY], TEXT_WHITE);
+            break;
+        }
+#ifndef MENU_LOCALIZED
+        SysMenuDraw8widthFont(g_ShopWindows[SHOP_WND_GIL_OWNED].x + 18, g_ShopWindows[SHOP_WND_GIL_OWNED].y + 10,
+                              g_ShopText[SHOP_TEXT_GIL], TEXT_CYAN);
+#endif
+        SysMenuDrawDigitsWithoutLeadingZeroes(g_ShopWindows[SHOP_WND_GIL_OWNED].x + 35,
+                                              g_ShopWindows[SHOP_WND_GIL_OWNED].y + 22, Savemap.gil, 10, TEXT_WHITE);
+#ifndef MENU_LOCALIZED
+        SysMenuDraw8widthFont(g_ShopWindows[SHOP_WND_GIL_OWNED].x + 18, g_ShopWindows[SHOP_WND_GIL_OWNED].y + 44,
+                              g_ShopText[SHOP_TEXT_OWNED], TEXT_CYAN);
+#endif
+        SysMenuDrawDigitsWithoutLeadingZeroes(g_ShopWindows[SHOP_WND_GIL_OWNED].x + 35,
+                                              g_ShopWindows[SHOP_WND_GIL_OWNED].y + 56, owned, 10, TEXT_WHITE);
+#ifndef MENU_LOCALIZED
+        SysMenuDraw8widthFont(g_ShopWindows[SHOP_WND_GIL_OWNED].x + 18, g_ShopWindows[SHOP_WND_GIL_OWNED].y + 68,
+                              g_ShopText[SHOP_TEXT_EQUIPPED], TEXT_CYAN);
+#endif
+        SysMenuDrawDigitsWithoutLeadingZeroes(g_ShopWindows[SHOP_WND_GIL_OWNED].x + 35,
+                                              g_ShopWindows[SHOP_WND_GIL_OWNED].y + 80, equipped, 10, TEXT_WHITE);
+        setRECT(&rect, 0, 0, 256, 256);
+        SysMenuSetDrawMode(0, 1, MENU_TPAGE(1), &rect);
+#ifdef MENU_LOCALIZED
+        SysMenuDrawString(g_ShopWindows[SHOP_WND_GIL_OWNED].x + 18, g_ShopWindows[SHOP_WND_GIL_OWNED].y + 10,
+                          g_ShopText[SHOP_TEXT_GIL], TEXT_CYAN);
+        SysMenuDrawString(g_ShopWindows[SHOP_WND_GIL_OWNED].x + 18, g_ShopWindows[SHOP_WND_GIL_OWNED].y + 44,
+                          g_ShopText[SHOP_TEXT_OWNED], TEXT_CYAN);
+        SysMenuDrawString(g_ShopWindows[SHOP_WND_GIL_OWNED].x + 18, g_ShopWindows[SHOP_WND_GIL_OWNED].y + 68,
+                          g_ShopText[SHOP_TEXT_EQUIPPED], TEXT_CYAN);
+#endif
+        id = SHOP_SELECTED_GOODS.id;
+        switch (SHOP_SELECTED_GOODS.type) {
+        case SHOP_ENTRY_ITEM:
+            SysMenuDrawString(16, g_ShopWindows[SHOP_WND_DESC].y + 6,
+                              SysKernGetString(STRING_ITEM, id, KERNEL_DESCRIPTION), TEXT_WHITE);
+            break;
+        case SHOP_ENTRY_MATERIA:
+            SysMenuDrawString(16, g_ShopWindows[SHOP_WND_DESC].y + 6,
+                              SysKernGetString(STRING_MATERIA, MATERIA_ID(id), KERNEL_DESCRIPTION), TEXT_WHITE);
+            break;
+        case SHOP_ENTRY_NONE:
+            break;
+        }
+        setRECT(&rect, 0, 5, 364, 219);
+        SysMenuSetDrawenv(&g_ShopDrawEnv[g_ShopBuffer], &rect);
+        rows = SHOP_BUY_ROWS;
+        if (g_ShopMenuTables[SHOP_STATE_BUY].scrolling != SCROLL_NONE) {
+            rows = SHOP_BUY_ROWS + 1;
+        }
+        for (k = 0; k < rows; k++) {
+            if (k + g_ShopMenuTables[SHOP_STATE_BUY].rowOffset >= g_Shops[g_ShopId].count) {
+                break;
+            }
+            id = g_Shops[g_ShopId].entries[k + g_ShopMenuTables[SHOP_STATE_BUY].rowOffset].id;
+            top = g_ShopMenuTables[SHOP_STATE_BUY].scrollAnimY * 4 + g_ShopWindows[SHOP_WND_GOODS].y;
+            off = k * 16 + 8;
+            y = top + off;
+            switch (g_Shops[g_ShopId].entries[k + g_ShopMenuTables[SHOP_STATE_BUY].rowOffset].type) {
+            case SHOP_ENTRY_ITEM:
+                SysMenuDrawString(44, y, SysKernGetString(STRING_ITEM, id, KERNEL_NAME), TEXT_WHITE);
+                ShopDrawItemIcon(26, y - 3, id, 0);
+                SysMenuDrawDigitsWithoutLeadingZeroes(156, y, g_ShopPrices->item[INV_ID(id)], 10, TEXT_WHITE);
+                break;
+            case SHOP_ENTRY_MATERIA:
+                SysMenuDrawString(40, y, SysKernGetString(STRING_MATERIA, MATERIA_ID(id), KERNEL_NAME), TEXT_WHITE);
+                SysMenuDrawTexturedRect(26, y, 128, 32, 16, 16, SysMenuGetMateriaColor(MATERIA_ID(id)), 0);
+                SysMenuDrawDigitsWithoutLeadingZeroes(156, y, g_ShopPrices->materia[MATERIA_ID(id)], 10, TEXT_WHITE);
+                break;
+            case SHOP_ENTRY_NONE:
+                break;
+            }
+            setRECT(&rect, 0, 0, 256, 256);
+            SysMenuSetDrawMode(0, 1, MENU_TPAGE(1), &rect);
+        }
+        if (g_Shops[g_ShopId].count > SHOP_BUY_ROWS) {
+            g_ShopScrollbar.visibleRows = SHOP_BUY_ROWS;
+            g_ShopScrollbar.totalRows = g_Shops[g_ShopId].count;
+            g_ShopScrollbar.topRow = g_ShopMenuTables[SHOP_STATE_BUY].rowOffset;
+            g_ShopScrollbar.track.x = g_ShopWindows[SHOP_WND_GOODS].x + g_ShopWindows[SHOP_WND_GOODS].w - 13;
+            g_ShopScrollbar.track.y = g_ShopWindows[SHOP_WND_GOODS].y + 3;
+            g_ShopScrollbar.track.w = 10;
+            g_ShopScrollbar.track.h = g_ShopWindows[SHOP_WND_GOODS].h - 6;
+            SysMenuDrawScrollbar(&g_ShopScrollbar);
+        }
+        setRECT(&rect, g_ShopWindows[SHOP_WND_GOODS].x, g_ShopWindows[SHOP_WND_GOODS].y + 4,
+                g_ShopWindows[SHOP_WND_GOODS].w, g_ShopWindows[SHOP_WND_GOODS].h - 7);
+        SysMenuSetDrawenv(&g_ShopDrawEnv[g_ShopBuffer], &rect);
+        if (g_ShopState != SHOP_STATE_BUY_QUANTITY || (frame & 2)) {
+            SysMenuDrawCursor(0,
+                              g_ShopWindows[SHOP_WND_GOODS].y + ShopAdd(g_ShopMenuTables[SHOP_STATE_BUY].row * 16, 11));
+        }
+        ShopDrawPartyComparison(frame);
+        SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_DESC]);
+        SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_PARTY]);
+        SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_GIL_OWNED]);
+        SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_GOODS]);
+        break;
+    case SHOP_STATE_SELL_QUANTITY:
+        if (g_ShopMenuTables[SHOP_STATE_SELL_ITEM].column == 0) {
+            x = g_ShopPanelSlide * 36 + 182;
+        } else {
+            x = -(g_ShopPanelSlide * 36);
+        }
+        owned = INV_COUNT(SHOP_DISPLAYED_STACK);
+        equipped = ShopCountEquippedItem(INV_ID(SHOP_DISPLAYED_STACK));
+        id = INV_ID(SHOP_DISPLAYED_STACK);
+        SysMenuDrawString(12, 11, g_ShopMessages[g_ShopMessageSet][SHOP_MESSAGE_SELL_QUANTITY], TEXT_WHITE);
+#ifdef MENU_LOCALIZED
+        SysMenuDrawString(x + 18, 58, g_ShopText[SHOP_TEXT_QUANTITY], TEXT_CYAN);
+        SysMenuDrawString(x + 18, 70, g_ShopText[SHOP_TEXT_TOTAL], TEXT_CYAN);
+        SysMenuDrawString(x + 18, 82, g_ShopText[SHOP_TEXT_GIL_AFTER], TEXT_CYAN);
+        SysMenuDrawString(x + 66, 133, g_ShopText[SHOP_TEXT_GIL], TEXT_CYAN);
+        SysMenuDrawString(x + 66, 167, g_ShopText[SHOP_TEXT_OWNED], TEXT_CYAN);
+        SysMenuDrawString(x + 66, 191, g_ShopText[SHOP_TEXT_EQUIPPED], TEXT_CYAN);
+#endif
+        SysMenuDrawDigitsWithoutLeadingZeroes(x + 83, 60, g_ShopQuantity, 10, TEXT_WHITE);
+        SysMenuDrawDigitsWithoutLeadingZeroes(x + 83, 72, (g_ShopPrices->item[id] >> 1) * g_ShopQuantity, 10,
+                                              TEXT_WHITE);
+#ifndef MENU_LOCALIZED
+        SysMenuDraw8widthFont(x + 18, 60, g_ShopText[SHOP_TEXT_QUANTITY], TEXT_CYAN);
+        SysMenuDraw8widthFont(x + 18, 72, g_ShopText[SHOP_TEXT_TOTAL], TEXT_CYAN);
+        SysMenuDraw8widthFont(x + 18, 84, g_ShopText[SHOP_TEXT_GIL_AFTER], TEXT_CYAN);
+#endif
+        SysMenuDrawDigitsWithoutLeadingZeroes(x + 83, 96, Savemap.gil + (g_ShopPrices->item[id] >> 1) * g_ShopQuantity,
+                                              10, TEXT_WHITE);
+#ifndef MENU_LOCALIZED
+        SysMenuDraw8widthFont(x + 66, 135, g_ShopText[SHOP_TEXT_GIL], TEXT_CYAN);
+#endif
+        SysMenuDrawDigitsWithoutLeadingZeroes(x + 83, 147, Savemap.gil, 10, TEXT_WHITE);
+#ifndef MENU_LOCALIZED
+        SysMenuDraw8widthFont(x + 66, 169, g_ShopText[SHOP_TEXT_OWNED], TEXT_CYAN);
+#endif
+        SysMenuDrawDigitsWithoutLeadingZeroes(x + 83, 181, owned, 10, TEXT_WHITE);
+#ifndef MENU_LOCALIZED
+        SysMenuDraw8widthFont(x + 66, 193, g_ShopText[SHOP_TEXT_EQUIPPED], TEXT_CYAN);
+#endif
+        SysMenuDrawDigitsWithoutLeadingZeroes(x + 83, 205, equipped, 10, TEXT_WHITE);
+        setRECT(&rect, 0, 0, 256, 256);
+        SysMenuSetDrawMode(0, 1, MENU_TPAGE(1), &rect);
+        SysMenuSetWindowRect(&gearWindow, x, 50, 170, 171);
+        SysMenuDrawWindow(&gearWindow);
+        if (g_ShopPanelSlide != 0) {
+            g_ShopPanelSlide--;
+        }
+    case SHOP_STATE_SELL_ITEM:
+        if (g_ShopState == SHOP_STATE_SELL_QUANTITY) {
+            if (frame & 2) {
+                SysMenuDrawCursor(g_ShopMenuTables[SHOP_STATE_SELL_ITEM].column * 166 + 3,
+                                  g_ShopMenuTables[SHOP_STATE_SELL_ITEM].row * 16 + 60);
+            }
+        } else {
+            SysMenuDrawString(12, 11, g_ShopMessages[g_ShopMessageSet][SHOP_MESSAGE_SELL], TEXT_WHITE);
+            SysMenuDrawCursor(g_ShopMenuTables[SHOP_STATE_SELL_ITEM].column * 166 + 3,
+                              g_ShopMenuTables[SHOP_STATE_SELL_ITEM].row * 16 + 60);
+        }
+        id = CURSOR_CELL(g_ShopMenuTables[SHOP_STATE_SELL_ITEM]);
+        if (Savemap.inventory[id] != INV_EMPTY) {
+            SysMenuDrawString(16, 35, SysKernGetString(STRING_ITEM, INV_ID(Savemap.inventory[id]), KERNEL_DESCRIPTION),
+                              TEXT_WHITE);
+        }
+        setRECT(&rect, 0, 5, 364, 219);
+        SysMenuSetDrawenv(&g_ShopDrawEnv[g_ShopBuffer], &rect);
+        g_ShopScrollbar.visibleRows = SHOP_SELL_ROWS;
+        g_ShopScrollbar.totalRows = MAX_INVENTORY_COUNT / 2;
+        g_ShopScrollbar.topRow = g_ShopMenuTables[SHOP_STATE_SELL_ITEM].rowOffset;
+        g_ShopScrollbar.track.x = 352;
+        g_ShopScrollbar.track.y = 53;
+        g_ShopScrollbar.track.w = 10;
+        g_ShopScrollbar.track.h = 165;
+        SysMenuDrawScrollbar(&g_ShopScrollbar);
+        SysMenuDebugMark(9);
+        rows = SHOP_SELL_ROWS + 1;
+        if (g_ShopMenuTables[SHOP_STATE_SELL_ITEM].scrolling == SCROLL_NONE) {
+            rows = SHOP_SELL_ROWS;
+        }
+        for (j = 0; j < rows; j++) {
+            i = 0;
+            row = j * 16;
+            x = (g_ShopMenuTables[SHOP_STATE_SELL_ITEM].rowOffset + j) * 2;
+            do {
+                if (Savemap.inventory[x + i] != INV_EMPTY) {
+                    id = INV_ID(Savemap.inventory[x + i]);
+                    color = (SysMenuGetInventoryRestrictionMask(id) & ITEM_RESTRICT_SELL) == 0 ? TEXT_WHITE : TEXT_GREY;
+                    name = SysKernGetString(STRING_ITEM, id, KERNEL_NAME);
+                    SysMenuDrawString(i * 166 + SHOP_ITEM_NAME_X,
+                                      row + ShopAdd(g_ShopMenuTables[SHOP_STATE_SELL_ITEM].scrollAnimY * 4, 58), name,
+                                      color);
+                }
+                i++;
+            } while (i < 2);
+        }
+        for (j = 0; j < rows; j++) {
+            x = (g_ShopMenuTables[SHOP_STATE_SELL_ITEM].rowOffset + j) * 2;
+            for (i = 0; i < 2; i++) {
+                if (Savemap.inventory[x + i] != INV_EMPTY) {
+                    id = INV_ID(Savemap.inventory[x + i]);
+                    count = INV_COUNT(Savemap.inventory[x + i]);
+                    color = (SysMenuGetInventoryRestrictionMask(id) & ITEM_RESTRICT_SELL) == 0 ? TEXT_WHITE : TEXT_GREY;
+                    ShopDrawItemIcon(i * 166 + SHOP_ITEM_ICON_X,
+                                     j * 16 + ShopAdd(g_ShopMenuTables[SHOP_STATE_SELL_ITEM].scrollAnimY * 4, 56), id,
+                                     0);
+                    SysMenuDrawSingleFontLetter(i * 166 + SHOP_ITEM_COLON_X,
+                                                j * 16 +
+                                                    ShopAdd(g_ShopMenuTables[SHOP_STATE_SELL_ITEM].scrollAnimY * 4, 60),
+                                                FONT_COLON, color);
+                    SysMenuDrawDigitsWithoutLeadingZeroes(
+                        i * 166 + SHOP_ITEM_COUNT_X,
+                        j * 16 + ShopAdd(g_ShopMenuTables[SHOP_STATE_SELL_ITEM].scrollAnimY * 4, 59), count, 3, color);
+                }
+            }
+        }
+        setRECT(&rect, 0, 53, 364, 165);
+        SysMenuSetDrawenv(&g_ShopDrawEnv[g_ShopBuffer], &rect);
+        SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_DESC]);
+        SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_SELL_LIST]);
+        break;
+    }
+    setRECT(&rect, 0, 0, 256, 256);
+    SysMenuSetDrawMode(0, 1, MENU_TPAGE(1), &rect);
+    SysMenuDrawWindow(&g_ShopWindows[SHOP_WND_MESSAGE]);
+    if (g_ShopFadeState != MENU_FADE_ACTIVE) {
+        return 0;
+    }
+    // The cursor moves after drawing. Confirm acts on the new selection.
+    SysMenuHandleButtons(&g_ShopMenuTables[g_ShopState]);
+    switch (g_ShopState) {
+    case SHOP_STATE_COMMAND:
+        if (g_Pad0KeysPressed & PAD_CIRCLE) {
+            switch (SHOP_CHOICE(SHOP_STATE_COMMAND)) {
+            case SHOP_COMMAND_BUY:
+                PlaySfx(SFX_MENU_CURSOR_MOVE);
+                SHOP_LIST_INDEX = SHOP_BUY_ROWS;
+                if (g_Shops[g_ShopId].count <= SHOP_BUY_ROWS) {
+                    SHOP_LIST_INDEX = g_Shops[g_ShopId].count;
+                }
+                SysMenuSetCursorMovement(&g_ShopMenuTables[SHOP_STATE_BUY], 0, 0, 1, SHOP_LIST_INDEX, 0, 0, 1,
+                                         g_Shops[g_ShopId].count, 0, 0, WRAP_NONE, WRAP_NONE, SCROLL_NONE);
+                g_ShopState = SHOP_STATE_BUY;
+                break;
+            case SHOP_COMMAND_SELL:
+#ifdef SHOP_VERTICAL
+                SysMenuSetCursorMovement(&g_ShopMenuTables[SHOP_STATE_SELL], 0, 0, 1, NUM_SHOP_SELL_KINDS, 0, 0, 1,
+                                         NUM_SHOP_SELL_KINDS, 0, 0, WRAP_NONE, WRAP_SAME, SCROLL_NONE);
+#else
+                SysMenuSetCursorMovement(&g_ShopMenuTables[SHOP_STATE_SELL], 0, 0, NUM_SHOP_SELL_KINDS, 1, 0, 0,
+                                         NUM_SHOP_SELL_KINDS, 1, 0, 0, WRAP_SAME, WRAP_NONE, SCROLL_NONE);
+#endif
+                g_ShopState = SHOP_STATE_SELL;
+                break;
+            case SHOP_COMMAND_EXIT:
+                PlaySfx(SFX_MENU_CURSOR_MOVE);
+                g_ShopFadeState = MENU_FADE_DONE;
+                break;
+            }
+        } else if (g_Pad0KeysPressed & PAD_CROSS) {
+            g_ShopFadeState = MENU_FADE_OUT;
+            PlaySfx(SFX_MENU_BACK);
+        }
+        break;
+    case SHOP_STATE_BUY:
+        if (g_Pad0KeysPressed & PAD_CIRCLE) {
+            id = SHOP_SELECTED_GOODS.id;
+            switch (SHOP_SELECTED_GOODS.type) {
+            case SHOP_ENTRY_ITEM:
+                if (g_ShopPrices->item[id] <= Savemap.gil && ShopGetBuyLimit() > 0) {
+                    PlaySfx(SFX_MENU_CURSOR_MOVE);
+                    g_ShopState = SHOP_STATE_BUY_QUANTITY;
+                    g_ShopQuantity = 1;
+                } else {
+                    PlaySfx(SFX_MENU_BAD);
+                }
+                break;
+            case SHOP_ENTRY_MATERIA:
+                id = MATERIA_ID(id);
+                if (g_ShopPrices->materia[id] <= Savemap.gil && ShopHasFreeMateriaSlot()) {
+                    SysMenuAddMateria(id);
+                    Savemap.gil -= g_ShopPrices->materia[id];
+                    PlaySfx(SFX_PURCHASE);
+                } else {
+                    PlaySfx(SFX_MENU_BAD);
+                }
+                break;
+            case SHOP_ENTRY_NONE:
+                break;
+            }
+        } else if (g_Pad0KeysPressed & PAD_CROSS) {
+            g_ShopState = SHOP_STATE_COMMAND;
+            PlaySfx(SFX_MENU_BACK);
+        }
+        break;
+    case SHOP_STATE_SELL_ITEM:
+        if (g_Pad0KeysPressed & PAD_CIRCLE) {
+            id = SHOP_SELECTED_STACK;
+            if (id != INV_EMPTY && (SysMenuGetInventoryRestrictionMask(INV_ID(id)) & ITEM_RESTRICT_SELL) == 0) {
+                PlaySfx(SFX_MENU_CURSOR_MOVE);
+                g_ShopPanelSlide = 10;
+                g_ShopQuantity = 1;
+                g_ShopState = SHOP_STATE_SELL_QUANTITY;
+            } else {
+                PlaySfx(SFX_MENU_BAD);
+            }
+        } else if (g_Pad0KeysPressed & PAD_CROSS) {
+            g_ShopState = SHOP_STATE_SELL;
+            PlaySfx(SFX_MENU_BACK);
+        }
+        break;
+    case SHOP_STATE_SELL_MATERIA:
+        ShopHandleSellMateria();
+        break;
+    case SHOP_STATE_BUY_QUANTITY:
+        id = SHOP_SELECTED_GOODS.id;
+        if (g_Pad0KeysPressed & PAD_CIRCLE) {
+            ShopBuyItems(id);
+        } else if ((g_Pad0KeysRepeat & PAD_RIGHT) && g_ShopQuantity < ShopGetBuyLimit()) {
+            if (Savemap.gil >= g_ShopPrices->item[id] * (g_ShopQuantity + 1)) {
+                g_ShopQuantity++;
+            }
+        } else if ((g_Pad0KeysRepeat & PAD_UP) && g_ShopQuantity + SHOP_QUANTITY_STEP < ShopGetBuyLimit()) {
+            if (Savemap.gil >= g_ShopPrices->item[id] * (g_ShopQuantity + SHOP_QUANTITY_STEP)) {
+                g_ShopQuantity += SHOP_QUANTITY_STEP;
+            }
+        } else if (g_Pad0KeysRepeat & PAD_LEFT) {
+            ShopDecreaseQuantity(1);
+        } else if (g_Pad0KeysRepeat & PAD_DOWN) {
+            ShopDecreaseQuantity(SHOP_QUANTITY_STEP);
+        } else if (g_Pad0KeysPressed & PAD_CROSS) {
+            g_ShopState = SHOP_STATE_BUY;
+            PlaySfx(SFX_MENU_BACK);
+        }
+        break;
+    case SHOP_STATE_SELL_QUANTITY:
+        if (g_ShopPanelSlide == 0) {
+            count = INV_COUNT(SHOP_SELECTED_STACK);
+            id = INV_ID(SHOP_SELECTED_STACK);
+            if (g_Pad0KeysPressed & PAD_CIRCLE) {
+                ShopSellItems(id);
+            } else if (g_Pad0KeysPressed & PAD_CROSS) {
+                g_ShopState = SHOP_STATE_SELL_ITEM;
+                PlaySfx(SFX_MENU_BACK);
+            } else if ((g_Pad0KeysRepeat & PAD_RIGHT) && g_ShopQuantity < count) {
+                g_ShopQuantity++;
+            } else if ((g_Pad0KeysRepeat & PAD_UP) && g_ShopQuantity + SHOP_QUANTITY_STEP < count) {
+                g_ShopQuantity += SHOP_QUANTITY_STEP;
+            } else if (g_Pad0KeysRepeat & PAD_LEFT) {
+                ShopDecreaseQuantity(1);
+            } else if (g_Pad0KeysRepeat & PAD_DOWN) {
+                ShopDecreaseQuantity(SHOP_QUANTITY_STEP);
+            }
+        }
+        break;
+    case SHOP_STATE_SELL:
+        if (g_Pad0KeysPressed & PAD_CIRCLE) {
+            PlaySfx(SFX_MENU_CURSOR_MOVE);
+            if (SHOP_CHOICE(SHOP_STATE_SELL) != SHOP_SELL_KIND_ITEM) {
+                SysMenuSetCursorMovement(&g_ShopMenuTables[SHOP_STATE_SELL_MATERIA], 0, 0, 1, SHOP_SELL_ROWS, 0, 0, 1,
+                                         MAX_MATERIA_COUNT, 0, 0, WRAP_NONE, WRAP_NONE, SCROLL_NONE);
+                g_ShopState = SHOP_STATE_SELL_MATERIA;
+            } else {
+                g_ShopState = SHOP_STATE_SELL_ITEM;
+            }
+        } else if (g_Pad0KeysPressed & PAD_CROSS) {
+            g_ShopState = SHOP_STATE_COMMAND;
+            PlaySfx(SFX_MENU_BACK);
+        }
+        break;
+    }
+    return 0;
+}
+
+static void ShopRestoreVram(void) {
+    SysMenuLoadCharacterClutFromRam(g_ShopClutBackup);
+    SysMenuRestoreFontPageVram(g_ShopFontVramBackup);
+    SysMenuRestoreAvatarClutVram(g_ShopAvatarClutVramBackup);
+    VSync(0);
+    PutDispEnv(&g_ShopDispEnv[0]);
+    PutDrawEnv(&g_ShopDrawEnv[1]);
+}
+
+void SHOPMENU_Main(s32 shopId) {
+    s32 frame;
+
+    SysMenuCreateDrawenvDispenv(g_ShopDrawEnv, g_ShopDispEnv);
+    ShopOpen(shopId);
+    g_ShopFadeState = MENU_FADE_IN;
+    ShopInit();
+    frame = 0;
+    g_ShopBuffer = 0;
+    while (1) {
+        InputUpdateKeyStates();
+        SysMenuSetPoly(g_MenuPolyBuffers[g_ShopBuffer]);
+        g_ShopOt = &g_ShopOtags[g_ShopBuffer];
+        ClearOTag(g_ShopOt, 1);
+        SysMenuSetOtag(g_ShopOt);
+        ShopUpdate(frame);
+        if (g_ShopFadeState == MENU_FADE_DONE) {
+            break;
+        }
+        DrawSync(0);
+        VSync(0);
+        PutDispEnv(&g_ShopDispEnv[g_ShopBuffer]);
+        PutDrawEnv(&g_ShopDrawEnv[g_ShopBuffer]);
+        DrawOTag(g_ShopOt);
+        g_ShopBuffer ^= 1;
+        frame++;
+    }
+    ShopRestoreVram();
+    VSync(0);
+    PutDispEnv(&g_ShopDispEnv[1]);
+    PutDrawEnv(&g_ShopDrawEnv[0]);
+}

@@ -1,0 +1,15 @@
+// Names of magic_boost that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_boost__MagicDispatch
+#define MagicDrawBattleImpact magic_boost__MagicDrawBattleImpact
+#define MagicDrawDust magic_boost__MagicDrawDust
+#define MagicSpawnAttack magic_boost__MagicSpawnAttack
+#define MagicStart magic_boost__MagicStart
+#define MagicUpdateAttack magic_boost__MagicUpdateAttack
+#define g_MagicBattleImpact magic_boost__g_MagicBattleImpact
+#define g_MagicBattleImpactFrameCount magic_boost__g_MagicBattleImpactFrameCount
+#define g_MagicDust magic_boost__g_MagicDust
+#define g_MagicDustFrames magic_boost__g_MagicDustFrames
+#define g_MagicEntryData magic_boost__g_MagicEntryData
+#define g_MagicTexture magic_boost__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

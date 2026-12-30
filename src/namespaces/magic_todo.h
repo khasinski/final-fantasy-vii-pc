@@ -1,0 +1,16 @@
+// Names of magic_todo that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_todo__MagicDispatch
+#define MagicDrawPuffs magic_todo__MagicDrawPuffs
+#define MagicSelectPage magic_todo__MagicSelectPage
+#define MagicSpawnSmoke magic_todo__MagicSpawnSmoke
+#define MagicStart magic_todo__MagicStart
+#define MagicUpdateSmoke magic_todo__MagicUpdateSmoke
+#define g_MagicNextPuff magic_todo__g_MagicNextPuff
+#define g_MagicPageTask magic_todo__g_MagicPageTask
+#define g_MagicPages magic_todo__g_MagicPages
+#define g_MagicPrimBuffer magic_todo__g_MagicPrimBuffer
+#define g_MagicPuff magic_todo__g_MagicPuff
+#define g_MagicPuffs magic_todo__g_MagicPuffs
+#define g_MagicTexture magic_todo__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

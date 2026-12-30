@@ -1,0 +1,10 @@
+// Data that magic_veget takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x009B0, g_MagicTexture)
+DISC_ASSET(0x06A50, g_MagicItem0)
+DISC_ASSET(0x094D4, g_MagicItem1)
+DISC_ASSET(0x0AF38, g_MagicItem2)
+DISC_ASSET(0x0C99C, g_MagicItem3)
+DISC_ASSET(0x0F240, g_MagicItem4)
+DISC_ASSET(0x106A4, g_MagicItem5)
+DISC_ASSET(0x12050, g_MagicItem6)
+DISC_ASSET(0x136AC, g_MagicItem7)

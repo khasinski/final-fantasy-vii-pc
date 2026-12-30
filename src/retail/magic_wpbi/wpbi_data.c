@@ -1,0 +1,4 @@
+//! PSYQ=3.3 CC1=2.6.3
+// Settings of the effect wpbi.
+#include "../magic/effect_data.h"
+VECTOR g_MagicForward = {0, 0, -0x1000};

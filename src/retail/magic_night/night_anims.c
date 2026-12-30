@@ -1,0 +1,26 @@
+//! PSYQ=3.3 CC1=2.6.3
+// The animations of the effect night, between its pictures and models.
+#include "../magic/effect_data.h"
+
+SPRITE_ANIM(9) g_NightSwirlAnim = {
+    SPRITE_ANIM_MARK, 9, {
+        SPRITE_FRAME(SPRITE_TRANS, -32, -32, 192, 64, PAGE(1, 832, 0), PALETTE(1), 64, 63, 64, 63),
+        SPRITE_FRAME(SPRITE_TRANS, -32, -32, 128, 64, PAGE(1, 832, 0), PALETTE(1), 64, 64, 64, 63),
+        SPRITE_FRAME(SPRITE_TRANS, -32, -32, 64, 64, PAGE(1, 832, 0), PALETTE(1), 64, 64, 64, 63),
+        SPRITE_FRAME(SPRITE_TRANS, -32, -32, 0, 64, PAGE(1, 832, 0), PALETTE(1), 64, 64, 64, 63),
+        SPRITE_CELL(64, SPRITE_TRANS, 3, 0, PAGE(1, 832, 0), PALETTE(1)),
+        SPRITE_CELL(64, SPRITE_TRANS, 2, 0, PAGE(1, 832, 0), PALETTE(1)),
+        SPRITE_CELL(64, SPRITE_TRANS, 1, 0, PAGE(1, 832, 0), PALETTE(1)),
+        SPRITE_CELL(64, SPRITE_TRANS, 0, 0, PAGE(1, 832, 0), PALETTE(1)),
+        SPRITE_FRAME(SPRITE_TRANS, -32, -32, 192, 64, PAGE(1, 832, 0), PALETTE(1), 64, 63, 64, 63),
+    },
+};
+
+SPRITE_ANIM(16) g_NightSoulAnim = {
+    SPRITE_ANIM_MARK, 16, {
+        SPRITE_ROW_64(SPRITE_TRANS, 0, PAGE(1, 768, 0), PALETTE(0)),
+        SPRITE_ROW_64(SPRITE_TRANS, 1, PAGE(1, 768, 0), PALETTE(0)),
+        SPRITE_ROW_64(SPRITE_TRANS, 2, PAGE(1, 768, 0), PALETTE(0)),
+        SPRITE_ROW_64(SPRITE_TRANS, 3, PAGE(1, 768, 0), PALETTE(0)),
+    },
+};

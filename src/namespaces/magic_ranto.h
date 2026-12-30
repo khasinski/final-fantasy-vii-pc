@@ -1,0 +1,18 @@
+// Names of magic_ranto that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_ranto__MagicDispatch
+#define MagicDrawDust magic_ranto__MagicDrawDust
+#define MagicFlipPage magic_ranto__MagicFlipPage
+#define MagicStart magic_ranto__MagicStart
+#define MagicUpdateDash magic_ranto__MagicUpdateDash
+#define g_MagicCenter magic_ranto__g_MagicCenter
+#define g_MagicDust magic_ranto__g_MagicDust
+#define g_MagicDustFrames magic_ranto__g_MagicDustFrames
+#define g_MagicEntryData magic_ranto__g_MagicEntryData
+#define g_MagicPages magic_ranto__g_MagicPages
+#define g_MagicPrimBuffer magic_ranto__g_MagicPrimBuffer
+#define g_MagicRound magic_ranto__g_MagicRound
+#define g_MagicRoundFrames magic_ranto__g_MagicRoundFrames
+#define g_MagicTargets magic_ranto__g_MagicTargets
+#define g_MagicTexture magic_ranto__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

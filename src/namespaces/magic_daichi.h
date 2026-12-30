@@ -1,0 +1,19 @@
+// Names of magic_daichi that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_daichi__MagicDispatch
+#define MagicDrawRibbon magic_daichi__MagicDrawRibbon
+#define MagicDrawSparkle magic_daichi__MagicDrawSparkle
+#define MagicFlipPage magic_daichi__MagicFlipPage
+#define MagicSpawnLight magic_daichi__MagicSpawnLight
+#define MagicStart magic_daichi__MagicStart
+#define MagicUpdateLight magic_daichi__MagicUpdateLight
+#define MagicUpdateRibbon magic_daichi__MagicUpdateRibbon
+#define g_MagicEntryData magic_daichi__g_MagicEntryData
+#define g_MagicPages magic_daichi__g_MagicPages
+#define g_MagicPrimBuffer magic_daichi__g_MagicPrimBuffer
+#define g_MagicRibbonCount magic_daichi__g_MagicRibbonCount
+#define g_MagicRibbons magic_daichi__g_MagicRibbons
+#define g_MagicSparkle magic_daichi__g_MagicSparkle
+#define g_MagicSparkles magic_daichi__g_MagicSparkles
+#define g_MagicTexture magic_daichi__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

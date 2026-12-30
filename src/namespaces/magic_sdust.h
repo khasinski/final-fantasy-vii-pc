@@ -1,0 +1,23 @@
+// Names of magic_sdust that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddRays magic_sdust__MagicAddRays
+#define MagicBeginAnimation magic_sdust__MagicBeginAnimation
+#define MagicDispatch magic_sdust__MagicDispatch
+#define MagicDrawHit magic_sdust__MagicDrawHit
+#define MagicDrawRing magic_sdust__MagicDrawRing
+#define MagicSelectPage magic_sdust__MagicSelectPage
+#define MagicStart magic_sdust__MagicStart
+#define MagicUpdateStars magic_sdust__MagicUpdateStars
+#define g_BattleTrianglesDrawn magic_sdust__g_BattleTrianglesDrawn
+#define g_MagicEntryData magic_sdust__g_MagicEntryData
+#define g_MagicGlow magic_sdust__g_MagicGlow
+#define g_MagicHit magic_sdust__g_MagicHit
+#define g_MagicPageTask magic_sdust__g_MagicPageTask
+#define g_MagicPages magic_sdust__g_MagicPages
+#define g_MagicPrimBuffer magic_sdust__g_MagicPrimBuffer
+#define g_MagicRingModel magic_sdust__g_MagicRingModel
+#define g_MagicSkyTiles magic_sdust__g_MagicSkyTiles
+#define g_MagicStar magic_sdust__g_MagicStar
+#define g_MagicStars magic_sdust__g_MagicStars
+#define g_MagicTargets magic_sdust__g_MagicTargets
+#define g_MagicTexture magic_sdust__g_MagicTexture
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

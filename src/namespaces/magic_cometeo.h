@@ -1,0 +1,37 @@
+// Names of magic_cometeo that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_cometeo__MagicDispatch
+#define MagicDrawBurst magic_cometeo__MagicDrawBurst
+#define MagicDrawComet magic_cometeo__MagicDrawComet
+#define MagicDrawCrater magic_cometeo__MagicDrawCrater
+#define MagicDrawRock magic_cometeo__MagicDrawRock
+#define MagicDrawSpark magic_cometeo__MagicDrawSpark
+#define MagicFlipPage magic_cometeo__MagicFlipPage
+#define MagicStart magic_cometeo__MagicStart
+#define MagicUpdateShower magic_cometeo__MagicUpdateShower
+#define g_MagicBurst magic_cometeo__g_MagicBurst
+#define g_MagicBurstFrameCount magic_cometeo__g_MagicBurstFrameCount
+#define g_MagicCaster magic_cometeo__g_MagicCaster
+#define g_MagicCenter magic_cometeo__g_MagicCenter
+#define g_MagicCometCore magic_cometeo__g_MagicCometCore
+#define g_MagicCometRotation magic_cometeo__g_MagicCometRotation
+#define g_MagicCometScale magic_cometeo__g_MagicCometScale
+#define g_MagicCometShadow magic_cometeo__g_MagicCometShadow
+#define g_MagicCometShadowMatrix magic_cometeo__g_MagicCometShadowMatrix
+#define g_MagicCometTail magic_cometeo__g_MagicCometTail
+#define g_MagicCrater magic_cometeo__g_MagicCrater
+#define g_MagicCraterBlastModel magic_cometeo__g_MagicCraterBlastModel
+#define g_MagicCraterDomeModel magic_cometeo__g_MagicCraterDomeModel
+#define g_MagicCraterMatrix magic_cometeo__g_MagicCraterMatrix
+#define g_MagicPage magic_cometeo__g_MagicPage
+#define g_MagicPrimBuffer magic_cometeo__g_MagicPrimBuffer
+#define g_MagicRock magic_cometeo__g_MagicRock
+#define g_MagicRockModel magic_cometeo__g_MagicRockModel
+#define g_MagicRockModel2 magic_cometeo__g_MagicRockModel2
+#define g_MagicRockShadow magic_cometeo__g_MagicRockShadow
+#define g_MagicRockShadowMatrix magic_cometeo__g_MagicRockShadowMatrix
+#define g_MagicTargets magic_cometeo__g_MagicTargets
+#define g_MagicTexture magic_cometeo__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested
+#define g_CometeoCraterModel g_MagicCraterDomeModel // two names of one address in the original
+#define g_CometeoRockModel g_MagicRockModel // two names of one address in the original

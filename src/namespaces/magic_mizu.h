@@ -1,0 +1,20 @@
+// Names of magic_mizu that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_mizu__MagicDispatch
+#define MagicDrawDrop magic_mizu__MagicDrawDrop
+#define MagicDrawJet magic_mizu__MagicDrawJet
+#define MagicDrawSplash magic_mizu__MagicDrawSplash
+#define MagicFlipPage magic_mizu__MagicFlipPage
+#define MagicSpawnPath magic_mizu__MagicSpawnPath
+#define MagicStart magic_mizu__MagicStart
+#define MagicUpdatePath magic_mizu__MagicUpdatePath
+#define g_MagicJet magic_mizu__g_MagicJet
+#define g_MagicJetFrame magic_mizu__g_MagicJetFrame
+#define g_MagicJetRotation magic_mizu__g_MagicJetRotation
+#define g_MagicJetScale magic_mizu__g_MagicJetScale
+#define g_MagicPages magic_mizu__g_MagicPages
+#define g_MagicPrimBuffer magic_mizu__g_MagicPrimBuffer
+#define g_MagicSplash magic_mizu__g_MagicSplash
+#define g_MagicSplashFrames magic_mizu__g_MagicSplashFrames
+#define g_MagicTexture magic_mizu__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,15 @@
+// Names of magic_hatena that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_hatena__MagicBeginAnimation
+#define MagicDispatch magic_hatena__MagicDispatch
+#define MagicDrawDust magic_hatena__MagicDrawDust
+#define MagicSelectPage magic_hatena__MagicSelectPage
+#define MagicStart magic_hatena__MagicStart
+#define MagicUpdateDust magic_hatena__MagicUpdateDust
+#define g_MagicDust magic_hatena__g_MagicDust
+#define g_MagicPageTask magic_hatena__g_MagicPageTask
+#define g_MagicPages magic_hatena__g_MagicPages
+#define g_MagicPrimBuffer magic_hatena__g_MagicPrimBuffer
+#define g_MagicTarget magic_hatena__g_MagicTarget
+#define g_MagicTexture magic_hatena__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

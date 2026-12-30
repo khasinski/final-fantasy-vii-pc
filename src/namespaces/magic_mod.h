@@ -1,0 +1,22 @@
+// Names of magic_mod that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_mod__MagicAttachTarget
+#define MagicDispatch magic_mod__MagicDispatch
+#define MagicDrawGlow magic_mod__MagicDrawGlow
+#define MagicDrawSparkle magic_mod__MagicDrawSparkle
+#define MagicDrawStreak magic_mod__MagicDrawStreak
+#define MagicFlipPage magic_mod__MagicFlipPage
+#define MagicStart magic_mod__MagicStart
+#define MagicUpdateAttack magic_mod__MagicUpdateAttack
+#define MagicUpdateSparkles magic_mod__MagicUpdateSparkles
+#define g_MagicEntryData magic_mod__g_MagicEntryData
+#define g_MagicGlow magic_mod__g_MagicGlow
+#define g_MagicGlowAngles magic_mod__g_MagicGlowAngles
+#define g_MagicPages magic_mod__g_MagicPages
+#define g_MagicPrimBuffer magic_mod__g_MagicPrimBuffer
+#define g_MagicSparkle magic_mod__g_MagicSparkle
+#define g_MagicStreak magic_mod__g_MagicStreak
+#define g_MagicTexture magic_mod__g_MagicTexture
+#define g_MagicTrail magic_mod__g_MagicTrail
+#define g_MagicUnusedAngles magic_mod__g_MagicUnusedAngles
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

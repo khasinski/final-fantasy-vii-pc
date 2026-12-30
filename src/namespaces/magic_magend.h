@@ -1,0 +1,14 @@
+// Names of magic_magend that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_magend__MagicAttachTarget
+#define MagicDispatch magic_magend__MagicDispatch
+#define MagicDrawDrop magic_magend__MagicDrawDrop
+#define MagicFlipPage magic_magend__MagicFlipPage
+#define MagicStart magic_magend__MagicStart
+#define MagicUpdateDrops magic_magend__MagicUpdateDrops
+#define g_MagicDone magic_magend__g_MagicDone
+#define g_MagicDrop magic_magend__g_MagicDrop
+#define g_MagicPages magic_magend__g_MagicPages
+#define g_MagicPrimBuffer magic_magend__g_MagicPrimBuffer
+#define g_MagicTexture magic_magend__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

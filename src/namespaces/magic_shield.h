@@ -1,0 +1,20 @@
+// Names of magic_shield that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_shield__MagicAttachTarget
+#define MagicDrawFist magic_shield__MagicDrawFist
+#define MagicFlashScreen magic_shield__MagicFlashScreen
+#define MagicFlipPage magic_shield__MagicFlipPage
+#define MagicLaunch magic_shield__MagicLaunch
+#define MagicMoveFist magic_shield__MagicMoveFist
+#define MagicStart magic_shield__MagicStart
+#define MagicStartBoth magic_shield__MagicStartBoth
+#define MagicUpdateFists magic_shield__MagicUpdateFists
+#define g_MagicBothFists magic_shield__g_MagicBothFists
+#define g_MagicFist magic_shield__g_MagicFist
+#define g_MagicFistModels magic_shield__g_MagicFistModels
+#define g_MagicFistRotation magic_shield__g_MagicFistRotation
+#define g_MagicFlashLevel magic_shield__g_MagicFlashLevel
+#define g_MagicFlightTime magic_shield__g_MagicFlightTime
+#define g_MagicPages magic_shield__g_MagicPages
+#define g_MagicPrimBuffer magic_shield__g_MagicPrimBuffer
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

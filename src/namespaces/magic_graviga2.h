@@ -1,0 +1,24 @@
+// Names of magic_graviga2 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddSpark magic_graviga2__MagicAddSpark
+#define MagicDispatch magic_graviga2__MagicDispatch
+#define MagicDrawShockwave magic_graviga2__MagicDrawShockwave
+#define MagicDrawSphere magic_graviga2__MagicDrawSphere
+#define MagicDrawTunnel magic_graviga2__MagicDrawTunnel
+#define MagicFlipPage magic_graviga2__MagicFlipPage
+#define MagicStart magic_graviga2__MagicStart
+#define MagicUpdateAttack magic_graviga2__MagicUpdateAttack
+#define MagicUpdateSparks magic_graviga2__MagicUpdateSparks
+#define g_MagicCenter magic_graviga2__g_MagicCenter
+#define g_MagicLightning magic_graviga2__g_MagicLightning
+#define g_MagicLightningFrames magic_graviga2__g_MagicLightningFrames
+#define g_MagicPage magic_graviga2__g_MagicPage
+#define g_MagicPrimBuffer magic_graviga2__g_MagicPrimBuffer
+#define g_MagicShockwave magic_graviga2__g_MagicShockwave
+#define g_MagicSpark magic_graviga2__g_MagicSpark
+#define g_MagicSphere magic_graviga2__g_MagicSphere
+#define g_MagicTargets magic_graviga2__g_MagicTargets
+#define g_MagicTexture magic_graviga2__g_MagicTexture
+#define g_MagicTunnel magic_graviga2__g_MagicTunnel
+#define g_MagicTunnelRotation magic_graviga2__g_MagicTunnelRotation
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

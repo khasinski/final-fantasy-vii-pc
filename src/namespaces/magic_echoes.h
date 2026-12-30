@@ -1,0 +1,14 @@
+// Names of magic_echoes that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_echoes__MagicAttachTarget
+#define MagicDispatch magic_echoes__MagicDispatch
+#define MagicDrawPuff magic_echoes__MagicDrawPuff
+#define MagicFlipPage magic_echoes__MagicFlipPage
+#define MagicStart magic_echoes__MagicStart
+#define MagicUpdatePuffs magic_echoes__MagicUpdatePuffs
+#define g_MagicPages magic_echoes__g_MagicPages
+#define g_MagicPrimBuffer magic_echoes__g_MagicPrimBuffer
+#define g_MagicPuff magic_echoes__g_MagicPuff
+#define g_MagicPuffFrames magic_echoes__g_MagicPuffFrames
+#define g_MagicTexture magic_echoes__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

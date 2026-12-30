@@ -1,0 +1,16 @@
+// Names of magic_slow that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_slow__MagicDispatch
+#define MagicDrawClock magic_slow__MagicDrawClock
+#define MagicFlipPage magic_slow__MagicFlipPage
+#define MagicStart magic_slow__MagicStart
+#define MagicStepMorph magic_slow__MagicStepMorph
+#define g_MagicCenter magic_slow__g_MagicCenter
+#define g_MagicMatrix magic_slow__g_MagicMatrix
+#define g_MagicPages magic_slow__g_MagicPages
+#define g_MagicPrimBuffer magic_slow__g_MagicPrimBuffer
+#define g_MagicShell magic_slow__g_MagicShell
+#define g_MagicTargets magic_slow__g_MagicTargets
+#define g_MagicTexture magic_slow__g_MagicTexture
+#define g_MagicVertices magic_slow__g_MagicVertices
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

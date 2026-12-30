@@ -1,0 +1,17 @@
+// Names of magic_magma2 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddParticle magic_magma2__MagicAddParticle
+#define MagicDispatch magic_magma2__MagicDispatch
+#define MagicDrawEruption magic_magma2__MagicDrawEruption
+#define MagicFlipPage magic_magma2__MagicFlipPage
+#define MagicStart magic_magma2__MagicStart
+#define MagicUpdatePath magic_magma2__MagicUpdatePath
+#define g_MagicFlashLevel magic_magma2__g_MagicFlashLevel
+#define g_MagicPages magic_magma2__g_MagicPages
+#define g_MagicParticle magic_magma2__g_MagicParticle
+#define g_MagicParticles magic_magma2__g_MagicParticles
+#define g_MagicPathStart magic_magma2__g_MagicPathStart
+#define g_MagicPrimBuffer magic_magma2__g_MagicPrimBuffer
+#define g_MagicTargets magic_magma2__g_MagicTargets
+#define g_MagicTexture magic_magma2__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

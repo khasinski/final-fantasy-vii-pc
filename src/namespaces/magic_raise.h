@@ -1,0 +1,20 @@
+// Names of magic_raise that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDrawLight magic_raise__MagicDrawLight
+#define MagicDrawRing magic_raise__MagicDrawRing
+#define MagicDrawSmoke magic_raise__MagicDrawSmoke
+#define MagicSelectPage magic_raise__MagicSelectPage
+#define MagicSpawnSmoke magic_raise__MagicSpawnSmoke
+#define g_MagicCaster magic_raise__g_MagicCaster
+#define g_MagicEntryData magic_raise__g_MagicEntryData
+#define g_MagicLight magic_raise__g_MagicLight
+#define g_MagicPageTask magic_raise__g_MagicPageTask
+#define g_MagicPages magic_raise__g_MagicPages
+#define g_MagicPrimBuffer magic_raise__g_MagicPrimBuffer
+#define g_MagicRingModel magic_raise__g_MagicRingModel
+#define g_MagicSmoke magic_raise__g_MagicSmoke
+#define g_MagicTarget magic_raise__g_MagicTarget
+#define g_MagicTargets magic_raise__g_MagicTargets
+#define g_MagicTexture magic_raise__g_MagicTexture
+#define g_MagicVariant magic_raise__g_MagicVariant
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

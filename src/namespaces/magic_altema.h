@@ -1,0 +1,17 @@
+// Names of magic_altema that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_altema__MagicBeginAnimation
+#define MagicDispatch magic_altema__MagicDispatch
+#define MagicDrawGlow magic_altema__MagicDrawGlow
+#define MagicDrawStar magic_altema__MagicDrawStar
+#define MagicDrawTube magic_altema__MagicDrawTube
+#define MagicSelectPage magic_altema__MagicSelectPage
+#define MagicStart magic_altema__MagicStart
+#define MagicUpdateAttack magic_altema__MagicUpdateAttack
+#define g_MagicGlowModel magic_altema__g_MagicGlowModel
+#define g_MagicPageTask magic_altema__g_MagicPageTask
+#define g_MagicPages magic_altema__g_MagicPages
+#define g_MagicPrimBuffer magic_altema__g_MagicPrimBuffer
+#define g_MagicTargets magic_altema__g_MagicTargets
+#define g_MagicTexture magic_altema__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

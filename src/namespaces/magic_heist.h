@@ -1,0 +1,18 @@
+// Names of magic_heist that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_heist__MagicBeginAnimation
+#define MagicDispatch magic_heist__MagicDispatch
+#define MagicDrawClock magic_heist__MagicDrawClock
+#define MagicGetRotationAxis magic_heist__MagicGetRotationAxis
+#define MagicProjectOntoPlane magic_heist__MagicProjectOntoPlane
+#define MagicRotateAboutAxis magic_heist__MagicRotateAboutAxis
+#define MagicSelectPage magic_heist__MagicSelectPage
+#define MagicStart magic_heist__MagicStart
+#define MagicVerticalDistance magic_heist__MagicVerticalDistance
+#define g_MagicPageTask magic_heist__g_MagicPageTask
+#define g_MagicPages magic_heist__g_MagicPages
+#define g_MagicPrimBuffer magic_heist__g_MagicPrimBuffer
+#define g_MagicTargets magic_heist__g_MagicTargets
+#define g_MagicTexture magic_heist__g_MagicTexture
+#define g_MagicVertices magic_heist__g_MagicVertices
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

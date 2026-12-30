@@ -1,0 +1,11 @@
+// Data that namemenu takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x01E7C, s_CloudTim)
+DISC_ASSET(0x029A0, s_BarretTim)
+DISC_ASSET(0x034C4, s_TifaTim)
+DISC_ASSET(0x03FE8, s_AerithTim)
+DISC_ASSET(0x04B0C, s_RedXiiiTim)
+DISC_ASSET(0x05630, s_YuffieTim)
+DISC_ASSET(0x06154, s_CaitSithTim)
+DISC_ASSET(0x06C78, s_VincentTim)
+DISC_ASSET(0x0779C, s_CidTim)
+DISC_ASSET(0x082C0, s_ChocoboTim)

@@ -1,0 +1,18 @@
+// Names of magic_mdance that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_mdance__MagicBeginAnimation
+#define MagicDispatch magic_mdance__MagicDispatch
+#define MagicDrawSparkle magic_mdance__MagicDrawSparkle
+#define MagicSelectPage magic_mdance__MagicSelectPage
+#define MagicSpawnSparkles magic_mdance__MagicSpawnSparkles
+#define MagicStart magic_mdance__MagicStart
+#define MagicUpdateMixedSparkles magic_mdance__MagicUpdateMixedSparkles
+#define g_MagicCaster magic_mdance__g_MagicCaster
+#define g_MagicEntryData magic_mdance__g_MagicEntryData
+#define g_MagicPageTask magic_mdance__g_MagicPageTask
+#define g_MagicPages magic_mdance__g_MagicPages
+#define g_MagicPrimBuffer magic_mdance__g_MagicPrimBuffer
+#define g_MagicSparkleCluts magic_mdance__g_MagicSparkleCluts
+#define g_MagicSparkleColumns magic_mdance__g_MagicSparkleColumns
+#define g_MagicTargets magic_mdance__g_MagicTargets
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

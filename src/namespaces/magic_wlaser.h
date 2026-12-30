@@ -1,0 +1,16 @@
+// Names of magic_wlaser that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_wlaser__MagicDispatch
+#define MagicDrawBeam magic_wlaser__MagicDrawBeam
+#define MagicDrawSequence magic_wlaser__MagicDrawSequence
+#define MagicFlipPage magic_wlaser__MagicFlipPage
+#define MagicStart magic_wlaser__MagicStart
+#define MagicUpdateLaser magic_wlaser__MagicUpdateLaser
+#define g_MagicAnimations magic_wlaser__g_MagicAnimations
+#define g_MagicBeam magic_wlaser__g_MagicBeam
+#define g_MagicBeamRotation magic_wlaser__g_MagicBeamRotation
+#define g_MagicPages magic_wlaser__g_MagicPages
+#define g_MagicPrimBuffer magic_wlaser__g_MagicPrimBuffer
+#define g_MagicSequence magic_wlaser__g_MagicSequence
+#define g_MagicTexture magic_wlaser__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

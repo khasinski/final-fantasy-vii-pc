@@ -1,0 +1,13 @@
+// Names of magic_tan that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDrawImpactExact magic_tan__MagicDrawImpactExact
+#define MagicDrawShot magic_tan__MagicDrawShot
+#define MagicFlipPage magic_tan__MagicFlipPage
+#define MagicStart magic_tan__MagicStart
+#define g_MagicImpactExact magic_tan__g_MagicImpactExact
+#define g_MagicImpactExactFrameCount magic_tan__g_MagicImpactExactFrameCount
+#define g_MagicImpactTexture magic_tan__g_MagicImpactTexture
+#define g_MagicPages magic_tan__g_MagicPages
+#define g_MagicPrimBuffer magic_tan__g_MagicPrimBuffer
+#define g_MagicShot magic_tan__g_MagicShot
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

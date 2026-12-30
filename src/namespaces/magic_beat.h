@@ -1,0 +1,25 @@
+// Names of magic_beat that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_beat__MagicDispatch
+#define MagicDrawBurst magic_beat__MagicDrawBurst
+#define MagicDrawGlint magic_beat__MagicDrawGlint
+#define MagicDrawPillar magic_beat__MagicDrawPillar
+#define MagicDrawSpark magic_beat__MagicDrawSpark
+#define MagicFlipPage magic_beat__MagicFlipPage
+#define MagicSpawnLight magic_beat__MagicSpawnLight
+#define MagicSpawnSparks magic_beat__MagicSpawnSparks
+#define MagicStart magic_beat__MagicStart
+#define MagicUpdateLight magic_beat__MagicUpdateLight
+#define MagicUpdateSounds magic_beat__MagicUpdateSounds
+#define MagicUpdateSpiral magic_beat__MagicUpdateSpiral
+#define g_MagicBurst magic_beat__g_MagicBurst
+#define g_MagicEntryData magic_beat__g_MagicEntryData
+#define g_MagicGlint magic_beat__g_MagicGlint
+#define g_MagicGlintWork magic_beat__g_MagicGlintWork
+#define g_MagicPages magic_beat__g_MagicPages
+#define g_MagicPillar magic_beat__g_MagicPillar
+#define g_MagicPrimBuffer magic_beat__g_MagicPrimBuffer
+#define g_MagicSpark magic_beat__g_MagicSpark
+#define g_MagicSparkWork magic_beat__g_MagicSparkWork
+#define g_MagicTexture magic_beat__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

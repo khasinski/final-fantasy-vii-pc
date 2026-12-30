@@ -1,0 +1,16 @@
+// Names of magic_onpa that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_onpa__MagicDispatch
+#define MagicDrawRing magic_onpa__MagicDrawRing
+#define MagicDrawStar magic_onpa__MagicDrawStar
+#define MagicFlipPage magic_onpa__MagicFlipPage
+#define MagicSpawnWaves magic_onpa__MagicSpawnWaves
+#define MagicStart magic_onpa__MagicStart
+#define MagicUpdateWaves magic_onpa__MagicUpdateWaves
+#define g_MagicPages magic_onpa__g_MagicPages
+#define g_MagicPrimBuffer magic_onpa__g_MagicPrimBuffer
+#define g_MagicRing magic_onpa__g_MagicRing
+#define g_MagicRingRotation magic_onpa__g_MagicRingRotation
+#define g_MagicStar magic_onpa__g_MagicStar
+#define g_MagicStarFrames magic_onpa__g_MagicStarFrames
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,16 @@
+// Names of magic_gravide that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_gravide__MagicAttachTarget
+#define MagicDrawLightning magic_gravide__MagicDrawLightning
+#define MagicDrawOrb magic_gravide__MagicDrawOrb
+#define MagicDrawSphere magic_gravide__MagicDrawSphere
+#define MagicFlipPage magic_gravide__MagicFlipPage
+#define MagicStart magic_gravide__MagicStart
+#define MagicUpdateShot magic_gravide__MagicUpdateShot
+#define g_MagicLightning magic_gravide__g_MagicLightning
+#define g_MagicOrb magic_gravide__g_MagicOrb
+#define g_MagicPages magic_gravide__g_MagicPages
+#define g_MagicPrimBuffer magic_gravide__g_MagicPrimBuffer
+#define g_MagicSphere magic_gravide__g_MagicSphere
+#define g_MagicTexture magic_gravide__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,13 @@
+// Names of magic_sailess that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_sailess__MagicDispatch
+#define MagicDrawDisc magic_sailess__MagicDrawDisc
+#define MagicSelectPage magic_sailess__MagicSelectPage
+#define MagicSpawnDisc magic_sailess__MagicSpawnDisc
+#define MagicStart magic_sailess__MagicStart
+#define g_MagicDiscModel magic_sailess__g_MagicDiscModel
+#define g_MagicPageTask magic_sailess__g_MagicPageTask
+#define g_MagicPages magic_sailess__g_MagicPages
+#define g_MagicPrimBuffer magic_sailess__g_MagicPrimBuffer
+#define g_MagicTexture magic_sailess__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,20 @@
+// Names of magic_punch that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_punch__MagicAttachTarget
+#define MagicDrawFist magic_punch__MagicDrawFist
+#define MagicFlashScreen magic_punch__MagicFlashScreen
+#define MagicFlipPage magic_punch__MagicFlipPage
+#define MagicLaunch magic_punch__MagicLaunch
+#define MagicMoveFist magic_punch__MagicMoveFist
+#define MagicStart magic_punch__MagicStart
+#define MagicStartBoth magic_punch__MagicStartBoth
+#define MagicUpdateFists magic_punch__MagicUpdateFists
+#define g_MagicBothFists magic_punch__g_MagicBothFists
+#define g_MagicFist magic_punch__g_MagicFist
+#define g_MagicFistModels magic_punch__g_MagicFistModels
+#define g_MagicFistRotation magic_punch__g_MagicFistRotation
+#define g_MagicFlashLevel magic_punch__g_MagicFlashLevel
+#define g_MagicFlightTime magic_punch__g_MagicFlightTime
+#define g_MagicPages magic_punch__g_MagicPages
+#define g_MagicPrimBuffer magic_punch__g_MagicPrimBuffer
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

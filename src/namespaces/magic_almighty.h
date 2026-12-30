@@ -1,0 +1,16 @@
+// Names of magic_almighty that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_almighty__MagicDispatch
+#define MagicDrawSparkle magic_almighty__MagicDrawSparkle
+#define MagicFlipPage magic_almighty__MagicFlipPage
+#define MagicSpawnSparkles magic_almighty__MagicSpawnSparkles
+#define MagicStart magic_almighty__MagicStart
+#define MagicUpdateSparkles magic_almighty__MagicUpdateSparkles
+#define g_MagicDirection magic_almighty__g_MagicDirection
+#define g_MagicPages magic_almighty__g_MagicPages
+#define g_MagicPrimBuffer magic_almighty__g_MagicPrimBuffer
+#define g_MagicSparkle magic_almighty__g_MagicSparkle
+#define g_MagicSparkleColumns magic_almighty__g_MagicSparkleColumns
+#define g_MagicSparkleCount magic_almighty__g_MagicSparkleCount
+#define g_MagicUnusedCount magic_almighty__g_MagicUnusedCount
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,10 @@
+// Data that magic_titan takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x05468, g_MagicTextures)
+DISC_ASSET(0x0D4A8, g_MagicGroundModel)
+DISC_ASSET(0x0E294, g_MagicStoneVertices)
+DISC_ASSET(0x0E5BC, g_TitanPitModel)
+DISC_ASSET(0x0F654, g_MagicPlateModel)
+DISC_ASSET(0x106A8, g_MagicHoleModel)
+DISC_ASSET(0x10C78, g_TitanRockModel)
+DISC_ASSET(0x10D14, g_TitanUnusedRockModel)
+DISC_ASSET(0x10EC8, g_MagicEntryData)

@@ -1,0 +1,18 @@
+// Names of magic_rollfire that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddParticle magic_rollfire__MagicAddParticle
+#define MagicClearParticles magic_rollfire__MagicClearParticles
+#define MagicDispatch magic_rollfire__MagicDispatch
+#define MagicDrawParticles magic_rollfire__MagicDrawParticles
+#define MagicFlipPage magic_rollfire__MagicFlipPage
+#define MagicSpawnFlames magic_rollfire__MagicSpawnFlames
+#define MagicStart magic_rollfire__MagicStart
+#define g_MagicCaster magic_rollfire__g_MagicCaster
+#define g_MagicFlame magic_rollfire__g_MagicFlame
+#define g_MagicPages magic_rollfire__g_MagicPages
+#define g_MagicParticles magic_rollfire__g_MagicParticles
+#define g_MagicPrimBuffer magic_rollfire__g_MagicPrimBuffer
+#define g_MagicScratch magic_rollfire__g_MagicScratch
+#define g_MagicTargets magic_rollfire__g_MagicTargets
+#define g_MagicTexture magic_rollfire__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

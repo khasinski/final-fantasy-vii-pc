@@ -1,0 +1,10 @@
+// Data that magic_rakuseki takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x010C4, g_RakusekiBoulderModel)
+DISC_ASSET(0x01728, g_RakusekiHalfModel)
+DISC_ASSET(0x01B34, g_RakusekiHalfModel2)
+DISC_ASSET(0x01F40, g_RakusekiPieceModel2)
+DISC_ASSET(0x020F4, g_RakusekiPieceModel3)
+DISC_ASSET(0x022A8, g_RakusekiPieceModel4)
+DISC_ASSET(0x0245C, g_RakusekiPieceModel5)
+DISC_ASSET(0x02604, g_MagicTexture)
+DISC_ASSET(0x126A8, g_MagicImpactFrameCount)

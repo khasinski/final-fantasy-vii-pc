@@ -1,0 +1,23 @@
+// Names of magic_grenade that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_grenade__MagicDispatch
+#define MagicDrawDome magic_grenade__MagicDrawDome
+#define MagicDrawShockwave magic_grenade__MagicDrawShockwave
+#define MagicDrawSmoke magic_grenade__MagicDrawSmoke
+#define MagicDrawSplinter magic_grenade__MagicDrawSplinter
+#define MagicFlipPage magic_grenade__MagicFlipPage
+#define MagicStart magic_grenade__MagicStart
+#define MagicUpdateAttack magic_grenade__MagicUpdateAttack
+#define g_MagicDomeScale magic_grenade__g_MagicDomeScale
+#define g_MagicEntryData magic_grenade__g_MagicEntryData
+#define g_MagicFire magic_grenade__g_MagicFire
+#define g_MagicGroundGlow magic_grenade__g_MagicGroundGlow
+#define g_MagicPages magic_grenade__g_MagicPages
+#define g_MagicPrimBuffer magic_grenade__g_MagicPrimBuffer
+#define g_MagicShockwave magic_grenade__g_MagicShockwave
+#define g_MagicShockwaveMatrix magic_grenade__g_MagicShockwaveMatrix
+#define g_MagicSmoke magic_grenade__g_MagicSmoke
+#define g_MagicSmokeFrames magic_grenade__g_MagicSmokeFrames
+#define g_MagicTargets magic_grenade__g_MagicTargets
+#define g_MagicTexture magic_grenade__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

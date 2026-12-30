@@ -1,0 +1,20 @@
+// Names of magic_biora that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_biora__MagicDispatch
+#define MagicDrawBlob magic_biora__MagicDrawBlob
+#define MagicDrawBubbles magic_biora__MagicDrawBubbles
+#define MagicDrawSlime magic_biora__MagicDrawSlime
+#define MagicFlipPage magic_biora__MagicFlipPage
+#define MagicStart magic_biora__MagicStart
+#define MagicUpdateSlime magic_biora__MagicUpdateSlime
+#define g_MagicBlob magic_biora__g_MagicBlob
+#define g_MagicBlobMatrix magic_biora__g_MagicBlobMatrix
+#define g_MagicBlobModels magic_biora__g_MagicBlobModels
+#define g_MagicBlobShapes magic_biora__g_MagicBlobShapes
+#define g_MagicBubbles magic_biora__g_MagicBubbles
+#define g_MagicPages magic_biora__g_MagicPages
+#define g_MagicPrimBuffer magic_biora__g_MagicPrimBuffer
+#define g_MagicSlime magic_biora__g_MagicSlime
+#define g_MagicTexture magic_biora__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested
+#define MagicAttachTarget MagicSpawnBiora // two names of one address in the original

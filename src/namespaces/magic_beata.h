@@ -1,0 +1,18 @@
+// Names of magic_beata that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddSpark magic_beata__MagicAddSpark
+#define MagicBeginAnimation magic_beata__MagicBeginAnimation
+#define MagicDispatch magic_beata__MagicDispatch
+#define MagicDrawCap magic_beata__MagicDrawCap
+#define MagicDrawFunnel magic_beata__MagicDrawFunnel
+#define MagicSelectPage magic_beata__MagicSelectPage
+#define MagicStart magic_beata__MagicStart
+#define MagicUpdateSparks magic_beata__MagicUpdateSparks
+#define g_MagicCenter magic_beata__g_MagicCenter
+#define g_MagicPageTask magic_beata__g_MagicPageTask
+#define g_MagicPages magic_beata__g_MagicPages
+#define g_MagicPrimBuffer magic_beata__g_MagicPrimBuffer
+#define g_MagicSparks magic_beata__g_MagicSparks
+#define g_MagicTargets magic_beata__g_MagicTargets
+#define g_MagicTexture magic_beata__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

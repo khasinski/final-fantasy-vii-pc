@@ -1,0 +1,27 @@
+// Names of magic_triangle that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_triangle__MagicDispatch
+#define MagicDrawBolt magic_triangle__MagicDrawBolt
+#define MagicDrawBurst magic_triangle__MagicDrawBurst
+#define MagicDrawFlash magic_triangle__MagicDrawFlash
+#define MagicDrawPulse magic_triangle__MagicDrawPulse
+#define MagicDrawRings magic_triangle__MagicDrawRings
+#define MagicFlipPage magic_triangle__MagicFlipPage
+#define MagicSpawnPath magic_triangle__MagicSpawnPath
+#define MagicStart magic_triangle__MagicStart
+#define MagicUpdatePath magic_triangle__MagicUpdatePath
+#define g_MagicBolt magic_triangle__g_MagicBolt
+#define g_MagicBoltAnims magic_triangle__g_MagicBoltAnims
+#define g_MagicBoltDirections magic_triangle__g_MagicBoltDirections
+#define g_MagicBurst magic_triangle__g_MagicBurst
+#define g_MagicFlash magic_triangle__g_MagicFlash
+#define g_MagicPages magic_triangle__g_MagicPages
+#define g_MagicPrimBuffer magic_triangle__g_MagicPrimBuffer
+#define g_MagicPulseModel magic_triangle__g_MagicPulseModel
+#define g_MagicPulseRotation magic_triangle__g_MagicPulseRotation
+#define g_MagicRing magic_triangle__g_MagicRing
+#define g_MagicRingLevel magic_triangle__g_MagicRingLevel
+#define g_MagicRingModels magic_triangle__g_MagicRingModels
+#define g_MagicRingScale magic_triangle__g_MagicRingScale
+#define g_MagicTexture magic_triangle__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

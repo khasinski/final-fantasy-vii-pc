@@ -1,0 +1,10 @@
+// Data that magic_biora takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x00C00, g_MagicTexture)
+DISC_ASSET(0x18CE0, g_BioraBlobData1)
+DISC_ASSET(0x19494, g_BioraBlobData5)
+DISC_ASSET(0x19C48, g_BioraBlobData2)
+DISC_ASSET(0x1A43C, g_BioraBlobData6)
+DISC_ASSET(0x1AC30, g_BioraBlobData3)
+DISC_ASSET(0x1B410, g_BioraBlobData7)
+DISC_ASSET(0x1BBF0, g_BioraBlobData4)
+DISC_ASSET(0x1C35C, g_BioraBlobData8)

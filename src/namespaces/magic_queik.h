@@ -1,0 +1,13 @@
+// Names of magic_queik that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_queik__MagicDispatch
+#define MagicDrawCrater magic_queik__MagicDrawCrater
+#define MagicSelectPage magic_queik__MagicSelectPage
+#define MagicSpawnCrater magic_queik__MagicSpawnCrater
+#define MagicStart magic_queik__MagicStart
+#define g_MagicCraterModel magic_queik__g_MagicCraterModel
+#define g_MagicPageTask magic_queik__g_MagicPageTask
+#define g_MagicPages magic_queik__g_MagicPages
+#define g_MagicPrimBuffer magic_queik__g_MagicPrimBuffer
+#define g_MagicTexture magic_queik__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

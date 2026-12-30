@@ -1,0 +1,20 @@
+// Names of magic_tsol that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_tsol__MagicBeginAnimation
+#define MagicDispatch magic_tsol__MagicDispatch
+#define MagicDrawSparks magic_tsol__MagicDrawSparks
+#define MagicSelectPage magic_tsol__MagicSelectPage
+#define MagicStart magic_tsol__MagicStart
+#define g_MagicCaster magic_tsol__g_MagicCaster
+#define g_MagicCasterPos magic_tsol__g_MagicCasterPos
+#define g_MagicEntryData magic_tsol__g_MagicEntryData
+#define g_MagicMatrix magic_tsol__g_MagicMatrix
+#define g_MagicPageTask magic_tsol__g_MagicPageTask
+#define g_MagicPages magic_tsol__g_MagicPages
+#define g_MagicPrimBuffer magic_tsol__g_MagicPrimBuffer
+#define g_MagicSpark magic_tsol__g_MagicSpark
+#define g_MagicSparkMatrix magic_tsol__g_MagicSparkMatrix
+#define g_MagicTargetPos magic_tsol__g_MagicTargetPos
+#define g_MagicTargets magic_tsol__g_MagicTargets
+#define g_MagicView magic_tsol__g_MagicView
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

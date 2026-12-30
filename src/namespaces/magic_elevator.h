@@ -1,0 +1,14 @@
+// Names of magic_elevator that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_elevator__MagicDispatch
+#define MagicDrawBurst magic_elevator__MagicDrawBurst
+#define MagicDrawFlash magic_elevator__MagicDrawFlash
+#define MagicDrawSplinter magic_elevator__MagicDrawSplinter
+#define MagicFlipPage magic_elevator__MagicFlipPage
+#define MagicStart magic_elevator__MagicStart
+#define g_MagicFlash magic_elevator__g_MagicFlash
+#define g_MagicOrigin magic_elevator__g_MagicOrigin
+#define g_MagicPages magic_elevator__g_MagicPages
+#define g_MagicPrimBuffer magic_elevator__g_MagicPrimBuffer
+#define g_MagicShot magic_elevator__g_MagicShot
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,20 @@
+// Names of magic_dynamite that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_dynamite__MagicDispatch
+#define MagicDrawBlast magic_dynamite__MagicDrawBlast
+#define MagicDrawDebris magic_dynamite__MagicDrawDebris
+#define MagicDrawFuse magic_dynamite__MagicDrawFuse
+#define MagicFlipPage magic_dynamite__MagicFlipPage
+#define MagicGetTargetCenter magic_dynamite__MagicGetTargetCenter
+#define MagicRandomOffset magic_dynamite__MagicRandomOffset
+#define MagicSetViewTransform magic_dynamite__MagicSetViewTransform
+#define MagicStart magic_dynamite__MagicStart
+#define g_MagicBlast magic_dynamite__g_MagicBlast
+#define g_MagicDebris magic_dynamite__g_MagicDebris
+#define g_MagicEntryData magic_dynamite__g_MagicEntryData
+#define g_MagicPages magic_dynamite__g_MagicPages
+#define g_MagicPrimBuffer magic_dynamite__g_MagicPrimBuffer
+#define g_MagicTargets magic_dynamite__g_MagicTargets
+#define g_MagicTexture magic_dynamite__g_MagicTexture
+#define g_MagicUnusedCount magic_dynamite__g_MagicUnusedCount
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,24 @@
+// Names of magic_awa that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddSpark magic_awa__MagicAddSpark
+#define MagicDispatch magic_awa__MagicDispatch
+#define MagicDrawBeam magic_awa__MagicDrawBeam
+#define MagicDrawBubble magic_awa__MagicDrawBubble
+#define MagicDrawImpact magic_awa__MagicDrawImpact
+#define MagicDrawSparks magic_awa__MagicDrawSparks
+#define MagicFlipPage magic_awa__MagicFlipPage
+#define MagicSpawnPath magic_awa__MagicSpawnPath
+#define MagicStart magic_awa__MagicStart
+#define MagicUpdatePath magic_awa__MagicUpdatePath
+#define MagicUpdateSparks magic_awa__MagicUpdateSparks
+#define g_MagicBeam magic_awa__g_MagicBeam
+#define g_MagicBeamLevel magic_awa__g_MagicBeamLevel
+#define g_MagicBeamScale magic_awa__g_MagicBeamScale
+#define g_MagicImpact magic_awa__g_MagicImpact
+#define g_MagicImpactFrameCount magic_awa__g_MagicImpactFrameCount
+#define g_MagicPages magic_awa__g_MagicPages
+#define g_MagicPrimBuffer magic_awa__g_MagicPrimBuffer
+#define g_MagicSpark magic_awa__g_MagicSpark
+#define g_MagicSparks magic_awa__g_MagicSparks
+#define g_MagicTexture magic_awa__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

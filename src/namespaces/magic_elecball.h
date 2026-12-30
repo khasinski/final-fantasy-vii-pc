@@ -1,0 +1,22 @@
+// Names of magic_elecball that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_elecball__MagicAttachTarget
+#define MagicDispatch magic_elecball__MagicDispatch
+#define MagicDrawBall magic_elecball__MagicDrawBall
+#define MagicDrawBallGlow magic_elecball__MagicDrawBallGlow
+#define MagicDrawBallLightning magic_elecball__MagicDrawBallLightning
+#define MagicDrawBallRing magic_elecball__MagicDrawBallRing
+#define MagicDrawCharge magic_elecball__MagicDrawCharge
+#define MagicFlipPage magic_elecball__MagicFlipPage
+#define MagicStart magic_elecball__MagicStart
+#define MagicUpdateBall magic_elecball__MagicUpdateBall
+#define MagicUpdatePair magic_elecball__MagicUpdatePair
+#define g_MagicBall magic_elecball__g_MagicBall
+#define g_MagicBallGlow magic_elecball__g_MagicBallGlow
+#define g_MagicBallLightning magic_elecball__g_MagicBallLightning
+#define g_MagicBallRing magic_elecball__g_MagicBallRing
+#define g_MagicCharge magic_elecball__g_MagicCharge
+#define g_MagicPages magic_elecball__g_MagicPages
+#define g_MagicPrimBuffer magic_elecball__g_MagicPrimBuffer
+#define g_MagicTexture magic_elecball__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

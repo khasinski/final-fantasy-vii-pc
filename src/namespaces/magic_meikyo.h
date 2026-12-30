@@ -1,0 +1,17 @@
+// Names of magic_meikyo that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddParticle magic_meikyo__MagicAddParticle
+#define MagicDispatch magic_meikyo__MagicDispatch
+#define MagicDrawBall magic_meikyo__MagicDrawBall
+#define MagicDrawParticles magic_meikyo__MagicDrawParticles
+#define MagicDrawRay magic_meikyo__MagicDrawRay
+#define MagicFlipPage magic_meikyo__MagicFlipPage
+#define MagicStart magic_meikyo__MagicStart
+#define g_MagicBall magic_meikyo__g_MagicBall
+#define g_MagicEntryData magic_meikyo__g_MagicEntryData
+#define g_MagicPages magic_meikyo__g_MagicPages
+#define g_MagicParticles magic_meikyo__g_MagicParticles
+#define g_MagicPrimBuffer magic_meikyo__g_MagicPrimBuffer
+#define g_MagicTargets magic_meikyo__g_MagicTargets
+#define g_MagicTexture magic_meikyo__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

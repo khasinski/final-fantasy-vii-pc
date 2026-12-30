@@ -1,0 +1,11 @@
+// Data that magic_sting takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x0485C, g_MagicTexture)
+DISC_ASSET(0x1497C, g_MagicRidgeModel)
+DISC_ASSET(0x17008, g_StingRidgeFirstShape)
+DISC_ASSET(0x17AB0, g_StingRidgeShape)
+DISC_ASSET(0x18558, g_StingRidgeShape2)
+DISC_ASSET(0x19000, g_StingRidgeShape3)
+DISC_ASSET(0x19AA8, g_StingRidgeShape4)
+DISC_ASSET(0x1A550, g_StingRidgeShape5)
+DISC_ASSET(0x1AFF8, g_StingRidgeShape6)
+DISC_ASSET(0x1BAA0, g_StingRidgeShape7)

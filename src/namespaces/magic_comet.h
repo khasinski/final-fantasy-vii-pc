@@ -1,0 +1,36 @@
+// Names of magic_comet that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_comet__MagicAttachTarget
+#define MagicDispatch magic_comet__MagicDispatch
+#define MagicDrawBurst magic_comet__MagicDrawBurst
+#define MagicDrawComet magic_comet__MagicDrawComet
+#define MagicDrawCrater magic_comet__MagicDrawCrater
+#define MagicDrawRock magic_comet__MagicDrawRock
+#define MagicDrawSpark magic_comet__MagicDrawSpark
+#define MagicFlipPage magic_comet__MagicFlipPage
+#define MagicStart magic_comet__MagicStart
+#define MagicUpdateTarget magic_comet__MagicUpdateTarget
+#define g_MagicBurst magic_comet__g_MagicBurst
+#define g_MagicBurstFrameCount magic_comet__g_MagicBurstFrameCount
+#define g_MagicCaster magic_comet__g_MagicCaster
+#define g_MagicCometCore magic_comet__g_MagicCometCore
+#define g_MagicCometRotation magic_comet__g_MagicCometRotation
+#define g_MagicCometScale magic_comet__g_MagicCometScale
+#define g_MagicCometShadow magic_comet__g_MagicCometShadow
+#define g_MagicCometShadowMatrix magic_comet__g_MagicCometShadowMatrix
+#define g_MagicCometTail magic_comet__g_MagicCometTail
+#define g_MagicCrater magic_comet__g_MagicCrater
+#define g_MagicCraterBlastModel magic_comet__g_MagicCraterBlastModel
+#define g_MagicCraterDomeModel magic_comet__g_MagicCraterDomeModel
+#define g_MagicCraterMatrix magic_comet__g_MagicCraterMatrix
+#define g_MagicPage magic_comet__g_MagicPage
+#define g_MagicPrimBuffer magic_comet__g_MagicPrimBuffer
+#define g_MagicRock magic_comet__g_MagicRock
+#define g_MagicRockModel magic_comet__g_MagicRockModel
+#define g_MagicRockModel2 magic_comet__g_MagicRockModel2
+#define g_MagicRockShadow magic_comet__g_MagicRockShadow
+#define g_MagicRockShadowMatrix magic_comet__g_MagicRockShadowMatrix
+#define g_MagicTexture magic_comet__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested
+#define g_CometCraterModel g_MagicCraterDomeModel // two names of one address in the original
+#define g_CometRockModel g_MagicRockModel // two names of one address in the original

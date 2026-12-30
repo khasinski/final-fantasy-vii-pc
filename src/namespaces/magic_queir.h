@@ -1,0 +1,23 @@
+// Names of magic_queir that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddShards magic_queir__MagicAddShards
+#define MagicBeginAnimation magic_queir__MagicBeginAnimation
+#define MagicBreakGround magic_queir__MagicBreakGround
+#define MagicDispatch magic_queir__MagicDispatch
+#define MagicDrawDust magic_queir__MagicDrawDust
+#define MagicDrawFlash magic_queir__MagicDrawFlash
+#define MagicDrawGround magic_queir__MagicDrawGround
+#define MagicSelectPage magic_queir__MagicSelectPage
+#define MagicStart magic_queir__MagicStart
+#define MagicUpdateQuake magic_queir__MagicUpdateQuake
+#define g_MagicDust magic_queir__g_MagicDust
+#define g_MagicDustMatrix magic_queir__g_MagicDustMatrix
+#define g_MagicGroundModel magic_queir__g_MagicGroundModel
+#define g_MagicPageTask magic_queir__g_MagicPageTask
+#define g_MagicPages magic_queir__g_MagicPages
+#define g_MagicPrimBuffer magic_queir__g_MagicPrimBuffer
+#define g_MagicShards magic_queir__g_MagicShards
+#define g_MagicSineTable magic_queir__g_MagicSineTable
+#define g_MagicTargets magic_queir__g_MagicTargets
+#define g_MagicTexture magic_queir__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

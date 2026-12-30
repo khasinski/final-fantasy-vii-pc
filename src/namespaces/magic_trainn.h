@@ -1,0 +1,12 @@
+// Names of magic_trainn that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_trainn__MagicBeginAnimation
+#define MagicDispatch magic_trainn__MagicDispatch
+#define MagicSelectPage magic_trainn__MagicSelectPage
+#define MagicStart magic_trainn__MagicStart
+#define g_MagicPageTask magic_trainn__g_MagicPageTask
+#define g_MagicPages magic_trainn__g_MagicPages
+#define g_MagicPrimBuffer magic_trainn__g_MagicPrimBuffer
+#define g_MagicTargets magic_trainn__g_MagicTargets
+#define g_MagicTexture magic_trainn__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

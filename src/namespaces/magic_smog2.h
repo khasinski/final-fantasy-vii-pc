@@ -1,0 +1,15 @@
+// Names of magic_smog2 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_smog2__MagicDispatch
+#define MagicDrawBurst magic_smog2__MagicDrawBurst
+#define MagicDrawPuff magic_smog2__MagicDrawPuff
+#define MagicFlipPage magic_smog2__MagicFlipPage
+#define MagicStart magic_smog2__MagicStart
+#define g_MagicBurst magic_smog2__g_MagicBurst
+#define g_MagicBurstFrames magic_smog2__g_MagicBurstFrames
+#define g_MagicPages magic_smog2__g_MagicPages
+#define g_MagicPrimBuffer magic_smog2__g_MagicPrimBuffer
+#define g_MagicPuff magic_smog2__g_MagicPuff
+#define g_MagicPuffSizes magic_smog2__g_MagicPuffSizes
+#define g_MagicTexture magic_smog2__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

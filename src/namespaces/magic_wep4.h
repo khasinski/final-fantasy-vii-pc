@@ -1,0 +1,27 @@
+// Names of magic_wep4 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_wep4__MagicBeginAnimation
+#define MagicDispatch magic_wep4__MagicDispatch
+#define MagicDrawRock magic_wep4__MagicDrawRock
+#define MagicGetModelExtent magic_wep4__MagicGetModelExtent
+#define MagicSelectPage magic_wep4__MagicSelectPage
+#define MagicStart magic_wep4__MagicStart
+#define MagicUpdateAttack magic_wep4__MagicUpdateAttack
+#define g_MagicCaster magic_wep4__g_MagicCaster
+#define g_MagicCasterPos magic_wep4__g_MagicCasterPos
+#define g_MagicPageTask magic_wep4__g_MagicPageTask
+#define g_MagicPages magic_wep4__g_MagicPages
+#define g_MagicPrimBuffer magic_wep4__g_MagicPrimBuffer
+#define g_MagicRockModels magic_wep4__g_MagicRockModels
+#define g_MagicRockScales magic_wep4__g_MagicRockScales
+#define g_MagicRockSizes magic_wep4__g_MagicRockSizes
+#define g_MagicSavedFlags magic_wep4__g_MagicSavedFlags
+#define g_MagicSavedRot magic_wep4__g_MagicSavedRot
+#define g_MagicSavedTrans magic_wep4__g_MagicSavedTrans
+#define g_MagicSpray magic_wep4__g_MagicSpray
+#define g_MagicTargetCount magic_wep4__g_MagicTargetCount
+#define g_MagicTargetMask magic_wep4__g_MagicTargetMask
+#define g_MagicTargetPos magic_wep4__g_MagicTargetPos
+#define g_MagicTargets magic_wep4__g_MagicTargets
+#define g_MagicTexture magic_wep4__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,22 @@
+// Names of magic_to_seki that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddModelPrims magic_to_seki__MagicAddModelPrims
+#define MagicAddScatteredPrims magic_to_seki__MagicAddScatteredPrims
+#define MagicAttachTarget magic_to_seki__MagicAttachTarget
+#define MagicDispatch magic_to_seki__MagicDispatch
+#define MagicDrawDust magic_to_seki__MagicDrawDust
+#define MagicDrawStone magic_to_seki__MagicDrawStone
+#define MagicFlipPage magic_to_seki__MagicFlipPage
+#define MagicInitShards magic_to_seki__MagicInitShards
+#define MagicMoveShards magic_to_seki__MagicMoveShards
+#define MagicStart magic_to_seki__MagicStart
+#define MagicUpdatePath magic_to_seki__MagicUpdatePath
+#define g_MagicDust magic_to_seki__g_MagicDust
+#define g_MagicDustFrames magic_to_seki__g_MagicDustFrames
+#define g_MagicPages magic_to_seki__g_MagicPages
+#define g_MagicPrimBuffer magic_to_seki__g_MagicPrimBuffer
+#define g_MagicShardOffsets magic_to_seki__g_MagicShardOffsets
+#define g_MagicShardVelocities magic_to_seki__g_MagicShardVelocities
+#define g_MagicStone magic_to_seki__g_MagicStone
+#define g_MagicTexture magic_to_seki__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

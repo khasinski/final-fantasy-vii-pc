@@ -1,0 +1,74 @@
+name: Desktop builds
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Archive version
+        default: 0.1-alpha
+        required: true
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: linux-x86_64
+            os: ubuntu-24.04
+          - target: linux-arm64
+            os: ubuntu-24.04-arm
+          - target: windows-x86_64
+            os: windows-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      SDL_AUDIODRIVER: dummy
+      PSYZ_HEADLESS: '1'
+      VERSION: ${{ inputs.version || (github.ref_type == 'tag' && github.ref_name) || '0.1-alpha' }}
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned PsyZ and SDL
+        shell: bash
+        run: |
+          git submodule update --init --depth 1 third_party/psyz
+          git -C third_party/psyz submodule update --init --depth 1 external/SDL
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build clang lld pkg-config libcurl4-openssl-dev \
+            libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev \
+            libxss-dev libwayland-dev libxkbcommon-dev libdrm-dev libgbm-dev libasound2-dev \
+            libpulse-dev libdbus-1-dev libudev-dev libvulkan-dev libgl1-mesa-dev
+      - name: Install Windows dependencies
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            git mingw-w64-ucrt-x86_64-clang mingw-w64-ucrt-x86_64-lld
+            mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-python mingw-w64-ucrt-x86_64-curl
+      - name: Build, test and package Linux
+        if: runner.os == 'Linux'
+        run: bash tools/release/build.sh
+      - name: Build, test and package Windows
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: bash tools/release/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ff7-${{ matrix.target }}
+          path: build/dist/ff7-*
+          if-no-files-found: error

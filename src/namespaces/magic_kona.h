@@ -1,0 +1,23 @@
+// Names of magic_kona that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_kona__MagicDispatch
+#define MagicDrawFlash magic_kona__MagicDrawFlash
+#define MagicDrawGlowDisc magic_kona__MagicDrawGlowDisc
+#define MagicDrawOrb magic_kona__MagicDrawOrb
+#define MagicDrawSparkle magic_kona__MagicDrawSparkle
+#define MagicFlipPage magic_kona__MagicFlipPage
+#define MagicSpawnPath magic_kona__MagicSpawnPath
+#define MagicStart magic_kona__MagicStart
+#define MagicUpdateOrbs magic_kona__MagicUpdateOrbs
+#define MagicUpdatePath magic_kona__MagicUpdatePath
+#define MagicUpdateThread magic_kona__MagicUpdateThread
+#define g_MagicFlashLevel magic_kona__g_MagicFlashLevel
+#define g_MagicMoon magic_kona__g_MagicMoon
+#define g_MagicOrb magic_kona__g_MagicOrb
+#define g_MagicOrbFrameCount magic_kona__g_MagicOrbFrameCount
+#define g_MagicPages magic_kona__g_MagicPages
+#define g_MagicPrimBuffer magic_kona__g_MagicPrimBuffer
+#define g_MagicSparkle magic_kona__g_MagicSparkle
+#define g_MagicSparkleFrames magic_kona__g_MagicSparkleFrames
+#define g_MagicTexture magic_kona__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

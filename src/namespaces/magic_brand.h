@@ -1,0 +1,22 @@
+// Names of magic_brand that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_brand__MagicDispatch
+#define MagicDrawBolt magic_brand__MagicDrawBolt
+#define MagicDrawRing magic_brand__MagicDrawRing
+#define MagicDrawSpark magic_brand__MagicDrawSpark
+#define MagicDrawWave magic_brand__MagicDrawWave
+#define MagicFlipPage magic_brand__MagicFlipPage
+#define MagicSpawnRings magic_brand__MagicSpawnRings
+#define MagicStart magic_brand__MagicStart
+#define MagicUpdateSounds magic_brand__MagicUpdateSounds
+#define g_MagicBolt magic_brand__g_MagicBolt
+#define g_MagicBoltScale magic_brand__g_MagicBoltScale
+#define g_MagicEntryData magic_brand__g_MagicEntryData
+#define g_MagicPages magic_brand__g_MagicPages
+#define g_MagicPrimBuffer magic_brand__g_MagicPrimBuffer
+#define g_MagicRing magic_brand__g_MagicRing
+#define g_MagicSpark magic_brand__g_MagicSpark
+#define g_MagicTexture magic_brand__g_MagicTexture
+#define g_MagicWave magic_brand__g_MagicWave
+#define g_MagicWaveMatrix magic_brand__g_MagicWaveMatrix
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

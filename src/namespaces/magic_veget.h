@@ -1,0 +1,12 @@
+// Names of magic_veget that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_veget__MagicAttachTarget
+#define MagicFlipPage magic_veget__MagicFlipPage
+#define MagicStart magic_veget__MagicStart
+#define g_MagicPages magic_veget__g_MagicPages
+#define g_MagicPrimBuffer magic_veget__g_MagicPrimBuffer
+#define g_MagicScratch magic_veget__g_MagicScratch
+#define g_MagicShadow magic_veget__g_MagicShadow
+#define g_MagicShadowMatrix magic_veget__g_MagicShadowMatrix
+#define g_MagicTexture magic_veget__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

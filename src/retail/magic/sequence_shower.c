@@ -1,0 +1,7 @@
+//! PSYQ=3.3 CC1=2.6.3
+#define SEQUENCE_INDEX 0x1A
+#define SEQUENCE_SCALE 0x3000
+#define SEQUENCE_FIRST_SCALE 0x2000
+#define SEQUENCE_LOCAL
+#define SEQUENCE_EXACT_END
+#include "sequence.c"

@@ -1,0 +1,14 @@
+// Names of magic_seald that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_seald__MagicBeginAnimation
+#define MagicDispatch magic_seald__MagicDispatch
+#define MagicDrawGlow magic_seald__MagicDrawGlow
+#define MagicSelectPage magic_seald__MagicSelectPage
+#define MagicStart magic_seald__MagicStart
+#define g_MagicGlowModel magic_seald__g_MagicGlowModel
+#define g_MagicPageTask magic_seald__g_MagicPageTask
+#define g_MagicPages magic_seald__g_MagicPages
+#define g_MagicPrimBuffer magic_seald__g_MagicPrimBuffer
+#define g_MagicTarget magic_seald__g_MagicTarget
+#define g_MagicTexture magic_seald__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

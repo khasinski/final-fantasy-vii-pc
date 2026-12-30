@@ -1,0 +1,13 @@
+// Names of magic_timedmg that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_timedmg__MagicDispatch
+#define MagicFlipPage magic_timedmg__MagicFlipPage
+#define MagicStart magic_timedmg__MagicStart
+#define MagicUpdateRipple magic_timedmg__MagicUpdateRipple
+#define g_MagicPages magic_timedmg__g_MagicPages
+#define g_MagicPrimBuffer magic_timedmg__g_MagicPrimBuffer
+#define g_MagicRingDesc magic_timedmg__g_MagicRingDesc
+#define g_MagicRingMat magic_timedmg__g_MagicRingMat
+#define g_MagicTargetMask magic_timedmg__g_MagicTargetMask
+#define g_MagicTimData magic_timedmg__g_MagicTimData
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

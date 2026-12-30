@@ -1,0 +1,16 @@
+// Names of magic_break that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDrawRing magic_break__MagicDrawRing
+#define MagicDrawRock magic_break__MagicDrawRock
+#define MagicDrawWhirl magic_break__MagicDrawWhirl
+#define MagicFlipPage magic_break__MagicFlipPage
+#define MagicStart magic_break__MagicStart
+#define MagicUpdateBreak magic_break__MagicUpdateBreak
+#define g_MagicPages magic_break__g_MagicPages
+#define g_MagicPrimBuffer magic_break__g_MagicPrimBuffer
+#define g_MagicRing magic_break__g_MagicRing
+#define g_MagicRingMatrix magic_break__g_MagicRingMatrix
+#define g_MagicRock magic_break__g_MagicRock
+#define g_MagicTexture magic_break__g_MagicTexture
+#define g_MagicWhirl magic_break__g_MagicWhirl
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

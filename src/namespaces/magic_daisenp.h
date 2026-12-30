@@ -1,0 +1,19 @@
+// Names of magic_daisenp that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_daisenp__MagicBeginAnimation
+#define MagicDrawDust magic_daisenp__MagicDrawDust
+#define MagicDrawPuff magic_daisenp__MagicDrawPuff
+#define MagicSelectPage magic_daisenp__MagicSelectPage
+#define MagicStart magic_daisenp__MagicStart
+#define MagicUpdateWind magic_daisenp__MagicUpdateWind
+#define g_MagicDust magic_daisenp__g_MagicDust
+#define g_MagicDustSprite magic_daisenp__g_MagicDustSprite
+#define g_MagicPageTask magic_daisenp__g_MagicPageTask
+#define g_MagicPages magic_daisenp__g_MagicPages
+#define g_MagicPathPos magic_daisenp__g_MagicPathPos
+#define g_MagicPathStep magic_daisenp__g_MagicPathStep
+#define g_MagicPrimBuffer magic_daisenp__g_MagicPrimBuffer
+#define g_MagicPuff magic_daisenp__g_MagicPuff
+#define g_MagicTargets magic_daisenp__g_MagicTargets
+#define g_MagicTexture magic_daisenp__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

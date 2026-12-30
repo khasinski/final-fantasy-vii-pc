@@ -1,0 +1,10 @@
+// Data that magic_gas takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x00FF0, g_MagicTexture)
+DISC_ASSET(0x210D0, g_GasFireballModel1)
+DISC_ASSET(0x21604, g_GasFireballModel2)
+DISC_ASSET(0x21B38, g_GasFireballModel3)
+DISC_ASSET(0x2206C, g_GasFireballModel4)
+DISC_ASSET(0x225A0, g_GasFireballModel5)
+DISC_ASSET(0x22AD4, g_GasFireballModel6)
+DISC_ASSET(0x23008, g_GasFireballModel7)
+DISC_ASSET(0x2353C, g_GasFireballModel8)

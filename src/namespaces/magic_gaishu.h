@@ -1,0 +1,18 @@
+// Names of magic_gaishu that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_gaishu__MagicDispatch
+#define MagicDrawRay magic_gaishu__MagicDrawRay
+#define MagicDrawRing magic_gaishu__MagicDrawRing
+#define MagicFlipPage magic_gaishu__MagicFlipPage
+#define MagicStart magic_gaishu__MagicStart
+#define g_MagicCenter magic_gaishu__g_MagicCenter
+#define g_MagicDomeScale magic_gaishu__g_MagicDomeScale
+#define g_MagicEntryData magic_gaishu__g_MagicEntryData
+#define g_MagicPages magic_gaishu__g_MagicPages
+#define g_MagicPrimBuffer magic_gaishu__g_MagicPrimBuffer
+#define g_MagicRing magic_gaishu__g_MagicRing
+#define g_MagicRingLevel magic_gaishu__g_MagicRingLevel
+#define g_MagicRingRotation magic_gaishu__g_MagicRingRotation
+#define g_MagicTargets magic_gaishu__g_MagicTargets
+#define g_MagicTexture magic_gaishu__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

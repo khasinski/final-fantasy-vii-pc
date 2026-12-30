@@ -1,0 +1,22 @@
+// Names of magic_korosi that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_korosi__MagicBeginAnimation
+#define MagicDispatch magic_korosi__MagicDispatch
+#define MagicDrawPuff magic_korosi__MagicDrawPuff
+#define MagicDrawSkull magic_korosi__MagicDrawSkull
+#define MagicGetRotationAxis magic_korosi__MagicGetRotationAxis
+#define MagicProjectOntoPlane magic_korosi__MagicProjectOntoPlane
+#define MagicRotateAboutAxis magic_korosi__MagicRotateAboutAxis
+#define MagicSelectPage magic_korosi__MagicSelectPage
+#define MagicStart magic_korosi__MagicStart
+#define MagicUpdatePuffs magic_korosi__MagicUpdatePuffs
+#define MagicVerticalDistance magic_korosi__MagicVerticalDistance
+#define g_MagicFacing magic_korosi__g_MagicFacing
+#define g_MagicForward magic_korosi__g_MagicForward
+#define g_MagicPageTask magic_korosi__g_MagicPageTask
+#define g_MagicPages magic_korosi__g_MagicPages
+#define g_MagicPrimBuffer magic_korosi__g_MagicPrimBuffer
+#define g_MagicPuff magic_korosi__g_MagicPuff
+#define g_MagicTarget magic_korosi__g_MagicTarget
+#define g_MagicTexture magic_korosi__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

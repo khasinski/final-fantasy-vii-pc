@@ -1,0 +1,12 @@
+// Names of magic_tears that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_tears__MagicAttachTarget
+#define MagicDispatch magic_tears__MagicDispatch
+#define MagicDrawDrop magic_tears__MagicDrawDrop
+#define MagicFlipPage magic_tears__MagicFlipPage
+#define MagicStart magic_tears__MagicStart
+#define MagicUpdateTarget magic_tears__MagicUpdateTarget
+#define g_MagicDrop magic_tears__g_MagicDrop
+#define g_MagicPages magic_tears__g_MagicPages
+#define g_MagicPrimBuffer magic_tears__g_MagicPrimBuffer
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,17 @@
+// Names of magic_heatbu that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_heatbu__MagicBeginAnimation
+#define MagicDispatch magic_heatbu__MagicDispatch
+#define MagicDrawPuff magic_heatbu__MagicDrawPuff
+#define MagicSelectPage magic_heatbu__MagicSelectPage
+#define MagicStart magic_heatbu__MagicStart
+#define MagicUpdateBreath magic_heatbu__MagicUpdateBreath
+#define g_MagicCaster magic_heatbu__g_MagicCaster
+#define g_MagicMouth magic_heatbu__g_MagicMouth
+#define g_MagicPageTask magic_heatbu__g_MagicPageTask
+#define g_MagicPages magic_heatbu__g_MagicPages
+#define g_MagicPrimBuffer magic_heatbu__g_MagicPrimBuffer
+#define g_MagicPuff magic_heatbu__g_MagicPuff
+#define g_MagicTargets magic_heatbu__g_MagicTargets
+#define g_MagicTexture magic_heatbu__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

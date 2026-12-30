@@ -1,0 +1,24 @@
+// Names of magic_iyashi that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddRibbon magic_iyashi__MagicAddRibbon
+#define MagicDispatch magic_iyashi__MagicDispatch
+#define MagicDrawGlow magic_iyashi__MagicDrawGlow
+#define MagicDrawRibbon magic_iyashi__MagicDrawRibbon
+#define MagicDrawSparkle magic_iyashi__MagicDrawSparkle
+#define MagicFlipPage magic_iyashi__MagicFlipPage
+#define MagicSpawnSparkles magic_iyashi__MagicSpawnSparkles
+#define MagicStart magic_iyashi__MagicStart
+#define MagicUpdateRibbon magic_iyashi__MagicUpdateRibbon
+#define g_MagicCaster magic_iyashi__g_MagicCaster
+#define g_MagicCasterModel magic_iyashi__g_MagicCasterModel
+#define g_MagicCasterPos magic_iyashi__g_MagicCasterPos
+#define g_MagicEntryData magic_iyashi__g_MagicEntryData
+#define g_MagicGlow magic_iyashi__g_MagicGlow
+#define g_MagicHandOffset magic_iyashi__g_MagicHandOffset
+#define g_MagicPages magic_iyashi__g_MagicPages
+#define g_MagicPrimBuffer magic_iyashi__g_MagicPrimBuffer
+#define g_MagicRibbons magic_iyashi__g_MagicRibbons
+#define g_MagicSparkle magic_iyashi__g_MagicSparkle
+#define g_MagicTargets magic_iyashi__g_MagicTargets
+#define g_MagicTexture magic_iyashi__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

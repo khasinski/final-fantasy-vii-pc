@@ -1,0 +1,22 @@
+// Names of magic_yami that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_yami__MagicDispatch
+#define MagicDrawImpactExact magic_yami__MagicDrawImpactExact
+#define MagicDrawMissile magic_yami__MagicDrawMissile
+#define MagicDrawPuff magic_yami__MagicDrawPuff
+#define MagicFlipPage magic_yami__MagicFlipPage
+#define MagicSpawnPath magic_yami__MagicSpawnPath
+#define MagicStart magic_yami__MagicStart
+#define MagicUpdatePath magic_yami__MagicUpdatePath
+#define g_MagicFlame magic_yami__g_MagicFlame
+#define g_MagicFlameFrameCount magic_yami__g_MagicFlameFrameCount
+#define g_MagicImpactExact magic_yami__g_MagicImpactExact
+#define g_MagicImpactExactFrameCount magic_yami__g_MagicImpactExactFrameCount
+#define g_MagicMissile magic_yami__g_MagicMissile
+#define g_MagicMissileScale magic_yami__g_MagicMissileScale
+#define g_MagicPages magic_yami__g_MagicPages
+#define g_MagicPrimBuffer magic_yami__g_MagicPrimBuffer
+#define g_MagicPuff magic_yami__g_MagicPuff
+#define g_MagicPuffFrameCount magic_yami__g_MagicPuffFrameCount
+#define g_MagicTexture magic_yami__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

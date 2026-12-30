@@ -1,0 +1,16 @@
+// Names of magic_chikasui that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddParticle magic_chikasui__MagicAddParticle
+#define MagicAttachTarget magic_chikasui__MagicAttachTarget
+#define MagicDispatch magic_chikasui__MagicDispatch
+#define MagicDrawEruption magic_chikasui__MagicDrawEruption
+#define MagicFlipPage magic_chikasui__MagicFlipPage
+#define MagicStart magic_chikasui__MagicStart
+#define MagicUpdatePath magic_chikasui__MagicUpdatePath
+#define g_MagicPages magic_chikasui__g_MagicPages
+#define g_MagicParticle magic_chikasui__g_MagicParticle
+#define g_MagicParticles magic_chikasui__g_MagicParticles
+#define g_MagicPathStart magic_chikasui__g_MagicPathStart
+#define g_MagicPrimBuffer magic_chikasui__g_MagicPrimBuffer
+#define g_MagicTexture magic_chikasui__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,11 @@
+// Data that magic_tupon takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x06660, g_MagicTextures)
+DISC_ASSET(0x268A0, g_TuponFlareModel)
+DISC_ASSET(0x26A7C, g_TuponDebrisModel)
+DISC_ASSET(0x26C30, g_TuponDebrisModel2)
+DISC_ASSET(0x26DE4, g_TuponDebrisModel3)
+DISC_ASSET(0x26F98, g_TuponSkyDiscModel)
+DISC_ASSET(0x27734, g_TuponSpiralModel)
+DISC_ASSET(0x27C60, g_TuponWhirlModel)
+DISC_ASSET(0x284B4, g_MagicPassAnim)
+DISC_ASSET(0x290DC, g_MagicEntryData)

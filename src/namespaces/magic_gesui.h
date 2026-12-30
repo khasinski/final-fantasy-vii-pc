@@ -1,0 +1,23 @@
+// Names of magic_gesui that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_gesui__MagicDispatch
+#define MagicDispatchAlternate magic_gesui__MagicDispatchAlternate
+#define MagicDrawSequence magic_gesui__MagicDrawSequence
+#define MagicDrawWave magic_gesui__MagicDrawWave
+#define MagicFlipPage magic_gesui__MagicFlipPage
+#define MagicMirrorTexels magic_gesui__MagicMirrorTexels
+#define MagicStart magic_gesui__MagicStart
+#define MagicStartAlternate magic_gesui__MagicStartAlternate
+#define MagicUpdateWave magic_gesui__MagicUpdateWave
+#define MagicWaveHeight magic_gesui__MagicWaveHeight
+#define g_MagicAnimations magic_gesui__g_MagicAnimations
+#define g_MagicPages magic_gesui__g_MagicPages
+#define g_MagicPrimBuffer magic_gesui__g_MagicPrimBuffer
+#define g_MagicSequence magic_gesui__g_MagicSequence
+#define g_MagicSineTable magic_gesui__g_MagicSineTable
+#define g_MagicTargets magic_gesui__g_MagicTargets
+#define g_MagicTexture magic_gesui__g_MagicTexture
+#define g_MagicWaveDirection magic_gesui__g_MagicWaveDirection
+#define g_MagicWaveLevel magic_gesui__g_MagicWaveLevel
+#define g_MagicWaveSpeed magic_gesui__g_MagicWaveSpeed
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

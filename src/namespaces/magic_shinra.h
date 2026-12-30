@@ -1,0 +1,23 @@
+// Names of magic_shinra that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_shinra__MagicDispatch
+#define MagicDrawBeam magic_shinra__MagicDrawBeam
+#define MagicDrawFlash magic_shinra__MagicDrawFlash
+#define MagicDrawRing magic_shinra__MagicDrawRing
+#define MagicFlipPage magic_shinra__MagicFlipPage
+#define MagicStart magic_shinra__MagicStart
+#define MagicUpdateAttack magic_shinra__MagicUpdateAttack
+#define g_MagicBeam magic_shinra__g_MagicBeam
+#define g_MagicBeamRotation magic_shinra__g_MagicBeamRotation
+#define g_MagicBeamScale magic_shinra__g_MagicBeamScale
+#define g_MagicEntryData magic_shinra__g_MagicEntryData
+#define g_MagicFlashLevel magic_shinra__g_MagicFlashLevel
+#define g_MagicFlashRed magic_shinra__g_MagicFlashRed
+#define g_MagicPages magic_shinra__g_MagicPages
+#define g_MagicPrimBuffer magic_shinra__g_MagicPrimBuffer
+#define g_MagicRing magic_shinra__g_MagicRing
+#define g_MagicRingRotation magic_shinra__g_MagicRingRotation
+#define g_MagicTargetPos magic_shinra__g_MagicTargetPos
+#define g_MagicTargets magic_shinra__g_MagicTargets
+#define g_MagicTexture magic_shinra__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

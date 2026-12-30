@@ -1,0 +1,19 @@
+// Names of magic_nanntoka that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_nanntoka__MagicBeginAnimation
+#define MagicCopyScreen magic_nanntoka__MagicCopyScreen
+#define MagicDispatch magic_nanntoka__MagicDispatch
+#define MagicDrawRock magic_nanntoka__MagicDrawRock
+#define MagicSelectPage magic_nanntoka__MagicSelectPage
+#define MagicStart magic_nanntoka__MagicStart
+#define MagicUpdateScene magic_nanntoka__MagicUpdateScene
+#define MagicUpdateStars magic_nanntoka__MagicUpdateStars
+#define g_BattleTrianglesDrawn magic_nanntoka__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested magic_nanntoka__g_BattleTrianglesTested
+#define g_MagicHitTargets magic_nanntoka__g_MagicHitTargets
+#define g_MagicPageTask magic_nanntoka__g_MagicPageTask
+#define g_MagicPages magic_nanntoka__g_MagicPages
+#define g_MagicPieces magic_nanntoka__g_MagicPieces
+#define g_MagicPrimBuffer magic_nanntoka__g_MagicPrimBuffer
+#define g_MagicRockModels magic_nanntoka__g_MagicRockModels
+#define g_MagicStars magic_nanntoka__g_MagicStars
+#define g_MagicTexture magic_nanntoka__g_MagicTexture

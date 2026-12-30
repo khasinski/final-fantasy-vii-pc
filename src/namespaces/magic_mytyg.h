@@ -1,0 +1,16 @@
+// Names of magic_mytyg that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_mytyg__MagicDispatch
+#define MagicDrawDisc magic_mytyg__MagicDrawDisc
+#define MagicDrawSpark magic_mytyg__MagicDrawSpark
+#define MagicDrawStarburst magic_mytyg__MagicDrawStarburst
+#define MagicSelectPage magic_mytyg__MagicSelectPage
+#define MagicStart magic_mytyg__MagicStart
+#define g_MagicDisc magic_mytyg__g_MagicDisc
+#define g_MagicPageTask magic_mytyg__g_MagicPageTask
+#define g_MagicPages magic_mytyg__g_MagicPages
+#define g_MagicPrimBuffer magic_mytyg__g_MagicPrimBuffer
+#define g_MagicSpark magic_mytyg__g_MagicSpark
+#define g_MagicStarburst magic_mytyg__g_MagicStarburst
+#define g_MagicTexture magic_mytyg__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

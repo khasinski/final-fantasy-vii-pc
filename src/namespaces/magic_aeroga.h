@@ -1,0 +1,11 @@
+// Names of magic_aeroga that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_aeroga__MagicDispatch
+#define MagicFlipPage magic_aeroga__MagicFlipPage
+#define MagicStart magic_aeroga__MagicStart
+#define MagicUpdateSpiral magic_aeroga__MagicUpdateSpiral
+#define MagicUpdateWind magic_aeroga__MagicUpdateWind
+#define g_MagicFinished magic_aeroga__g_MagicFinished
+#define g_MagicPages magic_aeroga__g_MagicPages
+#define g_MagicPrimBuffer magic_aeroga__g_MagicPrimBuffer
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

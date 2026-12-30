@@ -1,0 +1,14 @@
+// Names of magic_kinzan that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_kinzan__MagicAttachTarget
+#define MagicDispatch magic_kinzan__MagicDispatch
+#define MagicDrawCoin magic_kinzan__MagicDrawCoin
+#define MagicFlipPage magic_kinzan__MagicFlipPage
+#define MagicStart magic_kinzan__MagicStart
+#define MagicUpdatePath magic_kinzan__MagicUpdatePath
+#define g_MagicFlashLevel magic_kinzan__g_MagicFlashLevel
+#define g_MagicPages magic_kinzan__g_MagicPages
+#define g_MagicPathStart magic_kinzan__g_MagicPathStart
+#define g_MagicPrimBuffer magic_kinzan__g_MagicPrimBuffer
+#define g_MagicTexture magic_kinzan__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

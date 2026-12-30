@@ -1,0 +1,26 @@
+// Names of magic_daionpa that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_daionpa__MagicDispatch
+#define MagicDrawPuff magic_daionpa__MagicDrawPuff
+#define MagicDrawPulse magic_daionpa__MagicDrawPulse
+#define MagicDrawRing magic_daionpa__MagicDrawRing
+#define MagicDrawScreenWave magic_daionpa__MagicDrawScreenWave
+#define MagicFlipPage magic_daionpa__MagicFlipPage
+#define MagicStart magic_daionpa__MagicStart
+#define MagicUpdateAttack magic_daionpa__MagicUpdateAttack
+#define g_MagicOffsetX magic_daionpa__g_MagicOffsetX
+#define g_MagicOffsetY magic_daionpa__g_MagicOffsetY
+#define g_MagicPages magic_daionpa__g_MagicPages
+#define g_MagicPrimBuffer magic_daionpa__g_MagicPrimBuffer
+#define g_MagicPuff magic_daionpa__g_MagicPuff
+#define g_MagicPuffAnims magic_daionpa__g_MagicPuffAnims
+#define g_MagicPulseModel magic_daionpa__g_MagicPulseModel
+#define g_MagicPulseRotation magic_daionpa__g_MagicPulseRotation
+#define g_MagicRing magic_daionpa__g_MagicRing
+#define g_MagicRingFrames magic_daionpa__g_MagicRingFrames
+#define g_MagicTargets magic_daionpa__g_MagicTargets
+#define g_MagicTexture magic_daionpa__g_MagicTexture
+#define g_MagicWave magic_daionpa__g_MagicWave
+#define g_MagicWaveLevel magic_daionpa__g_MagicWaveLevel
+#define g_MagicWaveScale magic_daionpa__g_MagicWaveScale
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,11 @@
+// Data that magic_kujata takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x089E0, g_MagicTimData)
+DISC_ASSET(0x28C20, g_KujataDomeModel)
+DISC_ASSET(0x2990C, g_KujataWhirlModel)
+DISC_ASSET(0x2A8A0, g_KujataPillarModel)
+DISC_ASSET(0x2B534, g_KujataFlashModel)
+DISC_ASSET(0x2BAF0, g_MagicCrystalData)
+DISC_ASSET(0x2D114, g_KujataIceRayModel)
+DISC_ASSET(0x2D17C, g_KujataRayModel)
+DISC_ASSET(0x2D220, g_KujataDomeRingModel)
+DISC_ASSET(0x2DD1C, g_MagicEntryData)

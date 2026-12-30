@@ -1,0 +1,16 @@
+// Names of magic_utagoe that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_utagoe__MagicBeginAnimation
+#define MagicDispatch magic_utagoe__MagicDispatch
+#define MagicDrawNote magic_utagoe__MagicDrawNote
+#define MagicSelectPage magic_utagoe__MagicSelectPage
+#define MagicStart magic_utagoe__MagicStart
+#define g_MagicCaster magic_utagoe__g_MagicCaster
+#define g_MagicCasterPos magic_utagoe__g_MagicCasterPos
+#define g_MagicNote magic_utagoe__g_MagicNote
+#define g_MagicPageTask magic_utagoe__g_MagicPageTask
+#define g_MagicPages magic_utagoe__g_MagicPages
+#define g_MagicPrimBuffer magic_utagoe__g_MagicPrimBuffer
+#define g_MagicTargets magic_utagoe__g_MagicTargets
+#define g_MagicTexture magic_utagoe__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

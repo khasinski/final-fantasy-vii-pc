@@ -1,0 +1,24 @@
+// Names of magic_northern that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_northern__MagicDispatch
+#define MagicDrawBurst magic_northern__MagicDrawBurst
+#define MagicDrawFallingLight magic_northern__MagicDrawFallingLight
+#define MagicDrawSequence magic_northern__MagicDrawSequence
+#define MagicDrawStar magic_northern__MagicDrawStar
+#define MagicFlipPage magic_northern__MagicFlipPage
+#define MagicStart magic_northern__MagicStart
+#define MagicUpdateCross magic_northern__MagicUpdateCross
+#define g_MagicAnimations magic_northern__g_MagicAnimations
+#define g_MagicBurst magic_northern__g_MagicBurst
+#define g_MagicBurstGlowModel magic_northern__g_MagicBurstGlowModel
+#define g_MagicBurstModel magic_northern__g_MagicBurstModel
+#define g_MagicBurstScale magic_northern__g_MagicBurstScale
+#define g_MagicFallingLight magic_northern__g_MagicFallingLight
+#define g_MagicPages magic_northern__g_MagicPages
+#define g_MagicPrimBuffer magic_northern__g_MagicPrimBuffer
+#define g_MagicSequence magic_northern__g_MagicSequence
+#define g_MagicStar magic_northern__g_MagicStar
+#define g_MagicTargetCenter magic_northern__g_MagicTargetCenter
+#define g_MagicTargets magic_northern__g_MagicTargets
+#define g_MagicTexture magic_northern__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

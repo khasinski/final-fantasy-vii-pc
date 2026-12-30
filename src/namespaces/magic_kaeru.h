@@ -1,0 +1,25 @@
+// Names of magic_kaeru that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_kaeru__MagicBeginAnimation
+#define MagicDispatch magic_kaeru__MagicDispatch
+#define MagicDrawNote magic_kaeru__MagicDrawNote
+#define MagicDrawPuffs magic_kaeru__MagicDrawPuffs
+#define MagicGetRotationAxis magic_kaeru__MagicGetRotationAxis
+#define MagicProjectOntoPlane magic_kaeru__MagicProjectOntoPlane
+#define MagicRotateAboutAxis magic_kaeru__MagicRotateAboutAxis
+#define MagicSelectPage magic_kaeru__MagicSelectPage
+#define MagicStart magic_kaeru__MagicStart
+#define MagicUpdatePuffs magic_kaeru__MagicUpdatePuffs
+#define MagicVerticalDistance magic_kaeru__MagicVerticalDistance
+#define g_MagicFacing magic_kaeru__g_MagicFacing
+#define g_MagicForward magic_kaeru__g_MagicForward
+#define g_MagicNextPuff magic_kaeru__g_MagicNextPuff
+#define g_MagicNote magic_kaeru__g_MagicNote
+#define g_MagicPageTask magic_kaeru__g_MagicPageTask
+#define g_MagicPages magic_kaeru__g_MagicPages
+#define g_MagicPrimBuffer magic_kaeru__g_MagicPrimBuffer
+#define g_MagicPuff magic_kaeru__g_MagicPuff
+#define g_MagicPuffs magic_kaeru__g_MagicPuffs
+#define g_MagicTarget magic_kaeru__g_MagicTarget
+#define g_MagicTexture magic_kaeru__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

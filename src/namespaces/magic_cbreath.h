@@ -1,0 +1,18 @@
+// Names of magic_cbreath that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDrawCrystal magic_cbreath__MagicDrawCrystal
+#define MagicDrawImpact magic_cbreath__MagicDrawImpact
+#define MagicDrawTube magic_cbreath__MagicDrawTube
+#define MagicFlipPage magic_cbreath__MagicFlipPage
+#define MagicSpawnPath magic_cbreath__MagicSpawnPath
+#define MagicStart magic_cbreath__MagicStart
+#define MagicUpdatePath magic_cbreath__MagicUpdatePath
+#define g_MagicCrystal magic_cbreath__g_MagicCrystal
+#define g_MagicImpact magic_cbreath__g_MagicImpact
+#define g_MagicImpactFrameCount magic_cbreath__g_MagicImpactFrameCount
+#define g_MagicPages magic_cbreath__g_MagicPages
+#define g_MagicPrimBuffer magic_cbreath__g_MagicPrimBuffer
+#define g_MagicTexture magic_cbreath__g_MagicTexture
+#define g_MagicTube magic_cbreath__g_MagicTube
+#define g_MagicTubeScale magic_cbreath__g_MagicTubeScale
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

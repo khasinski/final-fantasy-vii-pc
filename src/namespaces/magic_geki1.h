@@ -1,0 +1,24 @@
+// Names of magic_geki1 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_geki1__MagicAttachTarget
+#define MagicDispatch magic_geki1__MagicDispatch
+#define MagicDrawDebris magic_geki1__MagicDrawDebris
+#define MagicDrawImpactExact magic_geki1__MagicDrawImpactExact
+#define MagicDrawSequence magic_geki1__MagicDrawSequence
+#define MagicDrawSpike magic_geki1__MagicDrawSpike
+#define MagicFlipPage magic_geki1__MagicFlipPage
+#define MagicStart magic_geki1__MagicStart
+#define MagicUpdateCrack magic_geki1__MagicUpdateCrack
+#define MagicUpdatePath magic_geki1__MagicUpdatePath
+#define g_MagicAnimations magic_geki1__g_MagicAnimations
+#define g_MagicDebris magic_geki1__g_MagicDebris
+#define g_MagicImpactExact magic_geki1__g_MagicImpactExact
+#define g_MagicImpactExactFrameCount magic_geki1__g_MagicImpactExactFrameCount
+#define g_MagicPages magic_geki1__g_MagicPages
+#define g_MagicPathStart magic_geki1__g_MagicPathStart
+#define g_MagicPrimBuffer magic_geki1__g_MagicPrimBuffer
+#define g_MagicSequence magic_geki1__g_MagicSequence
+#define g_MagicSpike magic_geki1__g_MagicSpike
+#define g_MagicSpikeRotation magic_geki1__g_MagicSpikeRotation
+#define g_MagicTexture magic_geki1__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

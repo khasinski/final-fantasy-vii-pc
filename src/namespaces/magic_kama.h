@@ -1,0 +1,20 @@
+// Names of magic_kama that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_kama__MagicDispatch
+#define MagicDrawPuff magic_kama__MagicDrawPuff
+#define MagicDrawSequence magic_kama__MagicDrawSequence
+#define MagicDrawSickle magic_kama__MagicDrawSickle
+#define MagicFlipPage magic_kama__MagicFlipPage
+#define MagicSpawnPath magic_kama__MagicSpawnPath
+#define MagicStart magic_kama__MagicStart
+#define MagicUpdatePath magic_kama__MagicUpdatePath
+#define g_MagicAnimations magic_kama__g_MagicAnimations
+#define g_MagicPages magic_kama__g_MagicPages
+#define g_MagicPrimBuffer magic_kama__g_MagicPrimBuffer
+#define g_MagicPuff magic_kama__g_MagicPuff
+#define g_MagicPuffFrameCount magic_kama__g_MagicPuffFrameCount
+#define g_MagicSequence magic_kama__g_MagicSequence
+#define g_MagicSickle magic_kama__g_MagicSickle
+#define g_MagicSickleScale magic_kama__g_MagicSickleScale
+#define g_MagicTexture magic_kama__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

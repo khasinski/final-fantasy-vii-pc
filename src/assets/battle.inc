@@ -1,0 +1,10 @@
+// Data that battle takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x4A294, g_BattleShadowModel)
+DISC_ASSET(0x4A50C, g_BattleFrogModel)
+DISC_ASSET(0x504A0, s_ParticleAnim3)
+DISC_ASSET(0x5089C, s_ParticleAnim6)
+DISC_ASSET(0x511E8, g_BattleMBarrierModel)
+DISC_ASSET(0x51304, g_BattleReflectModel)
+DISC_ASSET(0x517B0, s_MuzzleFlashMesh)
+DISC_ASSET(0x519A8, g_BattleBannerFrame280)
+DISC_ASSET(0x51C50, g_BattleBannerFrame312)

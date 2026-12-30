@@ -1,0 +1,17 @@
+// Names of magic_kusai that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_kusai__MagicBeginAnimation
+#define MagicDispatch magic_kusai__MagicDispatch
+#define MagicDrawPuffs magic_kusai__MagicDrawPuffs
+#define MagicSelectPage magic_kusai__MagicSelectPage
+#define MagicStart magic_kusai__MagicStart
+#define MagicUpdateSmoke magic_kusai__MagicUpdateSmoke
+#define g_MagicNextPuff magic_kusai__g_MagicNextPuff
+#define g_MagicPageTask magic_kusai__g_MagicPageTask
+#define g_MagicPages magic_kusai__g_MagicPages
+#define g_MagicPrimBuffer magic_kusai__g_MagicPrimBuffer
+#define g_MagicPuff magic_kusai__g_MagicPuff
+#define g_MagicPuffs magic_kusai__g_MagicPuffs
+#define g_MagicTargets magic_kusai__g_MagicTargets
+#define g_MagicTexture magic_kusai__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

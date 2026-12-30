@@ -1,0 +1,25 @@
+// Names of magic_kaen2 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_kaen2__MagicAttachTarget
+#define MagicDispatch magic_kaen2__MagicDispatch
+#define MagicDrawBall magic_kaen2__MagicDrawBall
+#define MagicDrawBlast magic_kaen2__MagicDrawBlast
+#define MagicDrawDebris magic_kaen2__MagicDrawDebris
+#define MagicFlipPage magic_kaen2__MagicFlipPage
+#define MagicGetTargetCenter magic_kaen2__MagicGetTargetCenter
+#define MagicRandomOffset magic_kaen2__MagicRandomOffset
+#define MagicSetViewTransform magic_kaen2__MagicSetViewTransform
+#define MagicStart magic_kaen2__MagicStart
+#define MagicUpdateFlames magic_kaen2__MagicUpdateFlames
+#define g_MagicBall magic_kaen2__g_MagicBall
+#define g_MagicBallModels magic_kaen2__g_MagicBallModels
+#define g_MagicBallRotation magic_kaen2__g_MagicBallRotation
+#define g_MagicBallScale magic_kaen2__g_MagicBallScale
+#define g_MagicBlast magic_kaen2__g_MagicBlast
+#define g_MagicBlastFrames magic_kaen2__g_MagicBlastFrames
+#define g_MagicDebris magic_kaen2__g_MagicDebris
+#define g_MagicGlow magic_kaen2__g_MagicGlow
+#define g_MagicPages magic_kaen2__g_MagicPages
+#define g_MagicPrimBuffer magic_kaen2__g_MagicPrimBuffer
+#define g_MagicTexture magic_kaen2__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

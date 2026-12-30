@@ -1,0 +1,13 @@
+// Data that magic_energy takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x019FC, g_MagicTexture)
+DISC_ASSET(0x21AFC, g_EnergyUnusedBallModel)
+DISC_ASSET(0x22160, g_MagicBeamModel)
+DISC_ASSET(0x226C4, g_MagicBeamGlowModel)
+DISC_ASSET(0x22C28, g_MagicHeadModel1)
+DISC_ASSET(0x23BCC, g_MagicHeadModel2)
+DISC_ASSET(0x24B70, g_MagicHeadModel3)
+DISC_ASSET(0x24CB4, g_EnergyBlastRingModel)
+DISC_ASSET(0x24EA8, g_MagicWhirlModel)
+DISC_ASSET(0x26C4C, g_MagicWhirlGlowModel)
+DISC_ASSET(0x26FD4, g_MagicImpactFrameCount)
+DISC_ASSET(0x26E5C, g_MagicBattleImpactFrameCount)

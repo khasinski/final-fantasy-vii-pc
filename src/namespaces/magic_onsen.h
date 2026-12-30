@@ -1,0 +1,17 @@
+// Names of magic_onsen that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddParticle magic_onsen__MagicAddParticle
+#define MagicAttachTarget magic_onsen__MagicAttachTarget
+#define MagicDispatch magic_onsen__MagicDispatch
+#define MagicDrawEruption magic_onsen__MagicDrawEruption
+#define MagicFlipPage magic_onsen__MagicFlipPage
+#define MagicStart magic_onsen__MagicStart
+#define MagicUpdatePath magic_onsen__MagicUpdatePath
+#define g_MagicFlashLevel magic_onsen__g_MagicFlashLevel
+#define g_MagicPages magic_onsen__g_MagicPages
+#define g_MagicParticle magic_onsen__g_MagicParticle
+#define g_MagicParticles magic_onsen__g_MagicParticles
+#define g_MagicPathStart magic_onsen__g_MagicPathStart
+#define g_MagicPrimBuffer magic_onsen__g_MagicPrimBuffer
+#define g_MagicTexture magic_onsen__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

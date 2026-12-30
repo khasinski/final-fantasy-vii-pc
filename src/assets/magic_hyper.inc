@@ -1,0 +1,13 @@
+// Data that magic_hyper takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x025E8, g_MagicTexture)
+DISC_ASSET(0x1D888, g_HyperTrailModel)
+DISC_ASSET(0x1DFFC, g_HyperPetalModel)
+DISC_ASSET(0x1E0C0, g_MagicShellCore)
+DISC_ASSET(0x1E294, g_HyperRingModel)
+DISC_ASSET(0x1E608, g_HyperRingModel1)
+DISC_ASSET(0x1E7FC, g_MagicShellInner)
+DISC_ASSET(0x1F720, g_MagicShellOuter)
+DISC_ASSET(0x20644, g_HyperShardsModel)
+DISC_ASSET(0x222AC, g_MagicPuffFrames)
+DISC_ASSET(0x22440, g_MagicEntryData)
+DISC_ASSET(0x22374, g_MagicBattleImpactFrameCount)

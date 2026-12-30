@@ -1,0 +1,14 @@
+// Names of magic_hakai that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_hakai__MagicDispatch
+#define MagicDrawBurst magic_hakai__MagicDrawBurst
+#define MagicFlipPage magic_hakai__MagicFlipPage
+#define MagicSpawnBursts magic_hakai__MagicSpawnBursts
+#define MagicStart magic_hakai__MagicStart
+#define MagicUpdateBursts magic_hakai__MagicUpdateBursts
+#define g_MagicBurst magic_hakai__g_MagicBurst
+#define g_MagicBurstFrames magic_hakai__g_MagicBurstFrames
+#define g_MagicPages magic_hakai__g_MagicPages
+#define g_MagicPrimBuffer magic_hakai__g_MagicPrimBuffer
+#define g_MagicTexture magic_hakai__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,27 @@
+//! PSYQ=3.3 CC1=2.6.3
+// Animations of the effect ito.
+#include "../magic/effect_data.h"
+
+SPRITE_ANIM(7) g_ItoWebAnim0 = {
+    SPRITE_ANIM_MARK, 7, {
+        SPRITE_ROW_64(SPRITE_TRANS, 0, PAGE(1, 832, 0), PALETTE(1)),
+        SPRITE_CELL(64, SPRITE_TRANS, 0, 1, PAGE(1, 832, 0), PALETTE(1)),
+        SPRITE_CELL(64, SPRITE_TRANS, 1, 1, PAGE(1, 832, 0), PALETTE(1)),
+        SPRITE_CELL(64, SPRITE_TRANS, 2, 1, PAGE(1, 832, 0), PALETTE(1)),
+    },
+};
+
+SPRITE_ANIM(7) g_ItoWebAnim1 = {
+    SPRITE_ANIM_MARK, 7, {
+        SPRITE_ROW_64(SPRITE_FLIP_U | SPRITE_TRANS, 0, PAGE(1, 832, 0), PALETTE(1)),
+        SPRITE_CELL(64, SPRITE_FLIP_U | SPRITE_TRANS, 0, 1, PAGE(1, 832, 0), PALETTE(1)),
+        SPRITE_CELL(64, SPRITE_FLIP_U | SPRITE_TRANS, 1, 1, PAGE(1, 832, 0), PALETTE(1)),
+        SPRITE_CELL(64, SPRITE_FLIP_U | SPRITE_TRANS, 2, 1, PAGE(1, 832, 0), PALETTE(1)),
+    },
+};
+
+SPRITE_ANIM(8) g_ItoWebAnim2 = {
+    SPRITE_ANIM_MARK, 8, {
+        SPRITE_LOW_ROW_32(SPRITE_TRANS, 64, PAGE(1, 768, 256), getClut(112, 502)),
+    },
+};

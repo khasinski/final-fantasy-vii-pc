@@ -1,0 +1,16 @@
+// Names of magic_laser2 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_laser2__MagicDispatch
+#define MagicDrawImpact magic_laser2__MagicDrawImpact
+#define MagicDrawMuzzle magic_laser2__MagicDrawMuzzle
+#define MagicFlipPage magic_laser2__MagicFlipPage
+#define MagicStart magic_laser2__MagicStart
+#define g_MagicImpact magic_laser2__g_MagicImpact
+#define g_MagicImpactFrameCount magic_laser2__g_MagicImpactFrameCount
+#define g_MagicMuzzle magic_laser2__g_MagicMuzzle
+#define g_MagicMuzzleFrames magic_laser2__g_MagicMuzzleFrames
+#define g_MagicPages magic_laser2__g_MagicPages
+#define g_MagicPrimBuffer magic_laser2__g_MagicPrimBuffer
+#define g_MagicTimData magic_laser2__g_MagicTimData
+#define g_MagicTrails magic_laser2__g_MagicTrails
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

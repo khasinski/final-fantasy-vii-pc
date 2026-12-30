@@ -1,0 +1,15 @@
+// Names of magic_debaria that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_debaria__MagicDispatch
+#define MagicDrawBarrier magic_debaria__MagicDrawBarrier
+#define MagicDrawFlash magic_debaria__MagicDrawFlash
+#define MagicSelectPage magic_debaria__MagicSelectPage
+#define MagicStart magic_debaria__MagicStart
+#define g_MagicFlashModel magic_debaria__g_MagicFlashModel
+#define g_MagicPageTask magic_debaria__g_MagicPageTask
+#define g_MagicPages magic_debaria__g_MagicPages
+#define g_MagicPrimBuffer magic_debaria__g_MagicPrimBuffer
+#define g_MagicShardFade magic_debaria__g_MagicShardFade
+#define g_MagicShards magic_debaria__g_MagicShards
+#define g_MagicSineTable magic_debaria__g_MagicSineTable
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

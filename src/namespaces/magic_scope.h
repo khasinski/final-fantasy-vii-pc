@@ -1,0 +1,23 @@
+// Names of magic_scope that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDrawImpact magic_scope__MagicDrawImpact
+#define MagicDrawSight magic_scope__MagicDrawSight
+#define MagicFlipPage magic_scope__MagicFlipPage
+#define MagicGetTargetCenter magic_scope__MagicGetTargetCenter
+#define MagicRandomOffset magic_scope__MagicRandomOffset
+#define MagicSetScaledMatrix magic_scope__MagicSetScaledMatrix
+#define MagicSetViewTransform magic_scope__MagicSetViewTransform
+#define MagicStart magic_scope__MagicStart
+#define MagicUpdateSight magic_scope__MagicUpdateSight
+#define g_MagicBeam magic_scope__g_MagicBeam
+#define g_MagicBeamBasis magic_scope__g_MagicBeamBasis
+#define g_MagicBeamLevel magic_scope__g_MagicBeamLevel
+#define g_MagicBeamModel magic_scope__g_MagicBeamModel
+#define g_MagicBeamOddModel magic_scope__g_MagicBeamOddModel
+#define g_MagicDirection magic_scope__g_MagicDirection
+#define g_MagicFlash magic_scope__g_MagicFlash
+#define g_MagicPages magic_scope__g_MagicPages
+#define g_MagicPrimBuffer magic_scope__g_MagicPrimBuffer
+#define g_MagicTargets magic_scope__g_MagicTargets
+#define g_MagicTexture magic_scope__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

@@ -1,0 +1,18 @@
+// Names of magic_dethfo that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_dethfo__MagicBeginAnimation
+#define MagicDispatch magic_dethfo__MagicDispatch
+#define MagicDrawSpark magic_dethfo__MagicDrawSpark
+#define MagicDrawStarburst magic_dethfo__MagicDrawStarburst
+#define MagicDrawWave magic_dethfo__MagicDrawWave
+#define MagicSelectPage magic_dethfo__MagicSelectPage
+#define MagicStart magic_dethfo__MagicStart
+#define MagicUpdateDeath magic_dethfo__MagicUpdateDeath
+#define g_MagicPageTask magic_dethfo__g_MagicPageTask
+#define g_MagicPages magic_dethfo__g_MagicPages
+#define g_MagicPrimBuffer magic_dethfo__g_MagicPrimBuffer
+#define g_MagicSineTable magic_dethfo__g_MagicSineTable
+#define g_MagicSpark magic_dethfo__g_MagicSpark
+#define g_MagicTarget magic_dethfo__g_MagicTarget
+#define g_MagicTexture magic_dethfo__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

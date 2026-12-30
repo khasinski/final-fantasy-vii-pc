@@ -1,0 +1,22 @@
+// Names of magic_graviga1 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_graviga1__MagicAttachTarget
+#define MagicDrawBall magic_graviga1__MagicDrawBall
+#define MagicDrawCircle magic_graviga1__MagicDrawCircle
+#define MagicDrawGlow magic_graviga1__MagicDrawGlow
+#define MagicDrawLightning magic_graviga1__MagicDrawLightning
+#define MagicDrawStreak magic_graviga1__MagicDrawStreak
+#define MagicDrawStreaks magic_graviga1__MagicDrawStreaks
+#define MagicFlipPage magic_graviga1__MagicFlipPage
+#define MagicStart magic_graviga1__MagicStart
+#define MagicUpdateAttack magic_graviga1__MagicUpdateAttack
+#define MagicUpdateBall magic_graviga1__MagicUpdateBall
+#define g_MagicBall magic_graviga1__g_MagicBall
+#define g_MagicGlow magic_graviga1__g_MagicGlow
+#define g_MagicLightning magic_graviga1__g_MagicLightning
+#define g_MagicPages magic_graviga1__g_MagicPages
+#define g_MagicPrimBuffer magic_graviga1__g_MagicPrimBuffer
+#define g_MagicSpark magic_graviga1__g_MagicSpark
+#define g_MagicTexture magic_graviga1__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested
+#define MagicUpdatePair MagicUpdateAttack // two names of one address in the original

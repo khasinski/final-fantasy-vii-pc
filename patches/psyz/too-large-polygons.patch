@@ -1,0 +1,100 @@
+diff --git a/psyz/src/platform/sdl3_draw.h b/psyz/src/platform/sdl3_draw.h
+index 08c87a5..97c3a82 100644
+--- a/psyz/src/platform/sdl3_draw.h
++++ b/psyz/src/platform/sdl3_draw.h
+@@ -163,6 +163,22 @@ static void Draw_EnqueueBuffer(int vertices, int indices) {
+ // real hardware use XY coords as signed 11-bit
+ static short s11(short v) { return (short)(((v & 0x7FF) ^ 1024) - 1024); }
+ 
++// The GPU leaves out a triangle that is wider than 1023 or higher than 511 pixels. That happens to coordinates that went
++// over the end of the 11 bits.
++static void DropTooLargeTriangles(int indices) {
++    for (int i = 0; i < indices; i += 3) {
++        const Vertex* a = &vertex_cur[index_cur[i] - n_vertices];
++        const Vertex* b = &vertex_cur[index_cur[i + 1] - n_vertices];
++        const Vertex* c = &vertex_cur[index_cur[i + 2] - n_vertices];
++
++        if (abs(a->x - b->x) > 1023 || abs(b->x - c->x) > 1023 ||
++            abs(c->x - a->x) > 1023 || abs(a->y - b->y) > 511 ||
++            abs(b->y - c->y) > 511 || abs(c->y - a->y) > 511) {
++            index_cur[i + 1] = index_cur[i + 2] = index_cur[i];
++        }
++    }
++}
++
+ static int writePacket(Vertex* v, int code, int n, u_long* packet, u16* pOut) {
+     int w;
+     if (!n) {
+diff --git a/psyz/src/platform/sdl3_gl.c b/psyz/src/platform/sdl3_gl.c
+index 8446091..cabe083 100644
+--- a/psyz/src/platform/sdl3_gl.c
++++ b/psyz/src/platform/sdl3_gl.c
+@@ -1414,6 +1414,7 @@ int Draw_PushPrim(u_long* packets, int max_len) {
+             SetPolygonAttributes(vertex_cur);
+             for (int i = 0; i < nVertices; ++i)
+                 SET_TC(&vertex_cur[i], tpage | TPAGE_POLYGON, clut);
++            DropTooLargeTriangles(nIndices);
+             Draw_EnqueueBuffer(nVertices, nIndices);
+         } else {
+             // shouldn't happen on a normal PSX application
+diff --git a/psyz/src/platform/sdl3_gpu.c b/psyz/src/platform/sdl3_gpu.c
+index a2fc31e..f696c19 100644
+--- a/psyz/src/platform/sdl3_gpu.c
++++ b/psyz/src/platform/sdl3_gpu.c
+@@ -5121,6 +5121,7 @@ int Draw_PushPrim(u_long* packets, int max_len) {
+             for (int i = 0; i < nVertices; ++i) {
+                 SET_TC(&vertex_cur[i], tpage | TPAGE_POLYGON, clut);
+             }
++            DropTooLargeTriangles(nIndices);
+             Draw_EnqueueBuffer(nVertices, nIndices);
+         } else {
+             // shouldn't happen on a normal PSX application
+diff --git a/psyz/src/platform/sdl3_software.c b/psyz/src/platform/sdl3_software.c
+index 7044852..dafac6d 100644
+--- a/psyz/src/platform/sdl3_software.c
++++ b/psyz/src/platform/sdl3_software.c
+@@ -534,6 +534,16 @@ static SwVertex VertexXY(u32 word, u32 color) {
+     return v;
+ }
+ 
++// The GPU leaves out a triangle that is wider than 1023 or higher than 511
++// pixels. That happens to coordinates that went over the end of the 11 bits.
++static bool TooLarge(u32 a, u32 b, u32 c) {
++    int ax = Sign11(a), bx = Sign11(b), cx = Sign11(c);
++    int ay = Sign11(a >> 16), by = Sign11(b >> 16), cy = Sign11(c >> 16);
++
++    return abs(ax - bx) > 1023 || abs(bx - cx) > 1023 || abs(cx - ax) > 1023 ||
++           abs(ay - by) > 511 || abs(by - cy) > 511 || abs(cy - ay) > 511;
++}
++
+ static void DrawLine(SwVertex a, SwVertex b, bool semi, u16 tpage) {
+     WideLine(a, b, semi, tpage);
+     int dx = abs(b.x - a.x);
+@@ -889,10 +899,12 @@ static int Software_PushPrim(u_long* words, int max_len) {
+             return max_len;
+         }
+         SwVertex v[4] = {0};
++        u32 xy[4] = {0};
+         u16 clut = 0;
+         u16 tpage = cur_tpage;
+         u32 color = words[0];
+         for (int i = 0; i < count && at < max_len; i++) {
++            xy[i] = words[at];
+             v[i] = VertexXY(words[at++], color);
+             if (textured && at < max_len) {
+                 u32 uv = words[at++];
+@@ -910,9 +922,11 @@ static int Software_PushPrim(u_long* words, int max_len) {
+                 color = words[at++];
+             }
+         }
+-        RasterTriangle(v[0], v[1], v[2], textured, raw_texture, semi, gouraud,
+-                       tpage, clut, false, false);
+-        if (count == 4) {
++        if (!TooLarge(xy[0], xy[1], xy[2])) {
++            RasterTriangle(v[0], v[1], v[2], textured, raw_texture, semi,
++                           gouraud, tpage, clut, false, false);
++        }
++        if (count == 4 && !TooLarge(xy[1], xy[3], xy[2])) {
+             RasterTriangle(v[1], v[3], v[2], textured, raw_texture, semi,
+                            gouraud, tpage, clut, false, false);
+         }

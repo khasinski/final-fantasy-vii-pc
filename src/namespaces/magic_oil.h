@@ -1,0 +1,21 @@
+// Names of magic_oil that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_oil__MagicDispatch
+#define MagicDrawFlame magic_oil__MagicDrawFlame
+#define MagicDrawJet magic_oil__MagicDrawJet
+#define MagicDrawSplash magic_oil__MagicDrawSplash
+#define MagicFlipPage magic_oil__MagicFlipPage
+#define MagicSpawnPath magic_oil__MagicSpawnPath
+#define MagicStart magic_oil__MagicStart
+#define MagicUpdatePath magic_oil__MagicUpdatePath
+#define g_MagicFlame magic_oil__g_MagicFlame
+#define g_MagicJet magic_oil__g_MagicJet
+#define g_MagicJetFrame magic_oil__g_MagicJetFrame
+#define g_MagicJetRotation magic_oil__g_MagicJetRotation
+#define g_MagicJetScale magic_oil__g_MagicJetScale
+#define g_MagicPages magic_oil__g_MagicPages
+#define g_MagicPrimBuffer magic_oil__g_MagicPrimBuffer
+#define g_MagicSplash magic_oil__g_MagicSplash
+#define g_MagicSplashFrames magic_oil__g_MagicSplashFrames
+#define g_MagicTexture magic_oil__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

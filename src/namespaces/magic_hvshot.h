@@ -1,0 +1,19 @@
+// Names of magic_hvshot that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_hvshot__MagicAttachTarget
+#define MagicDispatch magic_hvshot__MagicDispatch
+#define MagicDrawCharge magic_hvshot__MagicDrawCharge
+#define MagicDrawDebris magic_hvshot__MagicDrawDebris
+#define MagicDrawSpark magic_hvshot__MagicDrawSpark
+#define MagicFlipPage magic_hvshot__MagicFlipPage
+#define MagicStart magic_hvshot__MagicStart
+#define MagicUpdatePair magic_hvshot__MagicUpdatePair
+#define g_MagicCharge magic_hvshot__g_MagicCharge
+#define g_MagicDebris magic_hvshot__g_MagicDebris
+#define g_MagicEntryData magic_hvshot__g_MagicEntryData
+#define g_MagicPages magic_hvshot__g_MagicPages
+#define g_MagicPrimBuffer magic_hvshot__g_MagicPrimBuffer
+#define g_MagicSparks magic_hvshot__g_MagicSparks
+#define g_MagicTexture magic_hvshot__g_MagicTexture
+#define g_MagicUnusedModel magic_hvshot__g_MagicUnusedModel
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

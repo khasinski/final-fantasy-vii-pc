@@ -1,0 +1,19 @@
+// Names of magic_dive that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_dive__MagicDispatch
+#define MagicDrawBurst magic_dive__MagicDrawBurst
+#define MagicDrawFlash magic_dive__MagicDrawFlash
+#define MagicDrawSpark magic_dive__MagicDrawSpark
+#define MagicFlipPage magic_dive__MagicFlipPage
+#define MagicStart magic_dive__MagicStart
+#define g_MagicBurst magic_dive__g_MagicBurst
+#define g_MagicBurstRotation magic_dive__g_MagicBurstRotation
+#define g_MagicEntryData magic_dive__g_MagicEntryData
+#define g_MagicFlashBlue magic_dive__g_MagicFlashBlue
+#define g_MagicFlashRed magic_dive__g_MagicFlashRed
+#define g_MagicHits magic_dive__g_MagicHits
+#define g_MagicPages magic_dive__g_MagicPages
+#define g_MagicPrimBuffer magic_dive__g_MagicPrimBuffer
+#define g_MagicSpark magic_dive__g_MagicSpark
+#define g_MagicTexture magic_dive__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

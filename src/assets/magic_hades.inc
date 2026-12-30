@@ -1,0 +1,10 @@
+// Data that magic_hades takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x0A9FC, g_MagicTexture)
+DISC_ASSET(0x2AD8C, g_MagicBurstModel)
+DISC_ASSET(0x2B700, g_MagicChandelierModel)
+DISC_ASSET(0x2C250, g_MagicGlowModel)
+DISC_ASSET(0x2C62C, g_MagicDiscModel)
+DISC_ASSET(0x2CD98, g_MagicPillarModel)
+DISC_ASSET(0x2D3B4, g_MagicChainModel)
+DISC_ASSET(0x2D4B0, g_MagicHitModel)
+DISC_ASSET(0x2DE34, g_MagicEntryData)

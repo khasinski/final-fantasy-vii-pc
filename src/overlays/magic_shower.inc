@@ -1,0 +1,13 @@
+// magic_shower: written by tools/port/gen_overlays.py.
+OVERLAY(magic_shower, 0x801B0000, 0x2B458, 0x15AE8FAC)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicFlipPage)
+ENTRY(0x801B008C, MagicDrawSequence)
+DISC_ASSET(0x00DC4, g_MagicTexture, 0x120A0)
+DISC_ASSET(0x12E64, g_ShowerDiscModel, 0x1D4)
+DISC_ASSET(0x1303C, g_MagicOrbFrameCount, 0x4)
+STATE(g_MagicOrbFrameCount, 0x4)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x120A0)
+STATE(g_ShowerDiscModel, 0x1D4)

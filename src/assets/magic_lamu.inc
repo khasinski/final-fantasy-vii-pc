@@ -1,0 +1,10 @@
+// Data that magic_lamu takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x03A9C, g_MagicTexture)
+DISC_ASSET(0x23C54, g_LamuStoneModel)
+DISC_ASSET(0x23CC8, g_LamuUnusedStoneModel)
+DISC_ASSET(0x2452C, g_LamuGroundModel)
+DISC_ASSET(0x25A50, g_LamuGroundShape1)
+DISC_ASSET(0x25E90, g_LamuGroundShape2)
+DISC_ASSET(0x262D0, g_LamuGroundShape3)
+DISC_ASSET(0x26710, g_LamuGroundShape4)
+DISC_ASSET(0x26B50, g_MagicEntryData)

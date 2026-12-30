@@ -1,0 +1,11 @@
+// Data that magic_mrain takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x02928, g_MagicTexture)
+DISC_ASSET(0x22A2C, g_MagicBurstFrameCount)
+DISC_ASSET(0x22AF0, g_MagicPillarModel)
+DISC_ASSET(0x22E64, g_MagicDomeModel)
+DISC_ASSET(0x233C0, g_MagicFlameConeModel)
+DISC_ASSET(0x23614, g_MagicShockModel)
+DISC_ASSET(0x238A8, g_MagicGatherModel)
+DISC_ASSET(0x23C84, g_MrainMeteorRockModel)
+DISC_ASSET(0x23F28, g_MrainMeteorFlameModel)
+DISC_ASSET(0x24384, g_MagicEntryData)

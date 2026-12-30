@@ -1,0 +1,13 @@
+// magic_punch: written by tools/port/gen_overlays.py.
+OVERLAY(magic_punch, 0x801B0000, 0x19798, 0xE03E3806)
+ENTRY(0x801B0010, MagicStartBoth)
+ENTRY(0x801B0048, MagicStart)
+ENTRY(0x801B0074, MagicFlipPage)
+ENTRY(0x801B00E0, MagicFlashScreen)
+DISC_ASSET(0x008E4, g_PunchSpikedBallModel, 0x744)
+DISC_ASSET(0x01028, g_PunchSpikedBallModel2, 0x744)
+STATE(g_MagicFlightTime, 0x2)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_PunchSpikedBallModel, 0x744)
+STATE(g_PunchSpikedBallModel2, 0x744)

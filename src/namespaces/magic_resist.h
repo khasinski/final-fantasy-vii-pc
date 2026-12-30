@@ -1,0 +1,15 @@
+// Names of magic_resist that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDrawSparkle magic_resist__MagicDrawSparkle
+#define MagicFlipPage magic_resist__MagicFlipPage
+#define MagicSpawnSparkles magic_resist__MagicSpawnSparkles
+#define MagicStart magic_resist__MagicStart
+#define MagicUpdateSparkles magic_resist__MagicUpdateSparkles
+#define g_MagicDirection magic_resist__g_MagicDirection
+#define g_MagicPages magic_resist__g_MagicPages
+#define g_MagicPrimBuffer magic_resist__g_MagicPrimBuffer
+#define g_MagicSparkleCount magic_resist__g_MagicSparkleCount
+#define g_MagicTargetCount magic_resist__g_MagicTargetCount
+#define g_MagicTexture magic_resist__g_MagicTexture
+#define g_MagicUnusedCount magic_resist__g_MagicUnusedCount
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

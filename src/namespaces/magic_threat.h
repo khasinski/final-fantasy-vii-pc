@@ -1,0 +1,10 @@
+// Names of magic_threat that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_threat__MagicAttachTarget
+#define MagicDispatch magic_threat__MagicDispatch
+#define MagicFlipPage magic_threat__MagicFlipPage
+#define MagicStart magic_threat__MagicStart
+#define g_MagicPages magic_threat__g_MagicPages
+#define g_MagicPrimBuffer magic_threat__g_MagicPrimBuffer
+#define g_MagicTexture magic_threat__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

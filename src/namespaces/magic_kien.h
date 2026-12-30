@@ -1,0 +1,16 @@
+// Names of magic_kien that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDrawBurst magic_kien__MagicDrawBurst
+#define MagicDrawSequence magic_kien__MagicDrawSequence
+#define MagicFlipPage magic_kien__MagicFlipPage
+#define MagicSetTurnedMatrix magic_kien__MagicSetTurnedMatrix
+#define MagicStart magic_kien__MagicStart
+#define g_MagicAnimations magic_kien__g_MagicAnimations
+#define g_MagicBurst magic_kien__g_MagicBurst
+#define g_MagicBurstFrameCount magic_kien__g_MagicBurstFrameCount
+#define g_MagicBurstMatrix magic_kien__g_MagicBurstMatrix
+#define g_MagicPages magic_kien__g_MagicPages
+#define g_MagicPrimBuffer magic_kien__g_MagicPrimBuffer
+#define g_MagicSequence magic_kien__g_MagicSequence
+#define g_MagicTexture magic_kien__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

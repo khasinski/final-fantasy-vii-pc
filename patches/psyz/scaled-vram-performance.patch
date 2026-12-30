@@ -1,0 +1,489 @@
+--- a/psyz/src/platform/sdl3_gpu.c
++++ b/psyz/src/platform/sdl3_gpu.c
+@@ -431,6 +431,8 @@
+ /* Admission is transactional: failed allocation/copy leaves normal VRAM intact
+  * and reports original cadence through the actual getter. No resolution bump.
+  */
++static void FlushScaledSync(const SDL_Rect* region);
++
+ static bool InterpEnsureTarget(void) {
+     if (!device || UseSoftwareBackend())
+         return false;
+@@ -454,6 +456,7 @@
+     SDL_GPUTexture* candidate = SDL_CreateGPUTexture(device, &info);
+     if (!candidate)
+         return false;
++    FlushScaledSync(NULL);
+     SDL_GPUCommandBuffer* cmd = AcquireCmd();
+     SDL_GPUCopyPass* copy = cmd ? SDL_BeginGPUCopyPass(cmd) : NULL;
+     if (!copy) {
+@@ -2467,7 +2470,94 @@
+         SDL_BlitGPUTexture(cmd, &blit);
+     }
+ }
++
++/* Defer and coalesce native-to-scaled VRAM syncs so streams of LoadImage /
++ * ClearImage / MoveImage calls (such as MDEC strips or texture uploads) do not
++ * each open a full-target render pass on scaled_vram_render. */
++enum { MAX_SCALED_SYNC_RECTS = 16 };
++static SDL_Rect scaled_sync_rects[MAX_SCALED_SYNC_RECTS];
++static int scaled_sync_count = 0;
++
++static void ClearScaledSync(void) { scaled_sync_count = 0; }
+ 
++static void QueueSyncNativeVramToScaled(int x, int y, int w, int h) {
++    if ((!scaled_vram_render && !interpolated_vram) || w <= 0 || h <= 0) {
++        return;
++    }
++    int x0 = CLAMP(x, 0, VRAM_W);
++    int y0 = CLAMP(y, 0, VRAM_H);
++    int x1 = CLAMP(x + w, 0, VRAM_W);
++    int y1 = CLAMP(y + h, 0, VRAM_H);
++    if (x1 <= x0 || y1 <= y0) {
++        return;
++    }
++    SDL_Rect r = {x0, y0, x1 - x0, y1 - y0};
++    bool merged = true;
++    while (merged) {
++        merged = false;
++        for (int i = 0; i < scaled_sync_count; ++i) {
++            SDL_Rect* e = &scaled_sync_rects[i];
++            /* Merge overlapping or edge-touching rects (e.g. adjacent MDEC strips). */
++            bool touch_x = r.x <= e->x + e->w && e->x <= r.x + r.w;
++            bool touch_y = r.y <= e->y + e->h && e->y <= r.y + r.h;
++            if (touch_x && touch_y) {
++                int ux0 = SDL_min(r.x, e->x);
++                int uy0 = SDL_min(r.y, e->y);
++                int ux1 = SDL_max(r.x + r.w, e->x + e->w);
++                int uy1 = SDL_max(r.y + r.h, e->y + e->h);
++                r = (SDL_Rect){ux0, uy0, ux1 - ux0, uy1 - uy0};
++                scaled_sync_rects[i] = scaled_sync_rects[--scaled_sync_count];
++                merged = true;
++                break;
++            }
++        }
++    }
++    if (scaled_sync_count >= MAX_SCALED_SYNC_RECTS) {
++        int ux0 = r.x, uy0 = r.y, ux1 = r.x + r.w, uy1 = r.y + r.h;
++        for (int i = 0; i < scaled_sync_count; ++i) {
++            SDL_Rect* e = &scaled_sync_rects[i];
++            ux0 = SDL_min(ux0, e->x);
++            uy0 = SDL_min(uy0, e->y);
++            ux1 = SDL_max(ux1, e->x + e->w);
++            uy1 = SDL_max(uy1, e->y + e->h);
++        }
++        scaled_sync_rects[0] = (SDL_Rect){ux0, uy0, ux1 - ux0, uy1 - uy0};
++        scaled_sync_count = 1;
++    } else {
++        scaled_sync_rects[scaled_sync_count++] = r;
++    }
++}
++
++static void FlushScaledSync(const SDL_Rect* region) {
++    if (scaled_sync_count == 0) {
++        return;
++    }
++    if (!scaled_vram_render && !interpolated_vram) {
++        scaled_sync_count = 0;
++        return;
++    }
++    if (!region) {
++        for (int i = 0; i < scaled_sync_count; ++i) {
++            SDL_Rect r = scaled_sync_rects[i];
++            SyncNativeVramToScaled(r.x, r.y, r.w, r.h);
++        }
++        scaled_sync_count = 0;
++        return;
++    }
++    int rx0 = region->x, ry0 = region->y;
++    int rx1 = region->x + region->w, ry1 = region->y + region->h;
++    int keep = 0;
++    for (int i = 0; i < scaled_sync_count; ++i) {
++        SDL_Rect r = scaled_sync_rects[i];
++        if (r.x < rx1 && rx0 < r.x + r.w && r.y < ry1 && ry0 < r.y + r.h) {
++            SyncNativeVramToScaled(r.x, r.y, r.w, r.h);
++        } else {
++            scaled_sync_rects[keep++] = r;
++        }
++    }
++    scaled_sync_count = keep;
++}
++
+ static void ReleaseTransientDisplayTextures(void) {
+     if (!device)
+         return;
+@@ -2513,27 +2603,21 @@
+         .num_levels = 1,
+     };
+     SDL_GPUTexture* render = SDL_CreateGPUTexture(device, &info);
+-    SDL_GPUTextureCreateInfo sample_info = info;
+-    sample_info.usage = SDL_GPU_TEXTUREUSAGE_SAMPLER;
+-    SDL_GPUTexture* sample =
+-        render ? SDL_CreateGPUTexture(device, &sample_info) : NULL;
+-    if (!render || !sample) {
++    if (!render) {
+         ERRORF(
+             "scaled VRAM texture creation failed (%dx): %s", n, SDL_GetError());
+-        if (render)
+-            SDL_ReleaseGPUTexture(device, render);
+-        if (sample)
+-            SDL_ReleaseGPUTexture(device, sample);
+         /* Release partial allocations before the next draw needs uniforms. */
+         SDL_WaitForGPUIdle(device);
+         return false;
+     }
+     if (scaled_vram_render)
+         SDL_ReleaseGPUTexture(device, scaled_vram_render);
+-    if (scaled_blend_sample)
++    if (scaled_blend_sample) {
+         SDL_ReleaseGPUTexture(device, scaled_blend_sample);
++        scaled_blend_sample = NULL;
++    }
+     scaled_vram_render = render;
+-    scaled_blend_sample = sample;
++    ClearScaledSync();
+     SDL_WaitForGPUIdle(device);
+     return true;
+ }
+@@ -2618,6 +2702,7 @@
+         ReleaseTransientDisplayTextures();
+         SDL_ReleaseGPUTexture(device, scaled_vram_render);
+         scaled_vram_render = NULL;
++        ClearScaledSync();
+         if (scaled_blend_sample) {
+             SDL_ReleaseGPUTexture(device, scaled_blend_sample);
+             scaled_blend_sample = NULL;
+@@ -2983,34 +3068,7 @@
+  */
+ static SDL_GPUBlitRegion PrepareDisplayTexture(
+     SDL_GPUCommandBuffer* cmd, SDL_GPUBlitRegion src) {
+-    if (!presentation_display || presentation_width != src.w ||
+-        presentation_height != src.h) {
+-        if (presentation_display)
+-            SDL_ReleaseGPUTexture(device, presentation_display);
+-        const SDL_GPUTextureCreateInfo info = {
+-            .type = SDL_GPU_TEXTURETYPE_2D,
+-            .format = SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM,
+-            .usage = SDL_GPU_TEXTUREUSAGE_SAMPLER,
+-            .width = src.w,
+-            .height = src.h,
+-            .layer_count_or_depth = 1,
+-            .num_levels = 1,
+-        };
+-        presentation_display = SDL_CreateGPUTexture(device, &info);
+-        presentation_width = presentation_display ? src.w : 0;
+-        presentation_height = presentation_display ? src.h : 0;
+-    }
+-    if (!presentation_display)
+-        return src;
+-    SDL_GPUCopyPass* copy = SDL_BeginGPUCopyPass(cmd);
+-    const SDL_GPUTextureLocation from = {
+-        .texture = src.texture, .x = src.x, .y = src.y};
+-    const SDL_GPUTextureLocation to = {.texture = presentation_display};
+-    SDL_CopyGPUTextureToTexture(copy, &from, &to, src.w, src.h, 1, false);
+-    SDL_EndGPUCopyPass(copy);
+-    src.texture = presentation_display;
+-    src.x = src.y = 0;
+-    if (antialiasing) {
++    if (antialiasing && src.w >= 2 && src.h >= 2) {
+         Uint32 width = src.w / 2, height = src.h / 2;
+         if (!antialias_display || antialias_width != width ||
+             antialias_height != height) {
+@@ -3031,6 +3089,8 @@
+             antialias_height = antialias_display ? height : 0;
+         }
+         if (antialias_display) {
++            /* Exact 2x2 box-filter resolve samples strictly inside src, so we
++             * can resolve directly without copying to presentation_display. */
+             const SDL_GPUBlitInfo resolve = {
+                 .source = src,
+                 .destination = {.texture = antialias_display,
+@@ -3039,10 +3099,37 @@
+                 .load_op = SDL_GPU_LOADOP_DONT_CARE,
+                 .filter = SDL_GPU_FILTER_LINEAR};
+             SDL_BlitGPUTexture(cmd, &resolve);
+-            src = (SDL_GPUBlitRegion){
++            return (SDL_GPUBlitRegion){
+                 .texture = antialias_display, .w = width, .h = height};
+         }
+     }
++    if (!presentation_display || presentation_width != src.w ||
++        presentation_height != src.h) {
++        if (presentation_display)
++            SDL_ReleaseGPUTexture(device, presentation_display);
++        const SDL_GPUTextureCreateInfo info = {
++            .type = SDL_GPU_TEXTURETYPE_2D,
++            .format = SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM,
++            .usage = SDL_GPU_TEXTUREUSAGE_SAMPLER,
++            .width = src.w,
++            .height = src.h,
++            .layer_count_or_depth = 1,
++            .num_levels = 1,
++        };
++        presentation_display = SDL_CreateGPUTexture(device, &info);
++        presentation_width = presentation_display ? src.w : 0;
++        presentation_height = presentation_display ? src.h : 0;
++    }
++    if (!presentation_display)
++        return src;
++    SDL_GPUCopyPass* copy = SDL_BeginGPUCopyPass(cmd);
++    const SDL_GPUTextureLocation from = {
++        .texture = src.texture, .x = src.x, .y = src.y};
++    const SDL_GPUTextureLocation to = {.texture = presentation_display};
++    SDL_CopyGPUTextureToTexture(copy, &from, &to, src.w, src.h, 1, false);
++    SDL_EndGPUCopyPass(copy);
++    src.texture = presentation_display;
++    src.x = src.y = 0;
+     return src;
+ }
+ 
+@@ -3470,6 +3557,15 @@
+ 
+     Draw_FlushBuffer();
+     ApplyPendingInternalRes();
++    if (disp_on && (scaled_vram_render || interpolated_vram)) {
++        if (debug_show_vram) {
++            FlushScaledSync(NULL);
++        } else {
++            SDL_Rect disp_rect = {display_area.x, display_area.y,
++                                  display_size.x, display_size.y};
++            FlushScaledSync(&disp_rect);
++        }
++    }
+     bool can_present = swapchain_ok && !present_skip;
+     if (!ws_capture_active && !hidden_gpu_renderer &&
+         !SDL_strcmp(SDL_GetGPUDeviceDriver(device), "direct3d12") &&
+@@ -4226,6 +4322,13 @@
+             SDL_ReleaseGPUTransferBuffer(device, transfer);
+         return NULL;
+     }
++    if (scaled_vram_render || interpolated_vram) {
++        SDL_Rect disp_rect = {
++            display_area.x,
++            interp_present_mid ? interp_next_y : display_area.y,
++            display_size.x, display_size.y};
++        FlushScaledSync(&disp_rect);
++    }
+     SDL_GPUCommandBuffer* cmd = AcquireCmd();
+     if (!cmd) {
+         free(pixels);
+@@ -4301,6 +4404,11 @@
+     if (!sdl3_window || !InitPlatform()) {
+         return;
+     }
++    if (scissor_rect.x == draw_area_start.x &&
++        scissor_rect.y == draw_area_start.y && scissor_rect.w == width &&
++        scissor_rect.h == height) {
++        return;
++    }
+     Draw_FlushBuffer();
+ 
+     scissor_rect.x = draw_area_start.x;
+@@ -5417,8 +5525,6 @@
+         software_rasterizer.offset(x, y);
+         return;
+     }
+-    Draw_FlushBuffer();
+-
+     x = x % VRAM_W;
+     y = y % VRAM_H;
+     if (x < 0) {
+@@ -5427,6 +5533,10 @@
+     if (y < 0) {
+         y += VRAM_H;
+     }
++    if (x == draw_offset.x && y == draw_offset.y) {
++        return;
++    }
++    Draw_FlushBuffer();
+     draw_offset.x = x;
+     draw_offset.y = y;
+ }
+@@ -5494,7 +5604,7 @@
+     SDL_DrawGPUPrimitives(pass, 4, 1, 0, 0);
+     SDL_EndGPURenderPass(pass);
+     MarkVramDirty((SDL_Rect){rect->x, rect->y, rect->w, rect->h});
+-    SyncNativeVramToScaled(rect->x, rect->y, rect->w, rect->h);
++    QueueSyncNativeVramToScaled(rect->x, rect->y, rect->w, rect->h);
+ }
+ 
+ bool Psyz_BlitToScaledVram_SDL3GPU(
+@@ -5510,6 +5620,10 @@
+         return false;
+     }
+     Draw_FlushBuffer();
++    {
++        SDL_Rect dst_rect = {vram_x, vram_y, vram_w, vram_h};
++        FlushScaledSync(&dst_rect);
++    }
+     const bool blit_scaled = scaled_vram_render && internal_res > 1u;
+     const bool blit_interp =
+         interpolated_vram && interpolated_scale == internal_res &&
+@@ -5619,7 +5733,7 @@
+     int max_y = SDL_max(480, SDL_max(display_area.y + display_size.y,
+                                      scissor_rect.y + scissor_rect.h));
+     if (rect->x < max_x && rect->y < max_y) {
+-        SyncNativeVramToScaled(
++        QueueSyncNativeVramToScaled(
+             rect->x, rect->y, SDL_min(rect->w, max_x - rect->x),
+             SDL_min(rect->h, max_y - rect->y));
+     }
+@@ -5770,7 +5884,7 @@
+     SDL_EndGPUCopyPass(copy);
+     MarkVramDirty((SDL_Rect){dst_x, dst_y, copy_w, copy_h});
+     MarkVramDirty((SDL_Rect){src_x, src_y, copy_w, copy_h});
+-    SyncNativeVramToScaled(dst_x, dst_y, copy_w, copy_h);
++    QueueSyncNativeVramToScaled(dst_x, dst_y, copy_w, copy_h);
+ }
+ 
+ void Draw_ResetBuffer(void) {
+@@ -5920,6 +6034,9 @@
+     if (n_vertices == 0) {
+         return;
+     }
++    if (scaled_vram_render || interpolated_vram) {
++        FlushScaledSync(&scissor_rect);
++    }
+     SDL_GPUCommandBuffer* cmd = AcquireCmd();
+     if (!cmd) {
+ #ifdef PE_PS5_GPU_NATIVE
+@@ -6072,6 +6189,131 @@
+         const float grid_scale_x = GetDrawGridXScale();
+         const u32 dither_origin = WidescreenDitherOrigin(
+             sub_x * grid_scale_x * ws_squeeze, sub_y, target_scale);
++        if (target_index != 0) {
++            /* High-resolution targets never have their alpha (PS1 mask bit)
++             * read back, and all four PS1 blend modes map directly to hardware
++             * blending (BLEND_ADD for opaque + abr 0/1/3, BLEND_SUB for
++             * untextured abr 2, BLEND_SUB + BLEND_SUB_OPAQUE for textured
++             * abr 2). Draw the entire batch in a single render pass without
++             * any destination texture copies or mask passes. */
++            cmd = ReserveDrawDescriptors(3);
++            if (!cmd) {
++                Draw_ResetBuffer();
++                return;
++            }
++            const SDL_GPUColorTargetInfo target = {
++                .texture = render_target,
++                .load_op = SDL_GPU_LOADOP_LOAD,
++                .store_op = SDL_GPU_STOREOP_STORE,
++            };
++            SDL_GPURenderPass* pass =
++                SDL_BeginGPURenderPass(cmd, &target, 1, NULL);
++            {
++                const float render_scale = (float)target_scale;
++                const SDL_GPUViewport grid_viewport = {
++                    .x = (float)draw_offset.x * render_scale *
++                         (1.0f - grid_scale_x),
++                    .y = 0.0f,
++                    .w = (float)VRAM_W * render_scale * grid_scale_x,
++                    .h = (float)VRAM_H * render_scale,
++                    .min_depth = 0.0f,
++                    .max_depth = 1.0f,
++                };
++                SDL_SetGPUViewport(pass, &grid_viewport);
++            }
++            SDL_Rect scaled_scissor = {
++                clip.x * (int)target_scale, clip.y * (int)target_scale,
++                clip.w * (int)target_scale, clip.h * (int)target_scale};
++            SDL_SetGPUScissor(pass, &scaled_scissor);
++            const SDL_GPUBufferBinding vb = {.buffer = vbuf};
++            SDL_BindGPUVertexBuffers(pass, 0, &vb, 1);
++            const SDL_GPUBufferBinding ib = {.buffer = ibuf};
++            SDL_BindGPUIndexBuffer(pass, &ib, SDL_GPU_INDEXELEMENTSIZE_16BIT);
++            const SDL_GPUTextureSamplerBinding sampler_binding[3] = {
++                {.texture = vram_sample, .sampler = vram_sampler},
++                {.texture = blend_sample, .sampler = vram_sampler},
++                {.texture = dialogue_font_batch >= 0
++                                ? native_fonts[dialogue_font_batch].texture
++                            : (sprite_atlas_texture && sprite_atlas_sampler)
++                                ? sprite_atlas_texture
++                                : vram_sample,
++                 .sampler = dialogue_font_batch >= 0
++                                ? native_fonts[dialogue_font_batch].sampler
++                            : (sprite_atlas_texture && sprite_atlas_sampler)
++                                ? sprite_atlas_sampler
++                                : vram_sampler}};
++            SDL_BindGPUFragmentSamplers(pass, 0, sampler_binding, 3);
++            const float offset_ubo[8] = {
++                (float)draw_offset.x,
++                (float)draw_offset.y,
++                ((geometry_correction || effect_geometry_correction) ? 1.0f
++                                                                     : 0.0f) +
++                    (midpoint ? 2.0f : 0.0f) +
++                    (draw_grid_source_width != draw_grid_target_width ? 4.0f
++                                                                      : 0.0f),
++                target_scale > 1 ? 1.0f : 0.0f,
++                ws_squeeze,
++                (target_centre - (float)draw_offset.x * (1.0f - grid_scale_x)) /
++                    grid_scale_x,
++                sub_x,
++                sub_y};
++            SDL_PushGPUVertexUniformData(
++                cmd, 0, offset_ubo, sizeof(offset_ubo));
++            const u32 color_pass[4] = {
++                0u, target_scale,
++                draw_grid_source_width == draw_grid_target_width,
++                (model_filtering ? 1u : 0u) | (sprite_filtering ? 4u : 0u) |
++                    (dither_mode == PSYZ_DITHER_OFF ? 2u : 0u) | dither_origin};
++            SDL_PushGPUFragmentUniformData(
++                cmd, 0, color_pass, sizeof(color_pass));
++
++            int start = 0;
++            while (start < n_indices) {
++                const Vertex* v0 = &vertex_buf[index_buf[start]];
++                bool is_sub = v0->a != 0xFF && (((v0->t >> 5) & 3u) == 2u);
++                if (!is_sub) {
++                    int end = start + 3;
++                    while (end < n_indices) {
++                        const Vertex* ve = &vertex_buf[index_buf[end]];
++                        if (ve->a != 0xFF && (((ve->t >> 5) & 3u) == 2u))
++                            break;
++                        end += 3;
++                    }
++                    SDL_BindGPUGraphicsPipeline(pass, pipe_tri[BLEND_ADD]);
++                    SDL_DrawGPUIndexedPrimitives(
++                        pass, (Uint32)(end - start), 1, (Uint32)start, 0, 0);
++                    start = end;
++                } else if (v0->t & TPAGE_NOTEXTURE) {
++                    int end = start + 3;
++                    while (end < n_indices) {
++                        const Vertex* ve = &vertex_buf[index_buf[end]];
++                        if (ve->a == 0xFF || (((ve->t >> 5) & 3u) != 2u) ||
++                            !(ve->t & TPAGE_NOTEXTURE))
++                            break;
++                        end += 3;
++                    }
++                    SDL_BindGPUGraphicsPipeline(pass, pipe_tri[BLEND_SUB]);
++                    SDL_DrawGPUIndexedPrimitives(
++                        pass, (Uint32)(end - start), 1, (Uint32)start, 0, 0);
++                    start = end;
++                } else {
++                    int end = start + 3;
++                    while (end < n_indices &&
++                           vertex_buf[index_buf[end]].a == 0x81)
++                        end += 3;
++                    SDL_BindGPUGraphicsPipeline(pass, pipe_tri[BLEND_SUB]);
++                    SDL_DrawGPUIndexedPrimitives(
++                        pass, (Uint32)(end - start), 1, (Uint32)start, 0, 0);
++                    SDL_BindGPUGraphicsPipeline(
++                        pass, pipe_tri[BLEND_SUB_OPAQUE]);
++                    SDL_DrawGPUIndexedPrimitives(
++                        pass, (Uint32)(end - start), 1, (Uint32)start, 0, 0);
++                    start = end;
++                }
++            }
++            SDL_EndGPURenderPass(pass);
++            continue;
++        }
+         int start = 0;
+         while (start < n_indices) {
+             bool semi = vertex_buf[index_buf[start]].a != 0xFF;
+@@ -6337,6 +6579,7 @@
+     MarkVramDirty((SDL_Rect){0, 0, VRAM_W, VRAM_H});
+     /* Rebuild derived high-resolution surface from native VRAM. Exact prior
+      * high-res pixels are NOT restored. */
++    ClearScaledSync();
+     SyncNativeVramToScaled(0, 0, VRAM_W, VRAM_H);
+     if (!SubmitCmdAndWait() || !SDL_WaitForGPUIdle(device))
+         return 0;

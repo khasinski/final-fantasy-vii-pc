@@ -1,0 +1,24 @@
+// Names of magic_chi that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_chi__MagicDispatch
+#define MagicDrawBattleImpact magic_chi__MagicDrawBattleImpact
+#define MagicFlipPage magic_chi__MagicFlipPage
+#define MagicStart magic_chi__MagicStart
+#define MagicUpdateDash magic_chi__MagicUpdateDash
+#define g_MagicBattleImpact magic_chi__g_MagicBattleImpact
+#define g_MagicBattleImpactFrameCount magic_chi__g_MagicBattleImpactFrameCount
+#define g_MagicBeside magic_chi__g_MagicBeside
+#define g_MagicCaster magic_chi__g_MagicCaster
+#define g_MagicCenter magic_chi__g_MagicCenter
+#define g_MagicEntryData magic_chi__g_MagicEntryData
+#define g_MagicHitDelay magic_chi__g_MagicHitDelay
+#define g_MagicHitFrames magic_chi__g_MagicHitFrames
+#define g_MagicPages magic_chi__g_MagicPages
+#define g_MagicPrimBuffer magic_chi__g_MagicPrimBuffer
+#define g_MagicRound magic_chi__g_MagicRound
+#define g_MagicRoundFrames magic_chi__g_MagicRoundFrames
+#define g_MagicTarget magic_chi__g_MagicTarget
+#define g_MagicTargetPos magic_chi__g_MagicTargetPos
+#define g_MagicTargets magic_chi__g_MagicTargets
+#define g_MagicTexture magic_chi__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

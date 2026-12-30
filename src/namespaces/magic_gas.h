@@ -1,0 +1,25 @@
+// Names of magic_gas that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_gas__MagicAttachTarget
+#define MagicDispatch magic_gas__MagicDispatch
+#define MagicDrawDebris magic_gas__MagicDrawDebris
+#define MagicDrawExplosion magic_gas__MagicDrawExplosion
+#define MagicDrawFireball magic_gas__MagicDrawFireball
+#define MagicFlipPage magic_gas__MagicFlipPage
+#define MagicGetTargetCenter magic_gas__MagicGetTargetCenter
+#define MagicRandomOffset magic_gas__MagicRandomOffset
+#define MagicSetViewTransform magic_gas__MagicSetViewTransform
+#define MagicStart magic_gas__MagicStart
+#define MagicUpdatePath magic_gas__MagicUpdatePath
+#define g_MagicDebris magic_gas__g_MagicDebris
+#define g_MagicExplosion magic_gas__g_MagicExplosion
+#define g_MagicExplosionAnimations magic_gas__g_MagicExplosionAnimations
+#define g_MagicFireball magic_gas__g_MagicFireball
+#define g_MagicFireballGlow magic_gas__g_MagicFireballGlow
+#define g_MagicFireballModels magic_gas__g_MagicFireballModels
+#define g_MagicFireballRotation magic_gas__g_MagicFireballRotation
+#define g_MagicFireballScale magic_gas__g_MagicFireballScale
+#define g_MagicPages magic_gas__g_MagicPages
+#define g_MagicPrimBuffer magic_gas__g_MagicPrimBuffer
+#define g_MagicTexture magic_gas__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

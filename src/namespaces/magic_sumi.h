@@ -1,0 +1,14 @@
+// Names of magic_sumi that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_sumi__MagicAttachTarget
+#define MagicDrawSplash magic_sumi__MagicDrawSplash
+#define MagicFlipPage magic_sumi__MagicFlipPage
+#define MagicStart magic_sumi__MagicStart
+#define MagicStartAlternate magic_sumi__MagicStartAlternate
+#define MagicUpdateAttack magic_sumi__MagicUpdateAttack
+#define g_MagicPages magic_sumi__g_MagicPages
+#define g_MagicPrimBuffer magic_sumi__g_MagicPrimBuffer
+#define g_MagicSplash magic_sumi__g_MagicSplash
+#define g_MagicTexture magic_sumi__g_MagicTexture
+#define g_MagicVariant magic_sumi__g_MagicVariant
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

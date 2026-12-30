@@ -1,0 +1,17 @@
+// Names of magic_esna that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDispatch magic_esna__MagicDispatch
+#define MagicDrawSparkle magic_esna__MagicDrawSparkle
+#define MagicFlipPage magic_esna__MagicFlipPage
+#define MagicSpawnSparkles magic_esna__MagicSpawnSparkles
+#define MagicStart magic_esna__MagicStart
+#define MagicUpdateSparkles magic_esna__MagicUpdateSparkles
+#define g_MagicDirection magic_esna__g_MagicDirection
+#define g_MagicPages magic_esna__g_MagicPages
+#define g_MagicPrimBuffer magic_esna__g_MagicPrimBuffer
+#define g_MagicSparkle magic_esna__g_MagicSparkle
+#define g_MagicSparkleCount magic_esna__g_MagicSparkleCount
+#define g_MagicTargetCount magic_esna__g_MagicTargetCount
+#define g_MagicTexture magic_esna__g_MagicTexture
+#define g_MagicUnusedCount magic_esna__g_MagicUnusedCount
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

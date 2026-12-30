@@ -1,0 +1,22 @@
+// Names of magic_blaver that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_blaver__MagicAttachTarget
+#define MagicDispatch magic_blaver__MagicDispatch
+#define MagicDrawFlash magic_blaver__MagicDrawFlash
+#define MagicDrawHit magic_blaver__MagicDrawHit
+#define MagicDrawTrail magic_blaver__MagicDrawTrail
+#define MagicFlipPage magic_blaver__MagicFlipPage
+#define MagicStart magic_blaver__MagicStart
+#define MagicUpdatePair magic_blaver__MagicUpdatePair
+#define g_MagicEntryData magic_blaver__g_MagicEntryData
+#define g_MagicFlash magic_blaver__g_MagicFlash
+#define g_MagicFlashFrames magic_blaver__g_MagicFlashFrames
+#define g_MagicFlashMatrix magic_blaver__g_MagicFlashMatrix
+#define g_MagicHit magic_blaver__g_MagicHit
+#define g_MagicHitFrames magic_blaver__g_MagicHitFrames
+#define g_MagicPages magic_blaver__g_MagicPages
+#define g_MagicPrimBuffer magic_blaver__g_MagicPrimBuffer
+#define g_MagicTexture magic_blaver__g_MagicTexture
+#define g_MagicTipOffset magic_blaver__g_MagicTipOffset
+#define g_MagicTrail magic_blaver__g_MagicTrail
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

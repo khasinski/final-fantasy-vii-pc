@@ -1,0 +1,21 @@
+// Names of magic_renbaku that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_renbaku__MagicBeginAnimation
+#define MagicDispatch magic_renbaku__MagicDispatch
+#define MagicDrawPuffs magic_renbaku__MagicDrawPuffs
+#define MagicSelectPage magic_renbaku__MagicSelectPage
+#define MagicStart magic_renbaku__MagicStart
+#define MagicUpdateBlasts magic_renbaku__MagicUpdateBlasts
+#define g_MagicCenter magic_renbaku__g_MagicCenter
+#define g_MagicNextPuff magic_renbaku__g_MagicNextPuff
+#define g_MagicPageTask magic_renbaku__g_MagicPageTask
+#define g_MagicPages magic_renbaku__g_MagicPages
+#define g_MagicPathPos magic_renbaku__g_MagicPathPos
+#define g_MagicPathStep magic_renbaku__g_MagicPathStep
+#define g_MagicPrimBuffer magic_renbaku__g_MagicPrimBuffer
+#define g_MagicPuff magic_renbaku__g_MagicPuff
+#define g_MagicPuffs magic_renbaku__g_MagicPuffs
+#define g_MagicTargets magic_renbaku__g_MagicTargets
+#define g_MagicTexture magic_renbaku__g_MagicTexture
+#define g_MagicUnusedAngles magic_renbaku__g_MagicUnusedAngles
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

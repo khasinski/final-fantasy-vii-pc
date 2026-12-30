@@ -1,0 +1,23 @@
+// Names of magic_dise that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_dise__MagicBeginAnimation
+#define MagicDispatch magic_dise__MagicDispatch
+#define MagicGetFallTime magic_dise__MagicGetFallTime
+#define MagicGetRotationAxis magic_dise__MagicGetRotationAxis
+#define MagicProjectOntoPlane magic_dise__MagicProjectOntoPlane
+#define MagicRotateAboutAxis magic_dise__MagicRotateAboutAxis
+#define MagicSelectPage magic_dise__MagicSelectPage
+#define MagicStart magic_dise__MagicStart
+#define MagicUpdateAttack magic_dise__MagicUpdateAttack
+#define MagicVerticalDistance magic_dise__MagicVerticalDistance
+#define g_MagicCaster magic_dise__g_MagicCaster
+#define g_MagicEntryData magic_dise__g_MagicEntryData
+#define g_MagicFirstTarget magic_dise__g_MagicFirstTarget
+#define g_MagicForward magic_dise__g_MagicForward
+#define g_MagicPageTask magic_dise__g_MagicPageTask
+#define g_MagicPages magic_dise__g_MagicPages
+#define g_MagicPrimBuffer magic_dise__g_MagicPrimBuffer
+#define g_MagicTargetMask magic_dise__g_MagicTargetMask
+#define g_MagicTexture magic_dise__g_MagicTexture
+#define g_MagicUp magic_dise__g_MagicUp
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

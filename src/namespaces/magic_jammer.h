@@ -1,0 +1,20 @@
+// Names of magic_jammer that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_jammer__MagicAttachTarget
+#define MagicDispatch magic_jammer__MagicDispatch
+#define MagicDrawPuff magic_jammer__MagicDrawPuff
+#define MagicDrawPulse magic_jammer__MagicDrawPulse
+#define MagicDrawRing magic_jammer__MagicDrawRing
+#define MagicFlipPage magic_jammer__MagicFlipPage
+#define MagicStart magic_jammer__MagicStart
+#define MagicUpdateAttack magic_jammer__MagicUpdateAttack
+#define g_MagicPages magic_jammer__g_MagicPages
+#define g_MagicPrimBuffer magic_jammer__g_MagicPrimBuffer
+#define g_MagicPuff magic_jammer__g_MagicPuff
+#define g_MagicPuffAnims magic_jammer__g_MagicPuffAnims
+#define g_MagicPulseModel magic_jammer__g_MagicPulseModel
+#define g_MagicPulseRotation magic_jammer__g_MagicPulseRotation
+#define g_MagicRing magic_jammer__g_MagicRing
+#define g_MagicRingFrames magic_jammer__g_MagicRingFrames
+#define g_MagicTexture magic_jammer__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

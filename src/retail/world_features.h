@@ -1,0 +1,16 @@
+#ifndef RETAIL_WORLD_FEATURES_H
+#define RETAIL_WORLD_FEATURES_H
+
+// WORLD and MAIN must agree on the countdown bit in the battle request.
+#ifdef RETAIL_JP
+#define WORLD_SEED_FROM_TIMER_FRACTION
+#define WORLD_SUBMARINE_STEP 2500
+#else
+#define WORLD_BATTLE_HAS_TIMER
+#define WORLD_CACHE_STORY_STAGE
+#define WORLD_STAGE_USES_CRATER_FLAG
+#define WORLD_HAS_SECOND_ENTRANCE_343
+#define WORLD_SUBMARINE_STEP 3000
+#endif
+
+#endif

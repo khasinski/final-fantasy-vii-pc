@@ -1,0 +1,13 @@
+// Names of magic_flame that other modules have too. Written by tools/port/namespaces.py.
+#define MagicDrawFlame magic_flame__MagicDrawFlame
+#define MagicFlipPage magic_flame__MagicFlipPage
+#define MagicStart magic_flame__MagicStart
+#define MagicStartBoth magic_flame__MagicStartBoth
+#define g_MagicFire magic_flame__g_MagicFire
+#define g_MagicMuzzleWork magic_flame__g_MagicMuzzleWork
+#define g_MagicPages magic_flame__g_MagicPages
+#define g_MagicPrimBuffer magic_flame__g_MagicPrimBuffer
+#define g_MagicTargets magic_flame__g_MagicTargets
+#define g_MagicTexture magic_flame__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

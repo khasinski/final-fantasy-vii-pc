@@ -1,0 +1,23 @@
+// Names of magic_shower that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_shower__MagicAttachTarget
+#define MagicDispatch magic_shower__MagicDispatch
+#define MagicDrawDisc magic_shower__MagicDrawDisc
+#define MagicDrawDrop magic_shower__MagicDrawDrop
+#define MagicDrawOrb magic_shower__MagicDrawOrb
+#define MagicDrawSequence magic_shower__MagicDrawSequence
+#define MagicFlipPage magic_shower__MagicFlipPage
+#define MagicStart magic_shower__MagicStart
+#define MagicUpdateOrbs magic_shower__MagicUpdateOrbs
+#define MagicUpdateShower magic_shower__MagicUpdateShower
+#define g_MagicAnimations magic_shower__g_MagicAnimations
+#define g_MagicDisc magic_shower__g_MagicDisc
+#define g_MagicDiscRotation magic_shower__g_MagicDiscRotation
+#define g_MagicDrop magic_shower__g_MagicDrop
+#define g_MagicOrb magic_shower__g_MagicOrb
+#define g_MagicOrbFrameCount magic_shower__g_MagicOrbFrameCount
+#define g_MagicPages magic_shower__g_MagicPages
+#define g_MagicPrimBuffer magic_shower__g_MagicPrimBuffer
+#define g_MagicSequence magic_shower__g_MagicSequence
+#define g_MagicTexture magic_shower__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

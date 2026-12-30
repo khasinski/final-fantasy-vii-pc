@@ -1,0 +1,22 @@
+// Names of magic_suna that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddSpark magic_suna__MagicAddSpark
+#define MagicDrawBeam magic_suna__MagicDrawBeam
+#define MagicDrawSequence magic_suna__MagicDrawSequence
+#define MagicDrawSparks magic_suna__MagicDrawSparks
+#define MagicFlipPage magic_suna__MagicFlipPage
+#define MagicStart magic_suna__MagicStart
+#define MagicUpdateAttack magic_suna__MagicUpdateAttack
+#define MagicUpdateSparks magic_suna__MagicUpdateSparks
+#define g_MagicAnimations magic_suna__g_MagicAnimations
+#define g_MagicBeam magic_suna__g_MagicBeam
+#define g_MagicBeamLevel magic_suna__g_MagicBeamLevel
+#define g_MagicBeamScale magic_suna__g_MagicBeamScale
+#define g_MagicPages magic_suna__g_MagicPages
+#define g_MagicPrimBuffer magic_suna__g_MagicPrimBuffer
+#define g_MagicPuffTexture magic_suna__g_MagicPuffTexture
+#define g_MagicSequence magic_suna__g_MagicSequence
+#define g_MagicSparks magic_suna__g_MagicSparks
+#define g_MagicTargets magic_suna__g_MagicTargets
+#define g_MagicTexture magic_suna__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

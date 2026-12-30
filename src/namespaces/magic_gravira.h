@@ -1,0 +1,20 @@
+// Names of magic_gravira that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_gravira__MagicAttachTarget
+#define MagicDispatch magic_gravira__MagicDispatch
+#define MagicDrawBall magic_gravira__MagicDrawBall
+#define MagicDrawBallGlow magic_gravira__MagicDrawBallGlow
+#define MagicDrawBallLightning magic_gravira__MagicDrawBallLightning
+#define MagicDrawBallRing magic_gravira__MagicDrawBallRing
+#define MagicFlipPage magic_gravira__MagicFlipPage
+#define MagicStart magic_gravira__MagicStart
+#define MagicUpdateBall magic_gravira__MagicUpdateBall
+#define MagicUpdatePair magic_gravira__MagicUpdatePair
+#define g_MagicBall magic_gravira__g_MagicBall
+#define g_MagicBallGlow magic_gravira__g_MagicBallGlow
+#define g_MagicBallLightning magic_gravira__g_MagicBallLightning
+#define g_MagicBallRing magic_gravira__g_MagicBallRing
+#define g_MagicPages magic_gravira__g_MagicPages
+#define g_MagicPrimBuffer magic_gravira__g_MagicPrimBuffer
+#define g_MagicTexture magic_gravira__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

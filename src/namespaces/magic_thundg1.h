@@ -1,0 +1,24 @@
+// Names of magic_thundg1 that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAttachTarget magic_thundg1__MagicAttachTarget
+#define MagicDispatch magic_thundg1__MagicDispatch
+#define MagicDrawBolt magic_thundg1__MagicDrawBolt
+#define MagicDrawBoltGround magic_thundg1__MagicDrawBoltGround
+#define MagicDrawBoltSpark magic_thundg1__MagicDrawBoltSpark
+#define MagicDrawRock magic_thundg1__MagicDrawRock
+#define MagicFlipPage magic_thundg1__MagicFlipPage
+#define MagicStart magic_thundg1__MagicStart
+#define MagicUpdateBolt magic_thundg1__MagicUpdateBolt
+#define g_MagicBoltAnim magic_thundg1__g_MagicBoltAnim
+#define g_MagicBoltGround magic_thundg1__g_MagicBoltGround
+#define g_MagicBoltGroundMatrix magic_thundg1__g_MagicBoltGroundMatrix
+#define g_MagicBoltMatrix magic_thundg1__g_MagicBoltMatrix
+#define g_MagicBoltSpark magic_thundg1__g_MagicBoltSpark
+#define g_MagicBoltSparkFrames magic_thundg1__g_MagicBoltSparkFrames
+#define g_MagicPages magic_thundg1__g_MagicPages
+#define g_MagicPrimBuffer magic_thundg1__g_MagicPrimBuffer
+#define g_MagicRock magic_thundg1__g_MagicRock
+#define g_MagicRockShadow magic_thundg1__g_MagicRockShadow
+#define g_MagicShadowMatrix magic_thundg1__g_MagicShadowMatrix
+#define g_MagicTexture magic_thundg1__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

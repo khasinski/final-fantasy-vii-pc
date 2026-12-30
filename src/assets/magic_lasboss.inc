@@ -1,0 +1,11 @@
+// Data that magic_lasboss takes from its file on the disc: offset in the unpacked module, array.
+DISC_ASSET(0x02B88, g_LasbossTexture)
+DISC_ASSET(0x02B88, g_MagicTexture)
+DISC_ASSET(0x22C88, g_LasbossBeamModel)
+DISC_ASSET(0x23894, g_LasbossTunnelModel)
+DISC_ASSET(0x23E70, g_LasbossChargeModel)
+DISC_ASSET(0x2464C, g_LasbossStarburstModel)
+DISC_ASSET(0x25CB0, g_MagicBoltFrameCount)
+DISC_ASSET(0x26100, g_MagicSmokeFrameCount)
+DISC_ASSET(0x26354, g_MagicDustFrameCount)
+DISC_ASSET(0x25EA8, g_MagicImpactExactFrameCount)

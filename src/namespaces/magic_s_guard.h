@@ -1,0 +1,20 @@
+// Names of magic_s_guard that other modules have too. Written by tools/port/namespaces.py.
+#define MagicAddParticle magic_s_guard__MagicAddParticle
+#define MagicAttachTarget magic_s_guard__MagicAttachTarget
+#define MagicClearParticles magic_s_guard__MagicClearParticles
+#define MagicDispatch magic_s_guard__MagicDispatch
+#define MagicDrawParticles magic_s_guard__MagicDrawParticles
+#define MagicDrawStar magic_s_guard__MagicDrawStar
+#define MagicFlipPage magic_s_guard__MagicFlipPage
+#define MagicStart magic_s_guard__MagicStart
+#define MagicUpdateTarget magic_s_guard__MagicUpdateTarget
+#define MagicUpdateTrail magic_s_guard__MagicUpdateTrail
+#define g_MagicEntryData magic_s_guard__g_MagicEntryData
+#define g_MagicPages magic_s_guard__g_MagicPages
+#define g_MagicParticles magic_s_guard__g_MagicParticles
+#define g_MagicPrimBuffer magic_s_guard__g_MagicPrimBuffer
+#define g_MagicStar magic_s_guard__g_MagicStar
+#define g_MagicTargets magic_s_guard__g_MagicTargets
+#define g_MagicTexture magic_s_guard__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested

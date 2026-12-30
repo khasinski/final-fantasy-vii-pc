@@ -1,0 +1,18 @@
+// Names of magic_dragonn that other modules have too. Written by tools/port/namespaces.py.
+#define MagicBeginAnimation magic_dragonn__MagicBeginAnimation
+#define MagicDispatch magic_dragonn__MagicDispatch
+#define MagicDrawCircle magic_dragonn__MagicDrawCircle
+#define MagicDrawDisc magic_dragonn__MagicDrawDisc
+#define MagicSelectPage magic_dragonn__MagicSelectPage
+#define MagicStart magic_dragonn__MagicStart
+#define MagicUpdateRings magic_dragonn__MagicUpdateRings
+#define g_MagicCircle magic_dragonn__g_MagicCircle
+#define g_MagicDisc magic_dragonn__g_MagicDisc
+#define g_MagicPageTask magic_dragonn__g_MagicPageTask
+#define g_MagicPages magic_dragonn__g_MagicPages
+#define g_MagicPrimBuffer magic_dragonn__g_MagicPrimBuffer
+#define g_MagicRingFrames magic_dragonn__g_MagicRingFrames
+#define g_MagicTarget magic_dragonn__g_MagicTarget
+#define g_MagicTexture magic_dragonn__g_MagicTexture
+#define g_BattleTrianglesDrawn battle__g_BattleTrianglesDrawn
+#define g_BattleTrianglesTested battle__g_BattleTrianglesTested
