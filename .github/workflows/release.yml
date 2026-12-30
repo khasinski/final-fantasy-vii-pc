@@ -34,7 +34,7 @@ jobs:
       VERSION: ${{ inputs.version || (github.ref_type == 'tag' && github.ref_name) || '0.1-alpha' }}
       TARGET: ${{ matrix.target }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Fetch pinned PsyZ and SDL
@@ -48,7 +48,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ninja-build clang lld pkg-config libcurl4-openssl-dev \
             libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev \
-            libxss-dev libwayland-dev libxkbcommon-dev libdrm-dev libgbm-dev libasound2-dev \
+            libxss-dev libxtst-dev libxinerama-dev libdecor-0-dev wayland-protocols \
+            libegl1-mesa-dev libgles2-mesa-dev libwayland-dev libxkbcommon-dev libdrm-dev libgbm-dev libasound2-dev \
             libpulse-dev libdbus-1-dev libudev-dev libvulkan-dev libgl1-mesa-dev
       - name: Install Windows dependencies
         if: runner.os == 'Windows'
@@ -67,7 +68,7 @@ jobs:
         if: runner.os == 'Windows'
         shell: msys2 {0}
         run: bash tools/release/build.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ff7-${{ matrix.target }}
           path: build/dist/ff7-*
