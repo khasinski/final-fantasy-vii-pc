@@ -15,6 +15,7 @@ void HostFieldWidescreenBounds(s32 bufferY, s32 left, s32 right);
 void HostFieldWidescreenCommit(void);
 void HostFieldWidescreenPreserve(s32 bufferY);
 void HostResetWidescreenPicture(s32 bufferY);
+void HostDrawSwirl(OT_TYPE* ot, RECT* rect, s32 textureY, s32 first);
 
 // FMV lifecycle, upscaled frame replacement and skipping
 void HostMovieStart(s32 disc, s32 movieId);
@@ -40,11 +41,6 @@ void HostInterpolationRegisterBgPair(const void* a, const void* b);
 void HostInterpolationCamera(s32 x, s32 y);
 void HostInterpolationPreparePresent(s32 nextY);
 void HostInterpolationReset(void);
-
-// HD font context (0 = field dialogue, 1 = menu)
-s32 HostHdFontEnabled(void);
-void HostHdFontBuildFromVram(const u16* vram, s32 vramStride, s32 pageX, s32 pageY, s32 clutX, s32 clutY);
-void HostHdFontTagGlyph(void* ot, u32 ch);
 
 // HD backgrounds (4x field tile atlases)
 void HostHdBgLoadField(u32 fieldId);

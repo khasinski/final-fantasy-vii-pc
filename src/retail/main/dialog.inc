@@ -183,9 +183,6 @@ u8* str;
             // A cast alone lets GCC fold away the signed halfword extension.
             g_PolyPtr.sprt->clut = GetClut((clutX << 16 >> 16) | MENU_CLUT_X, clutY);
             AddPrim(g_CurrentOT, g_PolyPtr.sprt++);
-            if (page == 0 && clutX == 0 && clutY == FONT_CLUT_Y + TEXT_WHITE) {
-                HostHdFontTagGlyph(g_CurrentOT, ch);
-            }
 
             if (s_DialogFixedPitch == 0) {
                 x += FONT_ADVANCE(g_FontWidths[ch + page]);

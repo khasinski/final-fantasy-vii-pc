@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DISC = "Final Fantasy VII (USA) (Disc 1)"
 DEFAULT_CUE = ROOT.parent / "ff7-demos-decomp" / "disc" / DISC / (DISC + ".cue")
 FIELD = 117
-# Disc 1, station through the Sector 8 exit. The return trip reuses the same fields.
+# Disc 1 Midgar fields with private HD edits.
 FIELDS = dict(
     enumerate(
         (
@@ -29,7 +29,52 @@ FIELDS = dict(
         start=116,
     )
 )
-FIELDS[136] = "md8_4"
+FIELDS.update({
+    126: "southmk1",
+    127: "southmk2",
+    128: "smkin_1",
+    129: "smkin_2",
+    130: "smkin_3",
+    131: "smkin_4",
+    132: "smkin_5",
+    133: "md8_1",
+    134: "md8_2",
+    135: "md8_3",
+    136: "md8_4",
+    137: "md8brdg",
+    138: "cargoin",
+    139: "tin_1",
+    140: "tin_2",
+    141: "tin_3",
+    142: "tin_4",
+    143: "rootmap",
+    144: "mds7st1",
+    145: "mds7st2",
+    146: "mds7st3",
+    147: "mds7st32",
+    148: "mds7_w1",
+    149: "mds7_w2",
+    150: "mds7_w3",
+    151: "mds7",
+    152: "mds7_im",
+    153: "7min1",
+    154: "mds7pb_1",
+    155: "mds7pb_2",
+    156: "mds7plr1",
+    157: "mds7plr2",
+    158: "pillar_1",
+    159: "pillar_2",
+    160: "pillar_3",
+    161: "tunnel_1",
+    162: "tunnel_2",
+    163: "tunnel_3",
+    164: "4sbwy_1",
+    165: "4sbwy_2",
+    167: "4sbwy_4",
+    170: "mds5_5",
+    172: "mds5_3",
+    781: "mds7st33",
+})
 TILE = 16
 
 

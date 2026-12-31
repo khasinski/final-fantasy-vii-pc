@@ -317,6 +317,11 @@ void BattleNormalStartSeq(void) {
     BattleLoadStage();
     BattleInitStageTransforms();
     VSync(0);
+    // On a fast host the stage can finish loading while the swirl still
+    // renders into the display buffer. Keep it visible until the last frame.
+    while (g_VSyncRenderMode) {
+        VSync(0);
+    }
     SetDispMask(0);
     g_BattleBackgroundB = 0;
     g_BattleBackgroundG = 0;
@@ -327,9 +332,6 @@ void BattleNormalStartSeq(void) {
     BattleDetachedRegister(BattleOpeningBandsTick);
     BattleUpdateRender();
     BattleUpdateRender();
-    while (g_VSyncRenderMode) {
-        VSync(0); // the callback clears it
-    }
     BattleStartMenu();
     SetDispMask(1);
     while (1) {

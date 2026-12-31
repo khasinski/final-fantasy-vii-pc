@@ -40,7 +40,6 @@ const SettingInfo g_SettingInfos[NUM_SETTINGS] = {
     [SETTING_WIDESCREEN] = {"widescreen", "Widescreen", "16:9 view in 3D scenes and wide fields.", CHOICES(s_OffOn), 0},
     [SETTING_INTERPOLATION] = {"interpolation", "Smooth 60 Hz", "Interpolate 3D motion between frames.",
                                CHOICES(s_OffOn), 0},
-    [SETTING_HD_FONT] = {"hd-font", "HD font", "Draw sharp high-resolution dialogue and menu text.", CHOICES(s_OffOn), 0},
     [SETTING_HD_BACKGROUNDS] = {"hd-backgrounds", "HD backgrounds", "Draw 4x HD field backgrounds if a pack is installed.",
                                 CHOICES(s_OffOn), 0},
     [SETTING_HD_MODELS] = {"hd-textures", "HD textures", "Load Duck-format HD model textures if installed.",
@@ -237,10 +236,6 @@ void ApplySetting(SettingId id) {
         break;
     case SETTING_INTERPOLATION:
         Psyz_GpuSetFrameInterpolation(value);
-        break;
-    case SETTING_HD_FONT:
-        Psyz_GpuSetFontContextEnabled(0, value);
-        Psyz_GpuSetFontContextEnabled(1, value);
         break;
     case SETTING_HD_BACKGROUNDS:
         HostHdBgSetEnabled(value);

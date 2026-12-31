@@ -411,9 +411,9 @@ static int Worker(void* unused) {
     }
 
     if (server == NULL || *server == '\0') {
-        server = "http://127.0.0.1:8765";
+        server = "https://pe.polanka.ovh/ff7";
     }
-    snprintf(url, sizeof(url), "%s/api/mods/hd-backgrounds/latest", server);
+    snprintf(url, sizeof(url), "%s/api/mods/upscale/latest", server);
     if (!HttpGet(url, &meta) || meta.mem == NULL) {
         snprintf(s_Dl.resultMessage, sizeof(s_Dl.resultMessage), "Could not reach HD pack server.");
         goto finish;
@@ -428,6 +428,9 @@ static int Worker(void* unused) {
     dlUrl = JsonStr(latest, "url");
     sha = JsonStr(latest, "sha256");
     bytesItem = cJSON_GetObjectItemCaseSensitive(latest, "bytes");
+    if (!cJSON_IsNumber(bytesItem)) {
+        bytesItem = cJSON_GetObjectItemCaseSensitive(latest, "size");
+    }
     if (!version || !dlUrl || !IsHex64(sha)) {
         snprintf(s_Dl.resultMessage, sizeof(s_Dl.resultMessage), "Catalog missing version, url, or sha256.");
         goto finish;

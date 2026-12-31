@@ -2,7 +2,6 @@
 
 // Note: also compiled by retail wrappers (includes src/retail/main/dialog.inc).
 #include "main/main_private.h"
-#include <host/enhancements.h>
 #include "main/sysmenu.h"
 
 // Dialog text state, reset for every window.
@@ -374,9 +373,6 @@ u8* str;
         g_PolyPtr.sprt->h = FONT_GLYPH_SIZE;
         g_PolyPtr.sprt->clut = GetClut(clutX + MENU_CLUT_X, clutY);
         AddPrim(g_CurrentOT, g_PolyPtr.sprt++);
-        if (page == 0 && clutX == 0 && clutY == FONT_CLUT_Y + TEXT_WHITE) {
-            HostHdFontTagGlyph(g_CurrentOT, ch);
-        }
         if (!s_DialogFixedPitch) {
             x += FONT_ADVANCE(g_FontWidths[ch + page]);
         } else {

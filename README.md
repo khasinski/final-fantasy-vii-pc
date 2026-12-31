@@ -45,7 +45,7 @@ files and puts another disc in.
 
 **Escape** (on a gamepad the Guide button, or both sticks pressed) stops the game and
 opens the options: resolution up to 8x, antialiasing, precise 3D, model texture filtering,
-16:9 widescreen, 60 Hz frame interpolation, HD font, HD model textures (`FF7_HD_MODELS` or
+16:9 widescreen, 60 Hz frame interpolation, HD model textures (`FF7_HD_MODELS` or
 `hd-models/`), upscaled FMV frames (`FF7_FMV_DIR` or `fmv/`), dithering, fullscreen, keys and
 gamepad bindings (including customizable Hold/Toggle fast forward), analog stick run threshold,
 auto-run, skip intro, skip movies, random encounter rate, fast summons, save anywhere, volume,

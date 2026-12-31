@@ -1,4 +1,4 @@
-# Opening mission HD material workflow
+# Midgar HD material workflow
 
 ## What worked in Parasite Eve
 
@@ -45,16 +45,32 @@ restored the moving regions from the original phases.
 
 ## FF7 adaptation
 
-The pack follows USA Disc 1 from the train to the core. The timed escape
-reuses the reactor rooms in reverse. Field 136 covers the tunnel on the other
-side of the explosion. Movies, 3D objects and battle scenes are separate.
+The pack covers 54 USA Disc 1 field IDs with 53 distinct static images around
+reactors 1 and 5 and Sectors 4, 5, 7 and 8. The timed escape reuses the reactor rooms in
+reverse. Movies, 3D objects and battle scenes are separate.
 
 - 116–119 cover md1stin, md1_1, md1_2 and nrthmk.
 - 120–125 cover nmkin_1, elevtr1 and nmkin_2 through nmkin_5.
-- 136 is md8_4.
+- 126–132 cover southmk1, southmk2 and smkin_1 through smkin_5.
+- 133–137 cover md8_1 through md8_4 and md8brdg. The escape reaches
+  md8_4 first, so numeric order differs from play order.
+- 138–143 cover cargoin, tin_1 through tin_4 and the rootmap display.
+  The cyan door strips and blank display in static views have separate
+  animation layers. Keep those areas in the source edit.
+- 144–146 cover mds7st1 through mds7st3 at the train graveyard and station.
+- 147 and 781 use identical station packets and colors. Reuse the mds7st32
+  edit for mds7st33, keeping both field keys. Direct start of 781 loads its
+  atlas but yields black captures with both settings. Check the scene in context.
+- 148–155 cover mds7_w1 through mds7_w3, mds7, mds7_im, 7min1 and both
+  Seventh Heaven interiors.
+- 156–160 cover mds7plr1, mds7plr2 and pillar_1 through pillar_3.
+- 161–165 and 167 cover the three train tunnels and 4sbwy_1, 4sbwy_2 and
+  4sbwy_4. Field 166 needs a 4-bit texture decoder.
+- 170 and 172 cover mds5_5 and mds5_3. Fields 168, 169 and 171 use
+  separate 32×32 layers outside the current atlas format.
 
 Keep the rectangle spanned by the original 16×16 bg1 packets, translating
-only the working canvas. Most are 512×512. The control room is 624×400,
+only the working canvas. The control room is 624×400,
 the elevator is 384×256 and the exit is 320×240. In md1_1 the camera can
 slide a 426-pixel 16:9 window across 512 pixels. Narrow cutaways retain
 their black margins. The current atlas contract cannot display outpainting
@@ -69,10 +85,42 @@ Split overlaps by parameter, state, blend mode and per-pixel depth order.
 Keep matching texels identical across phases. Separate light planes stay
 on black for runtime blending. Native masks still determine transparency.
 
+For the tall shots in mds7plr2, pillar_1 and pillar_2, center the native
+image on a black square before editing (784, 640 and 640 pixels per side).
+Ask imagegen to preserve the black bars. Crop the result back to the original
+aspect ratio before saving `generated.png` and running registration. This
+keeps the top and bottom of the pillar in frame.
+
 Each plane has 16 columns of 68×68 cells in original packet order. Replicate
 two pixels on all sides and zero-fill the last row after the last packet.
 The 1,280 cells of md1_1 remain 752 base packets followed by 528 foreground
 and animated packets. A WebP and its reference PNG share one field key.
+
+## Correct a foreground edge
+
+The loader allows only atlas files and manifest.json. Each atlas entry embeds
+its registration report, including source and edit hashes, the global fit and
+any local correction. The runtime reads the baked pixels. The full report
+and raw edits stay beside the field in the private build directory.
+
+For nmkin_4, the native depth contour covered nearly every pixel of the
+front railing. Restoring that entire contour softened both rails. The recipe
+in `corrections/0124.json` aligns the sharp material before packet slicing.
+Coordinates are in pixels at 4× from the top left. Each strip anchor is
+`[destination_x, destination_y, source_x, source_y]` relative to `origin_4x`.
+The original foreground depth selects the strip. Neither the packet geometry
+nor the reference pixels move.
+
+The corresponding catwalk in smkin_4 uses its own anchors and edit hash in
+`corrections/0131.json`. Check the railing against the depth mask for
+each room, even where the architecture repeats.
+
+For broken joints, keep the cropped edit inputs, imagegen prompts and output
+PNGs privately with the field. Each `crop_4x` lists x, y, width and height in
+the aligned scene. In each region, `from` points in the private patch map to
+`to` points in that crop. An inward feather blends only inside the mask.
+The source and patch hashes must match before the builder can apply the recipe.
+Inspect corners, both crossbars, and overlaps with actors before signing off.
 
 ## Reproduce locally
 
@@ -89,6 +137,9 @@ with `--cue` and `--weights` as needed.
    `build/hd-poc/<field_name>/`. Rebuilds reuse the raw edits.
 3. Run `python3 tools/hd_backgrounds/build_poc_pack.py`. Inspect
    each `registered.png` and `registration.json` before using the ZIP.
+   Use `--reuse` for iterative edits with the same disc and packing algorithm.
+   It checks the input report, correction and both output hashes before reusing
+   an entry. Rebuild without this flag after changing the algorithm or disc.
    Passing `--field 117` produces a single-room ZIP in place of the mission pack.
 4. Run `uv run --python 3.13 --with numpy --with pillow tools/hd_backgrounds/test_poc.py -v`.
    Set `FF7_TEST_HD_GPU=1` for 4× widescreen on/off replays. These start
@@ -106,17 +157,31 @@ with `--cue` and `--weights` as needed.
 
 ## Interpreting the GPU check
 
-The test samples eight consecutive video fields per setting. It prints the
-number of nonblack captures and compares the closest visible pair, at most
-one video field apart. A pass establishes that the expected atlas was loaded
-and changed the rendered scene. It does not certify flicker-free presentation.
-On the local Metal build, some 4× captures of the reactor core were entirely
-black with either setting. Investigate display buffer selection and capture
-timing before attributing black frames to the atlas.
+The test samples eight consecutive video fields per setting. It reports how
+many captures have more than 5% nonblack pixels and compares the closest
+visible pair, at most one video field apart. HD must change more than 5% of
+the screen and more than 25% of pixels visible in either frame. This accounts
+for the blank area of the route monitor and narrow fields with black margins.
+For tin_1 through tin_4 it also checks for newly exposed cyan door strips.
+In southmk2 and 4sbwy_1 the test looks for cyan and blue fringes respectively.
+For those two rooms, switch 1 covers the solid matte. Use its intact state
+as the context at the edge and restore each phase at full weight over the
+matte. Extend the mask to the canvas edge without feathering toward padding.
+The two `intact-*.png` previews show state 1, while `native.png` is still
+the original static edit target.
+The red alarm in tin_2 through tin_4 can flash at different times between
+runs. Among equally close frame pairs the test selects the closest mean
+brightness, so a flash is less likely to be compared with a dark frame.
+
+A pass establishes that the expected atlas was loaded and changed the scene.
+It does not certify flicker-free presentation. On the local Metal build, some
+4× captures of the reactor core and train graveyard were black or contained
+only a sprite with either setting. Investigate display buffer selection and
+capture timing before attributing black frames to the atlas.
 
 For the private comparison of the core, use the incoming gateway from 124.
 The destination is (−90, −900), triangle 0, direction 0, previous field 124.
 Both images in `nmkin_5/porownanie.html` are actual field 702 captures.
-The separate `trasa.html` compares the full static canvases, without actors,
+The separate `trasa.html` compares full canvases, without actors,
 effects or camera clipping. Both pages are local review artifacts outside
 the distribution ZIP.

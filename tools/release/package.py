@@ -30,7 +30,6 @@ def notices(build, dest):
         "MPL-2.0": THIRD / "psyz/psyz/src/platform/LICENSE",
         "FSR1": THIRD / "psyz/psyz/src/platform/fsr1/third_party/fsr1/LICENSE.txt",
         "SDL3": THIRD / "psyz/external/SDL/LICENSE.txt",
-        "IBM-Plex": THIRD / "fonts/OFL-IBMPlex.txt",
         "libchdr": THIRD / "libchdr/LICENSE.txt",
         "LZMA": THIRD / "libchdr/deps/lzma-26.02/LICENSE",
         "Zstandard": THIRD / "libchdr/deps/zstd-1.5.7/LICENSE",
@@ -40,10 +39,6 @@ def notices(build, dest):
         "WebP-patents": deps / "psyz_webp-src/PATENTS",
     }.items():
         shutil.copyfile(path, dest / (name + ".txt"))
-    stb = (THIRD / "stb/stb_truetype.h").read_text()
-    (dest / "stb.txt").write_text(
-        stb[stb.rindex("This software is available under 2 licenses") :].split("*/")[0]
-    )
     mini = (THIRD / "libchdr/deps/miniz-3.1.2/miniz.c").read_text()
     (dest / "miniz-libchdr.txt").write_text(mini[mini.index("/*") : mini.index("*/") + 2])
 

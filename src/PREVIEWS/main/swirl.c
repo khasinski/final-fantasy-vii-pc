@@ -85,7 +85,6 @@ static void SysBattleSwirlUpdate(void) {
     SwirlPacketBuffer* buf;
     s32 i, j, delta;
 
-    MoveImage(&g_SwirlRect, 0, SWIRL_TEXTURE_Y);
     SWIRL_DATA->bufferCounter++;
     buf = &SWIRL_DATA->buffers[SWIRL_DATA->bufferCounter & 1];
     SWIRL_DATA->activeOt = &buf->ot;
@@ -150,7 +149,7 @@ static void SysBattleSwirlUpdate(void) {
 void SysBattleSwirlRender(void) {
     SWIRL_DATA->renderCounter++;
     if (!(SWIRL_DATA->renderCounter & 1)) {
-        DrawOTag(SWIRL_DATA->activeOt);
+        HostDrawSwirl(SWIRL_DATA->activeOt, &g_SwirlRect, SWIRL_TEXTURE_Y, SWIRL_DATA->frame == 1);
         SysBattleSwirlUpdate();
     }
 }
@@ -224,11 +223,8 @@ void SysBattleSwirlInit(void) {
 
     for (j = 0; j < SWIRL_VERTEX_ROWS; j++) {
         for (i = 0; i < SWIRL_VERTEX_COLS; i++) {
-            s32 vx = i * SWIRL_CELL_SIZE - SWIRL_CENTER_X;
-            if (HostWidescreen()) {
-                vx = (vx * 4) / 3;
-            }
-            setVector(&SWIRL_DATA->vertices[i][j], vx, j * SWIRL_CELL_SIZE - SWIRL_CENTER_Y, 0);
+            setVector(&SWIRL_DATA->vertices[i][j], i * SWIRL_CELL_SIZE - SWIRL_CENTER_X,
+                      j * SWIRL_CELL_SIZE - SWIRL_CENTER_Y, 0);
         }
     }
 

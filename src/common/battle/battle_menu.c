@@ -2,7 +2,6 @@
 // The battle menu: windows, lists, target cursor and banner. See battle_menu.h.
 
 #include "battle_version.h"
-#include <host/enhancements.h>
 #include "battle/battle_private.h"
 
 // The first Japanese release is close to the demo; the international one adds the enemy markers and the pause
@@ -1336,9 +1335,6 @@ static void BattleBannerDraw(OT_TYPE* ot, s16 id, u8 command, u16 actionId, s32 
         ((SPRT*)g_BattlePrim)->h = FONT_GLYPH_SIZE;
         ((SPRT*)g_BattlePrim)->clut = clut;
         AddPrim(ot, g_BattlePrim);
-        if (color == TEXT_WHITE && clut == GetClut(MENU_CLUT_X, TEXT_WHITE + FONT_CLUT_Y) && v < FONT_PAGE_V) {
-            HostHdFontTagGlyph(ot, c);
-        }
         g_BattlePrim = (void*)((SPRT*)g_BattlePrim + 1);
         pos += advance;
     }

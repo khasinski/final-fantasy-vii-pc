@@ -112,11 +112,17 @@ static void TestSettings(void) {
     CHECK(g_Settings[SETTING_VOLUME] == VOLUME_STEPS);
     CHECK(g_Settings[SETTING_SPEED] == 1);
 
+    // A retired font setting must not select the next option in the graphics menu.
+    WriteText("settings-test.txt", "hd-backgrounds = Off\nhd-font = On\nhd-textures = On\n");
+    LoadSettings();
+    CHECK(g_Settings[SETTING_HD_BACKGROUNDS] == 0);
+    CHECK(g_Settings[SETTING_HD_MODELS] == 1);
+
     // Enhancement settings & fast-forward bindings round-trip cleanly.
     g_Settings[SETTING_WIDESCREEN] = 1;
     g_Settings[SETTING_MODEL_FILTERING] = 1;
     g_Settings[SETTING_INTERPOLATION] = 1;
-    g_Settings[SETTING_HD_FONT] = 1;
+    g_Settings[SETTING_HD_BACKGROUNDS] = 1;
     g_Settings[SETTING_AUTO_RUN] = 1;
     g_Settings[SETTING_SKIP_INTRO] = 1;
     g_Settings[SETTING_ENCOUNTERS] = 2;
@@ -132,7 +138,7 @@ static void TestSettings(void) {
     CHECK(g_Settings[SETTING_WIDESCREEN] == 1);
     CHECK(g_Settings[SETTING_MODEL_FILTERING] == 1);
     CHECK(g_Settings[SETTING_INTERPOLATION] == 1);
-    CHECK(g_Settings[SETTING_HD_FONT] == 1);
+    CHECK(g_Settings[SETTING_HD_BACKGROUNDS] == 1);
     CHECK(g_Settings[SETTING_AUTO_RUN] == 1);
     CHECK(g_Settings[SETTING_SKIP_INTRO] == 1);
     CHECK(g_Settings[SETTING_ENCOUNTERS] == 2);

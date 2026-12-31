@@ -1,7 +1,6 @@
 //! PSYQ=3.3 CC1=2.7.2 G=8 COMM=true
 
 #include "main/main_private.h"
-#include <host/enhancements.h>
 #include "main/sysmenu.h"
 #include "main/main_calls.h"
 
@@ -173,9 +172,6 @@ s32 SysMenuDrawSingleLetter(s32 x, s32 y, s32 color, s32 character) {
     g_PolyPtr.sprt->h = FONT_GLYPH_SIZE;
     g_PolyPtr.sprt->clut = GetClut(clutX + MENU_CLUT_X, color + FONT_CLUT_Y);
     AddPrim(g_CurrentOT, g_PolyPtr.sprt++);
-    if (page == 0 && clutX == 0 && color == TEXT_WHITE) {
-        HostHdFontTagGlyph(g_CurrentOT, glyph);
-    }
     x += FONT_ADVANCE(g_FontWidths[glyph + page]);
     if (g_MenuDrawModePerString == 0) {
         rect.w = 255;

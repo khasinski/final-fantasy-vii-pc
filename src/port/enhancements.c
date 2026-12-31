@@ -1,7 +1,6 @@
 #include <host/enhancements.h>
 #include "settings.h"
 #include <SDL3/SDL.h>
-#include <libgpu.h>
 #include <psyz/gpu.h>
 #include <psyz/overlay_sdl3.h>
 #include <psyz/video.h>
@@ -11,10 +10,9 @@
 #include <string.h>
 #include <sys/stat.h>
 
-#define STBTT_STATIC
-#define STB_TRUETYPE_IMPLEMENTATION
-#include "../../third_party/stb/stb_truetype.h"
-#include "../../third_party/fonts/ibm_plex_sans.ttf.inc"
+// PsyZ names libgpu's RECT differently inside the SDL backend.
+typedef RECT PS1_RECT;
+#include "../../third_party/psyz/psyz/src/platform/rasterizer.h"
 
 #define PAD_CROSS 0x0040
 #define PAD_START 0x0800
@@ -126,6 +124,46 @@ void HostResetWidescreenPicture(s32 bufferY) {
     if (HostWidescreen()) {
         Psyz_VideoSetWidescreenPicture(bufferY, 0, 0);
     }
+}
+
+// The swirl samples its last frame. GPU blending keeps extra precision and
+// turns this feedback loop white. Use PsyZ's RGB555 rasterizer for the quads
+// and upload the finished image, so widescreen framing is applied only once.
+void HostDrawSwirl(OT_TYPE* ot, RECT* rect, s32 textureY, s32 first) {
+    static u_long pixels[320 * 224 * sizeof(u16) / sizeof(u_long)];
+    const DrawBackend* sw = &software_rasterizer;
+    u_long words[PACKET_WORDS(POLY_FT4)];
+    s32 i;
+
+    if (rect->w <= 0 || rect->h <= 0 || (size_t)rect->w * rect->h > sizeof(pixels) / sizeof(u16)) {
+        return;
+    }
+    if (first) {
+        DrawSync(0);
+        StoreImage(rect, pixels);
+        DrawSync(0);
+        sw->reset();
+        sw->texture_window(0, 0, 0, 0);
+        sw->area_start(rect->x, rect->y);
+        sw->area_end(rect->x + rect->w - 1, rect->y + rect->h - 1);
+        sw->offset(rect->x, rect->y);
+        sw->load_image(rect, pixels);
+    }
+    sw->move_image(rect, 0, textureY);
+    while (!isendprim(ot)) {
+        ot = nextPrim(ot);
+        if (getlen(ot) != LEN(words)) {
+            continue;
+        }
+        // The ordering table holds packed 32-bit words. PsyZ dispatches
+        // one host word per GP0 word to the rasterizer.
+        for (i = 0; i < LEN(words); i++) {
+            words[i] = PACKET_WORD(ot, i + 1);
+        }
+        sw->push_prim(words, LEN(words));
+    }
+    sw->store_image(rect, pixels);
+    LoadImage(rect, pixels);
 }
 
 static const char* FmvRootDir(void) {
@@ -297,249 +335,6 @@ void HostInterpolationPreparePresent(s32 nextY) {
 void HostInterpolationReset(void) {
     Psyz_GpuResetInterpolation();
     Psyz_GpuClearInterpolationPackets();
-}
-
-s32 HostHdFontEnabled(void) { return g_Settings[SETTING_HD_FONT] != 0; }
-
-// 78-slot HD font atlas (416x520 RGBA = 8x10 cells of 52x52 with 2px gutter).
-#define HD_FONT_W 416
-#define HD_FONT_H 520
-#define HD_FONT_CELL 52
-#define HD_FONT_BYTES (HD_FONT_W * HD_FONT_H * 4)
-#define HD_FONT_MARKERS 2048
-
-typedef struct {
-    OT_TYPE tag;
-    u_long command;
-} HdFontMarker;
-
-static u8* s_HdFontRgba;
-static u8 s_HdFontSupported[78];
-static s32 s_HdFontUploaded;
-static s32 s_HdFontHandlerRegistered;
-static HdFontMarker s_HdFontMarkers[HD_FONT_MARKERS];
-static u32 s_HdFontMarkerPos;
-
-// Maps FF7 USA font code (ascii - 0x20) to slot 0..77, or -1 if unmapped.
-static s32 Ff7GlyphToSlot(u32 ch) {
-    static const char s_Punct[] = "!\"%&'()+,-./:;?=";
-    s32 i;
-
-    if (ch >= 16 && ch <= 25) { // '0'..'9'
-        return (s32)(ch - 16);
-    }
-    if (ch >= 33 && ch <= 58) { // 'A'..'Z'
-        return 10 + (s32)(ch - 33);
-    }
-    if (ch >= 65 && ch <= 90) { // 'a'..'z'
-        return 36 + (s32)(ch - 65);
-    }
-    for (i = 0; s_Punct[i] != '\0'; i++) {
-        if (ch == (u32)(s_Punct[i] - 0x20)) {
-            return 62 + i;
-        }
-    }
-    return -1;
-}
-
-static int HdFontCommandHandler(const u_long* words, int available, void* userdata) {
-    unsigned bits;
-    (void)userdata;
-
-    if (available < 1) {
-        return -1;
-    }
-    bits = (unsigned)words[0];
-    if ((bits & 0xFF000000u) == 0xF9000000u) {
-        Psyz_GpuSelectFontGlyph(0, bits & 0xFFu, 0, 12);
-    }
-    return 1;
-}
-
-void HostHdFontBuildFromVram(const u16* vram, s32 vramStride, s32 pageX, s32 pageY, s32 clutX, s32 clutY) {
-    stbtt_fontinfo info;
-    int fontOffset;
-    u32 ch;
-
-    if (s_HdFontRgba == NULL) {
-        s_HdFontRgba = calloc(1, HD_FONT_BYTES);
-    } else {
-        memset(s_HdFontRgba, 0, HD_FONT_BYTES);
-    }
-    memset(s_HdFontSupported, 0, sizeof(s_HdFontSupported));
-    if (s_HdFontRgba == NULL) {
-        return;
-    }
-    fontOffset = stbtt_GetFontOffsetForIndex(ibm_plex_sans_ttf, 0);
-    if (fontOffset < 0 || !stbtt_InitFont(&info, ibm_plex_sans_ttf, fontOffset)) {
-        return;
-    }
-    {
-        int ascent, descent, lineGap;
-        float baseScale = stbtt_ScaleForPixelHeight(&info, 42.0f);
-        int baselineY;
-
-        stbtt_GetFontVMetrics(&info, &ascent, &descent, &lineGap);
-        baselineY = (int)SDL_roundf((float)ascent * baseScale) + 2;
-        if (baselineY > 40) {
-            baselineY = 40;
-        }
-        for (ch = 0; ch < 96; ch++) {
-            s32 slot = Ff7GlyphToSlot(ch);
-            int cp = (int)(ch + 0x20u);
-            s32 gx, gy, u0, v0;
-            s32 minx = 12, miny = 12, maxx = -1, maxy = -1;
-            s32 peak = 0, dark = 31;
-            int bw, bh, x0, y0, x1, y1;
-            float scale = baseScale;
-            unsigned char* bitmap;
-            const int contour = 2;
-
-            if (slot < 0) {
-                continue;
-            }
-            u0 = (s32)(ch % 21) * 12;
-            v0 = (s32)(ch / 21) * 12;
-            for (gy = 0; gy < 12; gy++) {
-                for (gx = 0; gx < 12; gx++) {
-                    s32 tu = u0 + gx;
-                    u16 word = vram[(pageY + v0 + gy) * vramStride + pageX + tu / 4];
-                    u32 idx = (word >> ((tu & 3) * 4)) & 0xFu;
-                    u16 col = vram[clutY * vramStride + clutX + idx];
-
-                    if (col != 0) {
-                        s32 r = col & 31;
-                        if (r > peak) peak = r;
-                        if (r < dark) dark = r;
-                        if (gx < minx) minx = gx;
-                        if (gx > maxx) maxx = gx;
-                        if (gy < miny) miny = gy;
-                        if (gy > maxy) maxy = gy;
-                    }
-                }
-            }
-            if (maxx < minx || maxy < miny) {
-                continue;
-            }
-            {
-                int boxw = (maxx - minx + 1) * 4;
-                int maxW = 48 - 2 * contour;
-                int maxH = 48 - 2 * contour;
-
-                stbtt_GetCodepointBitmapBox(&info, cp, scale, scale, &x0, &y0, &x1, &y1);
-                bw = x1 - x0;
-                bh = y1 - y0;
-                if (bw <= 0 || bh <= 0) {
-                    continue;
-                }
-                // Only shrink if a glyph is wider than its original FF7 cell (plus small slack) or taller than 44px.
-                {
-                    int limitW = boxw > 24 ? boxw : 24;
-                    if (limitW > maxW) {
-                        limitW = maxW;
-                    }
-                    if (bw > limitW) {
-                        scale *= (float)limitW / (float)bw;
-                    }
-                    if (bh > maxH) {
-                        float sh = (float)maxH / (float)bh;
-                        if (sh < 1.0f) {
-                            scale *= sh;
-                        }
-                    }
-                }
-                bitmap = stbtt_GetCodepointBitmap(&info, scale, scale, cp, &bw, &bh, &x0, &y0);
-                if (!bitmap) {
-                    continue;
-                }
-                if (bw > 0 && bh > 0 && bw <= maxW && bh <= maxH) {
-                    int cellLeft = (slot % 8) * HD_FONT_CELL + 2;
-                    int cellTop = (slot / 8) * HD_FONT_CELL + 2;
-                    int localX = minx * 4 + (boxw - bw) / 2;
-                    int localY = baselineY + y0;
-                    int left, top;
-                    unsigned char shade = (unsigned char)((dark < peak / 4 ? dark : 0) * 255 / 31);
-                    int y, x, dy, dx;
-
-                    if (localX < contour) localX = contour;
-                    if (localX + bw + contour > 48) localX = 48 - contour - bw;
-                    if (localY < contour) localY = contour;
-                    if (localY + bh + contour > 48) localY = 48 - contour - bh;
-                    left = cellLeft + localX;
-                    top = cellTop + localY;
-
-                    for (y = -contour; y < bh + contour; y++) {
-                        for (x = -contour; x < bw + contour; x++) {
-                            unsigned coverage = 0;
-                            for (dy = -contour; dy <= contour; dy++) {
-                                for (dx = -contour; dx <= contour; dx++) {
-                                    int sx = x + dx, sy = y + dy;
-                                    if (sx >= 0 && sx < bw && sy >= 0 && sy < bh && bitmap[sy * bw + sx] > coverage) {
-                                        coverage = bitmap[sy * bw + sx];
-                                    }
-                                }
-                            }
-                            if (top + y >= 0 && top + y < HD_FONT_H && left + x >= 0 && left + x < HD_FONT_W) {
-                                unsigned char* d = s_HdFontRgba + ((top + y) * HD_FONT_W + (left + x)) * 4;
-                                d[0] = d[1] = d[2] = shade;
-                                d[3] = (unsigned char)coverage;
-                            }
-                        }
-                    }
-                    for (y = 0; y < bh; y++) {
-                        for (x = 0; x < bw; x++) {
-                            if (top + y >= 0 && top + y < HD_FONT_H && left + x >= 0 && left + x < HD_FONT_W) {
-                                unsigned char* d = s_HdFontRgba + ((top + y) * HD_FONT_W + (left + x)) * 4;
-                                unsigned ink = bitmap[y * bw + x];
-                                unsigned back = d[3];
-                                unsigned alpha = ink + (back * (255u - ink) + 127u) / 255u;
-                                unsigned value = alpha ? ((unsigned)(peak * 255 / 31) * ink +
-                                                          (unsigned)d[0] * back * (255u - ink) / 255u + alpha / 2u) /
-                                                             alpha
-                                                       : 0u;
-                                d[0] = d[1] = d[2] = (unsigned char)value;
-                                d[3] = (unsigned char)alpha;
-                            }
-                        }
-                    }
-                    s_HdFontSupported[slot] = 1;
-                }
-                stbtt_FreeBitmap(bitmap, NULL);
-            }
-        }
-    }
-    s_HdFontUploaded = 0;
-}
-
-void HostHdFontTagGlyph(void* ot, u32 ch) {
-    s32 slot;
-    HdFontMarker* marker;
-
-    if (!g_Settings[SETTING_HD_FONT] || s_HdFontRgba == NULL || Psyz_VideoGetInternalResolution() < 2) {
-        return;
-    }
-    if (!s_HdFontHandlerRegistered) {
-        if (Psyz_GpuRegisterCommandHandlerIfVacant(0xF9, HdFontCommandHandler, NULL) < 0) {
-            return;
-        }
-        s_HdFontHandlerRegistered = 1;
-    }
-    if (!s_HdFontUploaded) {
-        if (Psyz_GpuLoadFontContext(0, s_HdFontRgba, HD_FONT_BYTES)) {
-            Psyz_GpuSetFontContextEnabled(0, 1);
-            s_HdFontUploaded = 1;
-        } else {
-            return;
-        }
-    }
-    slot = Ff7GlyphToSlot(ch);
-    if (slot < 0 || !s_HdFontSupported[slot]) {
-        return;
-    }
-    marker = &s_HdFontMarkers[s_HdFontMarkerPos++ & (HD_FONT_MARKERS - 1)];
-    setlen(marker, 1);
-    marker->command = (u_long)(0xF9000000u | (u32)slot);
-    AddPrim(ot, marker);
 }
 
 static char s_CrashLogPath[2048];

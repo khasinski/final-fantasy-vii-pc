@@ -1,7 +1,6 @@
 #include "menu_art.h"
 #include <game.h>
 #include <host/disc.h>
-#include <host/enhancements.h>
 #include <main/sysmenu.h>
 #include <retail_files.h>
 #include <stdlib.h>
@@ -78,10 +77,6 @@ s32 MenuArtLoad(void) {
     }
     free(file);
     free(data);
-    if (blocks > 1) {
-        HostHdFontBuildFromVram(&s_Vram[0][0], VRAM_WIDTH, FONT_TPAGE_X, MENU_TPAGE_Y, MENU_CLUT_X,
-                                FONT_CLUT_Y + TEXT_WHITE);
-    }
     return blocks > 1;
 }
 
