@@ -3,6 +3,7 @@
 
 #include "battle_version.h"
 #include "battle/battle_private.h"
+#include <host/enhancements.h>
 
 // The first Japanese release is close to the demo; the international one adds the enemy markers and the pause
 // window of the translations.
@@ -1109,6 +1110,12 @@ static void BattleTargetCursorDraw(OT_TYPE* ot, s16 unit) {
 static void BattleTargetCursorDrawOnUnit(OT_TYPE* ot, s16 unit) { BattleTargetCursorDraw(ot, unit); }
 
 void BattleTargetCursorUpdate(OT_TYPE* ot) {
+    if (HostWidescreen()) {
+        // Widescreen squeezes the display buffer horizontally, so VRAM save-under
+        // coordinates do not match screen X. The cursor is queued directly into
+        // otFront in BattleBannerUpdate instead.
+        return;
+    }
     if (g_BattleMenuModalWidgetId == WIDGET_STATUS) {
         BattleTargetCursorDrawOnUnit(ot, g_BattleTargetCursorUnit);
         return;
@@ -1476,10 +1483,108 @@ void BattleBannerUpdate(OT_TYPE* ot) {
             }
         }
     }
+    if (HostWidescreen() && g_BattleMenuModalWidgetId == WIDGET_STATUS) {
+        s16 unit = g_BattleTargetCursorUnit;
+        s16 cx;
+        s16 cy;
+        u8 icon;
+
+        if (g_BattleModels[unit].defaultRotY == 0) {
+            cx = g_BattleModelScreenPos[unit].prevX - TARGET_CURSOR_WIDTH;
+            icon = 1;
+        } else {
+            cx = g_BattleModelScreenPos[unit].prevX;
+            icon = 0;
+        }
+        cy = g_BattleModelScreenPos[unit].prevY;
+        if (g_BattleMenuLocked != 0 || g_BattleTargetInvalid != 0) {
+            cx = 32;
+            cy = 134;
+            icon = (g_BattleMenuFrameCount & 8) ? 2 : 1;
+        }
+        if (cx >= -120 && cx < BATTLE_SCREEN_WIDTH + 120 - TARGET_CURSOR_WIDTH && cy >= 8 && cy < BATTLE_VIEW_HEIGHT) {
+            SPRT* sprt = (SPRT*)g_BattlePrim;
+            DR_MODE* drMode = (DR_MODE*)(sprt + 1);
+
+            setSprt(sprt);
+            setSemiTrans(sprt, 1);
+            setShadeTex(sprt, 1);
+            sprt->x0 = cx;
+            sprt->y0 = cy;
+            if (icon == 2) {
+                sprt->u0 = 40;
+                sprt->v0 = 16;
+                sprt->clut = GetClut(MENU_CLUT_X, MENU_CLUT_Y + TEXT_WHITE);
+            } else if (icon == 1) {
+                sprt->u0 = 224;
+                sprt->v0 = 8;
+                sprt->clut = GetClut(MENU_CLUT_X, MENU_CLUT_Y + 1);
+            } else {
+                sprt->u0 = 200;
+                sprt->v0 = 8;
+                sprt->clut = GetClut(MENU_CLUT_X, MENU_CLUT_Y + 1);
+            }
+            sprt->w = TARGET_CURSOR_WIDTH;
+            sprt->h = TARGET_CURSOR_HEIGHT;
+            addPrim(&g_CurrentDb->otFront[1], sprt);
+            SetDrawMode(drMode, 0, 1, MENU_TPAGE(2), NULL);
+            addPrim(&g_CurrentDb->otFront[1], drMode);
+            g_BattlePrim = (void*)(drMode + 1);
+        }
+    }
     if (g_BattleBannerActive) {
 #else
     s32 id;
 
+    if (HostWidescreen() && g_BattleMenuModalWidgetId == WIDGET_STATUS) {
+        s16 unit = g_BattleTargetCursorUnit;
+        s16 cx;
+        s16 cy;
+        u8 icon;
+
+        if (g_BattleModels[unit].defaultRotY == 0) {
+            cx = g_BattleModelScreenPos[unit].prevX - TARGET_CURSOR_WIDTH;
+            icon = 1;
+        } else {
+            cx = g_BattleModelScreenPos[unit].prevX;
+            icon = 0;
+        }
+        cy = g_BattleModelScreenPos[unit].prevY;
+        if (g_BattleMenuLocked != 0 || g_BattleTargetInvalid != 0) {
+            cx = 32;
+            cy = 134;
+            icon = (g_BattleMenuFrameCount & 8) ? 2 : 1;
+        }
+        if (cx >= -120 && cx < BATTLE_SCREEN_WIDTH + 120 - TARGET_CURSOR_WIDTH && cy >= 8 && cy < BATTLE_VIEW_HEIGHT) {
+            SPRT* sprt = (SPRT*)g_BattlePrim;
+            DR_MODE* drMode = (DR_MODE*)(sprt + 1);
+
+            setSprt(sprt);
+            setSemiTrans(sprt, 1);
+            setShadeTex(sprt, 1);
+            sprt->x0 = cx;
+            sprt->y0 = cy;
+            if (icon == 2) {
+                sprt->u0 = 40;
+                sprt->v0 = 16;
+                sprt->clut = GetClut(MENU_CLUT_X, MENU_CLUT_Y + TEXT_WHITE);
+            } else if (icon == 1) {
+                sprt->u0 = 224;
+                sprt->v0 = 8;
+                sprt->clut = GetClut(MENU_CLUT_X, MENU_CLUT_Y + 1);
+            } else {
+                sprt->u0 = 200;
+                sprt->v0 = 8;
+                sprt->clut = GetClut(MENU_CLUT_X, MENU_CLUT_Y + 1);
+            }
+            sprt->w = TARGET_CURSOR_WIDTH;
+            sprt->h = TARGET_CURSOR_HEIGHT;
+            addPrim(&g_CurrentDb->otFront[1], sprt);
+            SetDrawMode(drMode, 0, 1, MENU_TPAGE(2), NULL);
+            addPrim(&g_CurrentDb->otFront[1], drMode);
+            g_BattlePrim = (void*)(drMode + 1);
+        }
+    }
     if (g_BattleBannerActive) {
 #endif
         g_BattleBannerText = SysKernGetString(STRING_BATTLE_MESSAGE, g_BattleBannerMessageId, KERNEL_NAME);

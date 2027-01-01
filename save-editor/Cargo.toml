@@ -1,0 +1,29 @@
+[package]
+name = "ff7-save-editor"
+version = "0.1.0"
+edition = "2021"
+description = "Final Fantasy VII Save Editor (ff7-pc memory card folders, PS1 .mcr/.mcd/.gme/.srm, and FF7 PC/Steam save*.ff7) with GUI and CLI"
+license = "MIT"
+
+[lib]
+name = "ff7_save_editor"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ff7-save-editor"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+eframe = "0.31"
+gilrs = "0.11"
+rfd = "0.15"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sys-locale = "0.3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

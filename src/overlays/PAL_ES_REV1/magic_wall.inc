@@ -1,0 +1,11 @@
+// magic_wall (PAL_ES_REV1): written by tools/port/gen_versions.py.
+OVERLAY(magic_wall, 0x801B0000, 0x170C, 0xF53F5533)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicDrawBarrier)
+ENTRY(0x801B03B4, MagicUpdateBarrier)
+DISC_ASSET(0x00830, g_WallBarrierModel, 0xEBC)
+STATE(g_MagicBarrierFade, 0x4)
+STATE(g_MagicBarrierScale, 0x4)
+STATE(g_MagicPages, 0x60000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_WallBarrierModel, 0xEBC)

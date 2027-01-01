@@ -1,0 +1,12 @@
+// magic_wlaser (USA): written by tools/port/gen_versions.py.
+OVERLAY(magic_wlaser, 0x801B0000, 0x30E6C, 0xF31A76AF)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicFlipPage)
+ENTRY(0x801B008C, MagicDrawSequence)
+ENTRY(0x801B0364, MagicUpdateLaser)
+DISC_ASSET(0x008B8, g_MagicTexture, 0x18080)
+DISC_ASSET(0x1893C, g_MagicBeamFrameCount, 0x4)
+STATE(g_MagicBeamFrameCount, 0x4)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x18080)

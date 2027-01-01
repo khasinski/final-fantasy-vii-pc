@@ -1,0 +1,11 @@
+// magic_jibaku2 (JP): written by tools/port/gen_versions.py.
+OVERLAY(magic_jibaku2, 0x801B0000, 0x3A3EC, 0x0ADF25A0)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicGetTargetCenter)
+DISC_ASSET(0x01578, g_MagicTexture, 0x20100)
+DISC_ASSET(0x21678, g_Jibaku2ShockwaveModel, 0x1D4)
+STATE(g_Jibaku2ShockwaveModel, 0x1D4)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicShockwaveScale, 0x10)
+STATE(g_MagicTexture, 0x20100)

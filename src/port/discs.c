@@ -16,29 +16,89 @@
 int Psyz_CdSetDiskPath(const char* path);
 extern int CD_nopen; // libcd reads the directories again when it changes
 
-static const char* const s_ProgramNames[NUM_DISCS] = {"SCUS_941.63;1", "SCUS_941.64;1", "SCUS_941.65;1"};
+typedef struct {
+    const char* version;
+    const char* programs[NUM_DISCS];
+} ReleaseInfo;
+
+static const ReleaseInfo s_Releases[] = {
+    {"USA", {"SCUS_941.63;1", "SCUS_941.64;1", "SCUS_941.65;1"}},
+    {"PAL", {"SCES_008.67;1", "SCES_108.67;1", "SCES_208.67;1"}},
+    {"PAL_FR", {"SCES_008.68;1", "SCES_108.68;1", "SCES_208.68;1"}},
+    {"PAL_DE", {"SCES_008.69;1", "SCES_108.69;1", "SCES_208.69;1"}},
+    {"PAL_ES", {"SCES_009.00;1", "SCES_109.00;1", "SCES_209.00;1"}},
+    {"PAL_ES_REV1", {"SCES_009.00;1", "SCES_109.00;1", "SCES_209.00;1"}},
+    {"JP", {"SLPS_007.00;1", "SLPS_007.01;1", "SLPS_007.02;1"}},
+    {"JP_INT", {"SLPS_010.57;1", "SLPS_010.58;1", "SLPS_010.59;1"}},
+};
+
+#define PAL_ES_REV1_KERNEL_SIZE 21629u
+
 static char s_Paths[NUM_DISCS][MAX_PATH];
 static char s_Saved[NUM_DISCS][MAX_PATH]; // from the settings file
 static char s_Current[MAX_PATH];
 static int s_CurrentDisc = -1;
+static int s_ReleaseIndex = -1;
 static int s_Told[NUM_DISCS];
 
-static int FindProgram(void) {
+static int DetectReleaseAndDisc(int* outRelease) {
     u32 size;
+    size_t r;
     int i;
 
-    for (i = 0; i < NUM_DISCS; i++) {
-        if (HostDiscFindFile(s_ProgramNames[i], &size) >= 0) {
-            return i;
+    for (r = 0; r < LEN(s_Releases); r++) {
+        // PAL_ES_REV1 shares serials with PAL_ES; distinguish via INIT/KERNEL.BIN size.
+        if (strcmp(s_Releases[r].version, "PAL_ES_REV1") == 0) {
+            continue;
+        }
+        for (i = 0; i < NUM_DISCS; i++) {
+            if (HostDiscFindFile(s_Releases[r].programs[i], &size) >= 0) {
+                int release = (int)r;
+
+                if (strcmp(s_Releases[r].version, "PAL_ES") == 0) {
+                    u32 ksize = 0;
+
+                    if (HostDiscFindFile("INIT/KERNEL.BIN;1", &ksize) >= 0 && ksize == PAL_ES_REV1_KERNEL_SIZE) {
+                        release = (int)(r + 1); // PAL_ES_REV1
+                    }
+                }
+                if (outRelease != NULL) {
+                    *outRelease = release;
+                }
+                return i;
+            }
         }
     }
     return -1;
 }
 
+static int FindProgram(void) {
+    int release = -1;
+    int disc = DetectReleaseAndDisc(&release);
+
+    if (disc < 0) {
+        return -1;
+    }
+    if (s_ReleaseIndex >= 0 && release != s_ReleaseIndex) {
+        return -1;
+    }
+    if (s_ReleaseIndex < 0) {
+        s_ReleaseIndex = release;
+    }
+    return disc;
+}
+
 const char* GetProgramName(void) {
     int disc = FindProgram();
 
-    return disc >= 0 ? s_ProgramNames[disc] : NULL;
+    return (disc >= 0 && s_ReleaseIndex >= 0) ? s_Releases[s_ReleaseIndex].programs[disc] : NULL;
+}
+
+const char* GetGameVersion(void) {
+    if (s_ReleaseIndex < 0) {
+        FindProgram();
+    }
+    return s_ReleaseIndex >= 0 ? s_Releases[s_ReleaseIndex].version : NULL;
 }
 
 int NameOtherDisc(const char* path, size_t from, int number, char* result, size_t size) {
@@ -185,6 +245,8 @@ int OpenDiscs(int count, char** cuePaths) {
     char path[MAX_PATH];
     int i;
 
+    s_ReleaseIndex = -1;
+    memset(s_Paths, 0, sizeof(s_Paths));
     for (i = 0; i < count; i++) {
         GetFullPath(cuePaths[i], path);
         Remember(path);

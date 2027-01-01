@@ -1,0 +1,13 @@
+// magic_queik (PAL): written by tools/port/gen_versions.py.
+OVERLAY(magic_queik, 0x801B0000, 0x20AF0, 0x64D4F8C9)
+ENTRY(0x801B0000, MagicSelectPage)
+ENTRY(0x801B0054, MagicDispatch)
+ENTRY(0x801B0074, MagicDrawCrater)
+ENTRY(0x801B024C, MagicSpawnCrater)
+DISC_ASSET(0x003CC, g_MagicTexture, 0x8040)
+DISC_ASSET(0x0840C, g_MagicCraterModel, 0x6DC)
+STATE(g_MagicCraterModel, 0x6DC)
+STATE(g_MagicPageTask, 0x8)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x8040)

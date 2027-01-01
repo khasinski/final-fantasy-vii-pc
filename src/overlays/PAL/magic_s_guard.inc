@@ -1,0 +1,12 @@
+// magic_s_guard (PAL): written by tools/port/gen_versions.py.
+OVERLAY(magic_s_guard, 0x801B0000, 0x3228, 0x697BD3A2)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0228, MagicAddParticle)
+DISC_ASSET(0x00BFC, g_MagicTexture, 0x4C0)
+DISC_ASSET(0x010DC, g_MagicEntryData, 0x2134)
+STATE(g_MagicEntryData, 0x2134)
+STATE(g_MagicPages, 0x60000)
+STATE(g_MagicParticles, 0x960)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTargets, 0x4)
+STATE(g_MagicTexture, 0x4C0)

@@ -14,3 +14,4 @@ __pycache__/
 *.mcd
 bu00/
 bu10/
+save-editor/target/

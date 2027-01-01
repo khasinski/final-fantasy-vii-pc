@@ -2,6 +2,7 @@
 //! JP: PSYQ=3.3 CC1=2.7.2 UNROLL=true FORCE_ADDR=true
 
 #include <game.h>
+#include <host/enhancements.h>
 #include <libetc.h>
 #include <libgte.h>
 #include <inline_c.h>
@@ -57,6 +58,7 @@ void MINI_Chocobo(void) {
     if (!Savemap.memory_bank_3[CHOCOBO_VAR_NO_BETTING]) {
         ChocoboBetMenu();
     }
+    HostWidescreenSetScene(1);
     ChocoboResetRacerRotations();
     g_ChocoboFadeAlpha = CHOCOBO_FADE_BLACK - 1;
     g_ChocoboFocusRacer = 0;
@@ -232,6 +234,7 @@ void MINI_Chocobo(void) {
     g_AkaoCmd.opcode = AKAO_SET_REVERB_MUL;
     g_AkaoCmd.params[0] = 64; // Half more reverb
     AkaoExec();
+    HostWidescreenSetScene(0);
     if (!Savemap.memory_bank_3[CHOCOBO_VAR_NO_BETTING]) {
         ChocoboBetResult();
     }

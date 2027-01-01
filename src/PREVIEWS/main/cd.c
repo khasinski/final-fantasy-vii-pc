@@ -33,6 +33,9 @@ static struct {
 } s_CdTimeout;
 #define s_CdLastVSync s_CdTimeout.lastVSync
 #define s_CdWaitFrames s_CdTimeout.waitFrames
+#ifdef __psyz
+u32 g_LzsChunkSectors;
+#endif
 #define s_LzsChunkSectors g_LzsChunkSectors
 #else
 static s32 s_CdLastVSync;

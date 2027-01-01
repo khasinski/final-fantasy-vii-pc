@@ -38,7 +38,13 @@ static void CheckRange(const HostModule* module, const char* name, u8* begin, u8
     }
 }
 
-void HostOverlayInit(void) {
+#ifdef FF7_ENGINE_PLUGIN
+#define OV_FN(name) Plugin##name
+#else
+#define OV_FN(name) Host##name
+#endif
+
+void OV_FN(OverlayInit)(void) {
     s32 i;
     s32 j;
 
@@ -83,7 +89,7 @@ static void Start(s32 index, const u8* image) {
     FillAssets(module, image);
 }
 
-s32 HostOverlayLoadMain(const u8* image, u32 size) {
+s32 OV_FN(OverlayLoadMain)(const u8* image, u32 size) {
     s32 i;
     const HostAsset* asset;
 
@@ -101,7 +107,7 @@ s32 HostOverlayLoadMain(const u8* image, u32 size) {
     return 0;
 }
 
-void HostOverlayLoaded(void* memory, u32 size, u32 sectors) {
+void OV_FN(OverlayLoaded)(void* memory, u32 size, u32 sectors) {
     u32 address;
     s32 window;
     s32 i;
@@ -121,7 +127,7 @@ void HostOverlayLoaded(void* memory, u32 size, u32 sectors) {
             (size ? module->size != size : (module->size + 2047) / 2048 != sectors)) {
             continue;
         }
-        if (GetCrc(memory, module->size) == module->crc) {
+        if (module->crc == 0 || GetCrc(memory, module->size) == module->crc) {
             if (getenv("FF7_TRACE_OVERLAYS")) {
                 fprintf(stderr, "overlay %s at %08X\n", module->name, address);
             }
@@ -136,7 +142,7 @@ void HostOverlayLoaded(void* memory, u32 size, u32 sectors) {
     }
 }
 
-const HostModule* HostOverlayGet(u32 address) {
+const HostModule* OV_FN(OverlayGet)(u32 address) {
     s32 i;
 
     for (i = 0; i < WINDOW_COUNT; i++) {
@@ -167,4 +173,8 @@ static void* CallEntry(const char* name, u32 address, s32 a, s32 b) {
 
 #define OVERLAY_ENTRY(name, address) \
     void* name(s32 a, s32 b) { return CallEntry(#name, address, a, b); }
+#ifdef OVERLAY_ENTRIES_INC
+#include OVERLAY_ENTRIES_INC
+#else
 #include "../overlays/entries.inc"
+#endif

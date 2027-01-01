@@ -1,0 +1,10 @@
+// magic_esna (PAL_FR): written by tools/port/gen_versions.py.
+OVERLAY(magic_esna, 0x801B0000, 0x4834, 0xA815FA84)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicDrawSparkle)
+DISC_ASSET(0x005F4, g_MagicTexture, 0x4220)
+STATE(g_MagicPages, 0x60000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicSparkleCount, 0x4)
+STATE(g_MagicTargetCount, 0x4)
+STATE(g_MagicTexture, 0x4220)

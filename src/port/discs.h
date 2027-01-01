@@ -20,8 +20,11 @@ const char* GetDiscPath(int number);
 const char* GetSavedDiscPath(int number);
 void SetSavedDiscPath(int number, const char* path);
 int GetDiscInDrive(void); // its number
-// The name of the main program of the disc in the drive, NULL = not one of the USA release.
+// The name of the main program of the disc in the drive, NULL = not a supported retail release.
 const char* GetProgramName(void);
+// The release identifier of the disc in the drive (e.g. "USA", "PAL", "PAL_FR", "PAL_DE", "PAL_ES", "PAL_ES_REV1",
+// "JP", "JP_INT"), or NULL if not recognized.
+const char* GetGameVersion(void);
 // Puts another number behind every "disc", "disk" or "cd" of a path, from its position "from" on. 0 = there is none.
 int NameOtherDisc(const char* path, size_t from, int number, char* result, size_t size);
 

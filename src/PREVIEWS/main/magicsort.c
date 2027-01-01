@@ -46,7 +46,7 @@ void SysSortMagicInUnitStructure(s32 partyId) {
             grid[i][j] = MAGIC_NONE;
         }
     }
-#ifdef RETAIL_JP
+#if defined(RETAIL_JP) && !defined(__psyz)
     for (i = 0; i < NUM_MAGICS; i++) {
 #else
     for (i = 0; i < NUM_MAGICS - 2; i++) { // the last two are empty, their place is 0xFF

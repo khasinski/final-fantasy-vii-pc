@@ -1,0 +1,13 @@
+// magic_dethfo (PAL): written by tools/port/gen_versions.py.
+OVERLAY(magic_dethfo, 0x801B0000, 0x20824, 0x8ED832DC)
+ENTRY(0x801B0000, MagicSelectPage)
+ENTRY(0x801B0054, MagicDispatch)
+ENTRY(0x801B0074, MagicDrawSpark)
+DISC_ASSET(0x00B5C, g_MagicTexture, 0x6DC4)
+DISC_ASSET(0x07920, g_MagicStarburstModel, 0x6E4)
+STATE(g_MagicPageTask, 0x8)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicStarburstModel, 0x6E4)
+STATE(g_MagicTarget, 0x4)
+STATE(g_MagicTexture, 0x6DC4)

@@ -1,8 +1,8 @@
 #include "menu_art.h"
 #include <game.h>
 #include <host/disc.h>
+#include <host/engine.h>
 #include <main/sysmenu.h>
-#include <retail_files.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -11,8 +11,6 @@
 #define NUM_FONT_WIDTHS 1304
 #define BLOCK_HEADER 6 // of an archive: packed size, size, type
 #define SHADE 0x99000000u
-
-s32 Unzip(u8* src, u8* dst);
 
 u32 g_MenuPicture[(MENU_HEIGHT + MENU_DIM_ROWS) * MENU_WIDTH];
 static u16 s_Vram[VRAM_HEIGHT][VRAM_WIDTH]; // where the game has these pictures too
@@ -45,28 +43,37 @@ static void LoadTim(const u8* tim) {
 }
 
 s32 MenuArtLoad(void) {
-    u32 sectors = (SIZE_INIT_WINDOW_BIN + 2047) / 2048;
-    u8* file = calloc(sectors + 1, 2048);
-    u8* data = calloc(1, 0x40000);
+    u32 winSize = 0;
+    s32 winLba = HostDiscFindFile("INIT/WINDOW.BIN;1", &winSize);
+    u32 sectors;
+    u8* file;
+    u8* data;
     u8 raw[DISC_SECTOR_SIZE];
-    u8* block = file;
+    u8* block;
     u32 i;
     s32 blocks = 0;
 
+    if (winLba < 0 || winSize == 0 || g_GameEngine == NULL) {
+        return 0;
+    }
+    sectors = (winSize + 2047) / 2048;
+    file = calloc(sectors + 1, 2048);
+    data = calloc(1, 0x40000);
+    block = file;
     for (i = 0; i < sectors; i++) {
-        if (!HostDiscReadSector(LBA_INIT_WINDOW_BIN + i, raw)) {
+        if (!HostDiscReadSector(winLba + (s32)i, raw)) {
             break;
         }
         memcpy(file + i * 2048, raw + DISC_DATA_OFFSET, 2048);
     }
-    while (i == sectors && block < file + SIZE_INIT_WINDOW_BIN) {
+    while (i == sectors && block < file + winSize) {
         u32 packed = block[0] | block[1] << 8;
         s32 type = block[4] | block[5] << 8;
 
         if (packed == 0) {
             break;
         }
-        Unzip(block + BLOCK_HEADER, data);
+        g_GameEngine->unzip(block + BLOCK_HEADER, data);
         if (type == 0) {
             LoadTim(data);
         } else if (type == 1) {
@@ -143,7 +150,11 @@ static void Sprite(s32 x, s32 y, s32 w, s32 h, s32 pageX, s32 u, s32 v, s32 wrap
 
 // As the GPU shades a rectangle: two triangles.
 static u32 Shade(s32 part, s32 x, s32 y, s32 w, s32 h) {
-    s32 a = g_MenuColors[part], b = g_MenuColors[part + 3], c = g_MenuColors[part + 6], d = g_MenuColors[part + 9];
+    const u8* colors = g_GameEngine != NULL ? g_GameEngine->menuColors : NULL;
+    s32 a = colors != NULL ? colors[part] : 0;
+    s32 b = colors != NULL ? colors[part + 3] : 0;
+    s32 c = colors != NULL ? colors[part + 6] : 0;
+    s32 d = colors != NULL ? colors[part + 9] : 0;
 
     if (x * h + y * w <= w * h) {
         return a + (b - a) * x / w + (c - a) * y / h;

@@ -2,6 +2,7 @@
 //! JP: PSYQ=3.3 CC1=2.7.2 UNROLL=true FORCE_ADDR=true
 
 #include <game.h>
+#include <host/enhancements.h>
 #include <libetc.h>
 #include <libgpu.h>
 #include <libgte.h>
@@ -923,6 +924,11 @@ void ChocoboDrawFade(void) {
         env.isbg = 0;
         SetDrawEnv(&dr, &env);
         DrawPrim(&dr);
+        if (HostWidescreen()) {
+            setXY4(&g_ChocoboFadePoly, -120, 0, 440, 0, -120, 240, 440, 240);
+        } else {
+            setXY4(&g_ChocoboFadePoly, 0, 0, 320, 0, 0, 240, 320, 240);
+        }
         g_ChocoboFadePoly.r0 = g_ChocoboFadePoly.g0 = g_ChocoboFadePoly.b0 = g_ChocoboFadeAlpha;
         DrawPrim(&g_ChocoboFadePoly);
     }

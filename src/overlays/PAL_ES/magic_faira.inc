@@ -1,0 +1,10 @@
+// magic_faira (PAL_ES): written by tools/port/gen_versions.py.
+OVERLAY(magic_faira, 0x801B0000, 0xD7C8, 0xA939D305)
+ENTRY(0x801B0000, MAGIC_Faira)
+DISC_ASSET(0x003A4, g_FairaTexture, 0xD040)
+DISC_ASSET(0x0D3E4, g_FairaModel, 0x3D4)
+STATE(g_FairaBufferPtr, 0x8)
+STATE(g_FairaMatrix, 0x20)
+STATE(g_FairaModel, 0x3D4)
+STATE(g_FairaPrimBuffer, 0x20000)
+STATE(g_FairaTexture, 0xD040)

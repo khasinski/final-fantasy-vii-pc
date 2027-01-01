@@ -1,0 +1,11 @@
+// magic_graviga1 (PAL_ES): written by tools/port/gen_versions.py.
+OVERLAY(magic_graviga1, 0x801B0000, 0x217B4, 0x8A5F43D9)
+ENTRY(0x801B0000, MagicDrawBall)
+ENTRY(0x801B00E8, MagicUpdateBall)
+ENTRY(0x801B0634, MagicDrawLightning)
+ENTRY(0x801B1464, MagicStart)
+DISC_ASSET(0x014F4, g_MagicTexture, 0x200E0)
+STATE(g_MagicPages, 0x5A000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicStreaks, 0x2D0)
+STATE(g_MagicTexture, 0x200E0)

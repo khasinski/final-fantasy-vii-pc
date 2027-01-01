@@ -1,0 +1,12 @@
+// magic_magma2 (PAL): written by tools/port/gen_versions.py.
+OVERLAY(magic_magma2, 0x801B0000, 0x1A92C, 0x000D34B0)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicFlipPage)
+ENTRY(0x801B008C, MagicAddParticle)
+DISC_ASSET(0x0080C, g_MagicTexture, 0x4C0)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicParticles, 0x1C20)
+STATE(g_MagicPathStart, 0x8)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTargets, 0x2)
+STATE(g_MagicTexture, 0x4C0)

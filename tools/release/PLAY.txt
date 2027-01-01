@@ -3,9 +3,13 @@ Final Fantasy VII PC Port
 Extract the entire archive before starting the game. On macOS, open
 Final Fantasy VII.app. On Linux and Windows, run final-fantasy-vii-pc.
 
-Choose your own USA PlayStation CUE or CHD images when prompted. Keep each
-BIN next to its CUE. You can select all three discs at once. Game data and
+Choose your own PlayStation CUE or CHD images when prompted (USA, PAL
+EN/FR/DE/ES, Japan, and Japan International are supported). Keep each BIN
+next to its CUE. You can select all three discs at once. Game data and
 the optional HD background pack are distributed separately from this port.
+
+An optional save editor (ff7-save-editor) is included alongside the game
+and can also be launched from Escape -> Game -> Save editor.
 
 Move with the arrow keys. D confirms, X cancels or runs, and S opens the
 game menu. Escape opens the port settings. F4 toggles fullscreen.

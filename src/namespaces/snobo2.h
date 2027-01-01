@@ -332,3 +332,6 @@
 #define g_SnowViewOrigin snobo2__g_SnowViewOrigin
 #define g_SnowWakeFrame snobo2__g_SnowWakeFrame
 #define g_SnowZoneHandlers snobo2__g_SnowZoneHandlers
+#define SnowDrawSpray snobo2__SnowDrawSpray
+#define g_SnowBodyParts snobo2__g_SnowBodyParts
+#define g_SnowDigitX snobo2__g_SnowDigitX

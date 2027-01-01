@@ -1,0 +1,13 @@
+// magic_ranto (PAL_ES): written by tools/port/gen_versions.py.
+OVERLAY(magic_ranto, 0x801B0000, 0x19678, 0x38DD4629)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0088, MagicDrawDust)
+ENTRY(0x801B0170, MagicUpdateDash)
+DISC_ASSET(0x00830, g_MagicTexture, 0x6040)
+DISC_ASSET(0x06C2C, g_MagicEntryData, 0x2A1C)
+STATE(g_MagicCenter, 0x8)
+STATE(g_MagicEntryData, 0x2A1C)
+STATE(g_MagicPages, 0x30000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTargets, 0x2)
+STATE(g_MagicTexture, 0x6040)

@@ -1,0 +1,12 @@
+// magic_mizu (PAL_DE): written by tools/port/gen_versions.py.
+OVERLAY(magic_mizu, 0x801B0000, 0x2A8A8, 0x9472730C)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicFlipPage)
+ENTRY(0x801B008C, MagicDrawSplash)
+ENTRY(0x801B032C, MagicDrawJet)
+DISC_ASSET(0x00B54, g_MagicTexture, 0x10060)
+DISC_ASSET(0x10BB4, g_MizuJetModel, 0x1924)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x10060)
+STATE(g_MizuJetModel, 0x1924)

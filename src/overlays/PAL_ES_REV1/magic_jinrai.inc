@@ -1,0 +1,11 @@
+// magic_jinrai (PAL_ES_REV1): written by tools/port/gen_versions.py.
+OVERLAY(magic_jinrai, 0x801B0000, 0x522C, 0x98A98B22)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B00E0, MagicUpdateAttack)
+ENTRY(0x801B01E4, MagicSpawnAttack)
+DISC_ASSET(0x00310, g_MagicTexture, 0x3040)
+DISC_ASSET(0x03354, g_MagicBattleImpactFrameCount, 0x4)
+DISC_ASSET(0x03470, g_MagicEntryData, 0x1DB0)
+STATE(g_MagicBattleImpactFrameCount, 0x4)
+STATE(g_MagicEntryData, 0x1DB0)
+STATE(g_MagicTexture, 0x3040)

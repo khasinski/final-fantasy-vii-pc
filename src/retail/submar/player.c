@@ -392,7 +392,7 @@ s32 SubProbe(s32 x, s32 y, s32 z) {
     }
     index = z * SUB_MAP_SIDE + x;
     // Written as a sum, because the original has the number before the address of the table.
-    cell = (SubMapCell*)(index * sizeof(SubMapCell) + (u32)g_SubMapCells);
+    cell = &g_SubMapCells[index];
     alerts = 0;
     if (cell->flags & SUB_CELL_MINE) {
         if (cell->flags & SUB_CELL_SONAR) {

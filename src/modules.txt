@@ -32,6 +32,7 @@ src/common/battle/battle_sys.c
 src/PREVIEWS/overlays/bginmenu/bginmenu.c
 [brom]
 src/retail/brom/brom.c
+src/retail/brom/brom_jp.c
 [chngmenu]
 src/PREVIEWS/overlays/chngmenu/chngmenu.c
 [chocobo]
@@ -3207,6 +3208,7 @@ src/retail/magic_zenbaku/zenbaku_data.c
 src/retail/main/main.c
 src/PREVIEWS/main/fade.c
 src/retail/main/kernel.c
+src/retail/main/kernel_jp.c
 src/retail/main/materia.c
 src/retail/main/magicsort.c
 src/PREVIEWS/main/input.c
@@ -3215,9 +3217,13 @@ src/retail/main/menu.c
 src/PREVIEWS/main/menudraw.c
 src/PREVIEWS/main/akao.c
 src/retail/main/cd.c
+src/retail/main/cd_late.c
 src/retail/main/movie.c
+src/retail/main/movie_late.c
 src/retail/main/swirl.c
+src/retail/main/swirl_jp.c
 src/retail/main/yamada.c
+src/retail/main/yamada_jp.c
 src/retail/main/btlrand.c
 src/PREVIEWS/main/gzipbin.c
 src/retail/main/unzip.c

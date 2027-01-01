@@ -1,0 +1,13 @@
+// magic_otsunami (PAL): written by tools/port/gen_versions.py.
+OVERLAY(magic_otsunami, 0x801B0000, 0x2AF94, 0xB2808BCD)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicFlipPage)
+ENTRY(0x801B008C, MagicDrawSequence)
+ENTRY(0x801B01DC, MagicWaveHeight)
+ENTRY(0x801B0270, MagicDrawWave)
+DISC_ASSET(0x00D20, g_MagicTexture, 0x10060)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicSineTable, 0x2000)
+STATE(g_MagicTargets, 0x2)
+STATE(g_MagicTexture, 0x10060)

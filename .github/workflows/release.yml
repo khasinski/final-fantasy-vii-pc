@@ -47,10 +47,16 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ninja-build clang lld pkg-config libcurl4-openssl-dev \
+            libgtk-3-dev \
             libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev \
             libxss-dev libxtst-dev libxinerama-dev libdecor-0-dev wayland-protocols \
             libegl1-mesa-dev libgles2-mesa-dev libwayland-dev libxkbcommon-dev libdrm-dev libgbm-dev libasound2-dev \
             libpulse-dev libdbus-1-dev libudev-dev libvulkan-dev libgl1-mesa-dev
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - name: Build save editor
+        shell: bash
+        run: cargo build --release --manifest-path save-editor/Cargo.toml
       - name: Install Windows dependencies
         if: runner.os == 'Windows'
         uses: msys2/setup-msys2@v2

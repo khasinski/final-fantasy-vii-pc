@@ -1,0 +1,13 @@
+// magic_goblinp (PAL_DE): written by tools/port/gen_versions.py.
+OVERLAY(magic_goblinp, 0x801B0000, 0x238A8, 0xB9F1FF63)
+ENTRY(0x801B0000, MagicSelectPage)
+ENTRY(0x801B0054, MagicDispatch)
+ENTRY(0x801B0074, MagicDrawStar)
+DISC_ASSET(0x00F38, g_MagicTexture, 0x9060)
+STATE(g_MagicPageTask, 0x8)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicSparkCount, 0x4)
+STATE(g_MagicSparks, 0x14D0)
+STATE(g_MagicTarget, 0x4)
+STATE(g_MagicTexture, 0x9060)

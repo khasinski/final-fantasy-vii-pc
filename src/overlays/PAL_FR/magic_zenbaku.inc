@@ -1,0 +1,13 @@
+// magic_zenbaku (PAL_FR): written by tools/port/gen_versions.py.
+OVERLAY(magic_zenbaku, 0x801B0000, 0x29F00, 0x1EB6E64D)
+ENTRY(0x801B0000, MagicSelectPage)
+ENTRY(0x801B0054, MagicDispatch)
+ENTRY(0x801B0074, MagicDrawFire)
+DISC_ASSET(0x008E4, g_MagicTexture, 0x10060)
+STATE(g_MagicNextPuff, 0x4)
+STATE(g_MagicPageTask, 0x8)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicPuffs, 0xDE0)
+STATE(g_MagicTargets, 0x4)
+STATE(g_MagicTexture, 0x10060)

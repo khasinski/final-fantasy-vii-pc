@@ -28,6 +28,7 @@
 #include <psyz/system.h>
 #include <psyz/video.h>
 #include <host/disc.h>
+#include <host/engine.h>
 #include <host/enhancements.h>
 #include <host/overlay.h>
 #include <host/pad.h>
@@ -39,9 +40,6 @@
 #include "menu_art.h"
 #include "options.h"
 #include "settings.h"
-
-extern s32 g_WorldBattleParams;
-void GameMain(void); // main() of src/PREVIEWS/main/main.c
 
 static long s_Field;
 static long s_FieldLimit;
@@ -193,7 +191,15 @@ static s32 LoadProgram(void) {
     s32 result;
 
     if (sector < 0) {
-        fprintf(stderr, "final-fantasy-vii-pc: this port needs a disc of the USA release (SCUS-94163, 94164 or 94165)\n");
+        if (HostDiscFindFile("SLPS_010.60;1", NULL) >= 0) {
+            fprintf(stderr,
+                    "final-fantasy-vii-pc: Final Fantasy VII International Disc 4 (Perfect Guide) is not yet "
+                    "supported (insert Disc 1, 2 or 3 to play)\n");
+        } else {
+            fprintf(stderr,
+                    "final-fantasy-vii-pc: unrecognized disc image (supported: USA, PAL EN/FR/DE/ES, JP, JP "
+                    "International)\n");
+        }
         return 0;
     }
     image = malloc(size + 2048);
@@ -225,7 +231,9 @@ void HostNewGame(u16* module, u16* field, u8* disc) {
     if (sscanf(start, "%d:%d", &state, &map) >= 1) {
         *module = state;
         *field = map;
-        g_WorldBattleParams = map; // for a battle, its formation
+        if (g_GameEngine != NULL && g_GameEngine->worldBattleParams != NULL) {
+            *g_GameEngine->worldBattleParams = map; // for a battle, its formation
+        }
         SetGeomOffset(0, 0); // as the field leaves it for the minigames
     }
 }
@@ -273,13 +281,14 @@ static int ChooseDiscs(const char* program) {
         result = PickDiscs();
         if (result == PICKER_NO_DISC && getenv("PSYZ_HEADLESS") == NULL) {
             SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Final Fantasy VII",
-                                     "None of these is a disc of the USA release (SCUS-94163, 94164 or 94165), or the "
-                                     "BIN file is not beside its CUE file.",
+                                     "None of these is a supported Final Fantasy VII PlayStation disc (USA, Europe, "
+                                     "France, Germany, Spain, Japan or International), or the BIN file is not beside "
+                                     "its CUE file.",
                                      NULL);
             continue;
         }
         if (result != PICKER_DONE) {
-            fprintf(stderr, "usage: %s \"Final Fantasy VII (USA) (Disc 1).cue\" [CUE files of the other discs]\n", program);
+            fprintf(stderr, "usage: %s \"Final Fantasy VII (Disc 1).cue\" [CUE/CHD files of the other discs]\n", program);
             return 0;
         }
     }
@@ -331,6 +340,17 @@ int main(int argc, char** argv) {
                 discArgCount > 0 ? discArgs[0] : disc);
         return 1;
     }
+    const char* version = GetGameVersion();
+    if (version == NULL) {
+        fprintf(stderr, "final-fantasy-vii-pc: unrecognized disc image (supported: USA, PAL EN/FR/DE/ES, JP, JP International)\n");
+        return 1;
+    }
+    if (!HostEngineLoad(version)) {
+        return 1;
+    }
+    if (getenv("FF7_TRACE_OVERLAYS") != NULL) {
+        fprintf(stderr, "version %s\n", version);
+    }
     UseMemoryCardFolder();
     Psyz_SetTitle("Final Fantasy VII");
     OptionsInit();
@@ -348,6 +368,6 @@ int main(int argc, char** argv) {
         Psyz_AudioSetCaptureCallback(WriteSound, sound);
     }
     Psyz_AudioInit(); // PsyZ opens the device by itself only when the disc plays sound
-    GameMain();
+    g_GameEngine->gameMain();
     return 0;
 }

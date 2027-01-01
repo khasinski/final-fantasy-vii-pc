@@ -95,6 +95,9 @@ ModelRenderDesc g_MagicFunnel = {g_TailFunnelModel, MODEL_SEMI_TRANS | MODEL_NO_
 #ifndef RETAIL_JP
 VECTOR g_MagicFunnelScale = {0x2000, 0x2000, 0x2000};
 SVECTOR g_MagicFunnelAngles = {0, 0, 0};
+#else
+VECTOR g_MagicFunnelScale;
+SVECTOR g_MagicFunnelAngles;
 #endif
 SpriteRenderDesc g_MagicMuzzle = {(SpriteAnim*)&s_MuzzleAnim, {128, 128, 128, SPRITE_POLY_TRANS}};
 ModelRenderDesc g_MagicMuzzleGlow = {

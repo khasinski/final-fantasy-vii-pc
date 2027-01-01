@@ -1,0 +1,11 @@
+// magic_laser (PAL_FR): written by tools/port/gen_versions.py.
+OVERLAY(magic_laser, 0x801B0000, 0x188F4, 0xE9D68381)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicDrawBeam)
+ENTRY(0x801B048C, MagicUpdateLaser)
+ENTRY(0x801B0640, MagicAttachTarget)
+ENTRY(0x801B06F4, MagicStart)
+DISC_ASSET(0x00764, g_MagicTexture, 0x18060)
+STATE(g_MagicPages, 0x60000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x18060)

@@ -1,0 +1,10 @@
+// magic_dokufuki (JP): written by tools/port/gen_versions.py.
+OVERLAY(magic_dokufuki, 0x801B0000, 0x30EBC, 0x9217FA37)
+ENTRY(0x801B0000, MagicFlipPage)
+ENTRY(0x801B006C, MagicDrawCloud)
+ENTRY(0x801B08E0, MagicStart)
+ENTRY(0x801B0988, MagicStartFromBone)
+DISC_ASSET(0x00A3C, g_MagicTexture, 0x18080)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x18080)

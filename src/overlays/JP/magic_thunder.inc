@@ -1,0 +1,10 @@
+// magic_thunder (JP): written by tools/port/gen_versions.py.
+OVERLAY(magic_thunder, 0x801B0000, 0x10E74, 0x1AD7FAB9)
+ENTRY(0x801B0000, MAGIC_Thunder)
+ENTRY(0x801B07D0, g_ThunderSparkFrames)
+DISC_ASSET(0x00898, g_ThunderModel, 0x514)
+DISC_ASSET(0x00DAC, g_ThunderTexture, 0x10080)
+STATE(g_ThunderBufferPtr, 0x8)
+STATE(g_ThunderModel, 0x514)
+STATE(g_ThunderPrimBuffer, 0x20000)
+STATE(g_ThunderTexture, 0x10080)

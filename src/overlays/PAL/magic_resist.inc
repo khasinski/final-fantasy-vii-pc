@@ -1,0 +1,10 @@
+// magic_resist (PAL): written by tools/port/gen_versions.py.
+OVERLAY(magic_resist, 0x801B0000, 0x1076C, 0xE0797294)
+ENTRY(0x801B0010, MagicDrawSparkle)
+ENTRY(0x801B0564, MagicStart)
+DISC_ASSET(0x0063C, g_MagicTexture, 0x10120)
+STATE(g_MagicPages, 0x60000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicSparkleCount, 0x4)
+STATE(g_MagicTargetCount, 0x4)
+STATE(g_MagicTexture, 0x10120)

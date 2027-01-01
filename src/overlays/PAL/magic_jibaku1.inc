@@ -1,0 +1,11 @@
+// magic_jibaku1 (PAL): written by tools/port/gen_versions.py.
+OVERLAY(magic_jibaku1, 0x801B0000, 0x2058C, 0xA1A8508E)
+ENTRY(0x801B0000, MagicFlipPage)
+ENTRY(0x801B006C, MagicDrawImpact)
+ENTRY(0x801B0338, MagicStart)
+DISC_ASSET(0x003B4, g_MagicTexture, 0x8040)
+DISC_ASSET(0x083F8, g_MagicImpactFrameCount, 0x4)
+STATE(g_MagicImpactFrameCount, 0x4)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x8040)

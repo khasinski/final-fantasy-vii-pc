@@ -1,0 +1,10 @@
+// magic_w_wind (PAL_ES): written by tools/port/gen_versions.py.
+OVERLAY(magic_w_wind, 0x801B0000, 0x484C, 0xB482A005)
+ENTRY(0x801B0010, MagicDrawSparkle)
+ENTRY(0x801B04C0, MagicStart)
+DISC_ASSET(0x0061C, g_MagicTexture, 0x4220)
+STATE(g_MagicPages, 0x60000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicSparkleCount, 0x4)
+STATE(g_MagicTargets, 0x4)
+STATE(g_MagicTexture, 0x4220)

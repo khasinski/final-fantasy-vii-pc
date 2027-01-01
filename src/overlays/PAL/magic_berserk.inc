@@ -1,0 +1,12 @@
+// magic_berserk (PAL): written by tools/port/gen_versions.py.
+OVERLAY(magic_berserk, 0x801B0000, 0x21334, 0x284540D1)
+ENTRY(0x801B0038, MagicDrawFlame)
+ENTRY(0x801B0228, MagicDrawCracks)
+ENTRY(0x801B07D0, MagicStart)
+DISC_ASSET(0x00858, g_MagicTexture, 0x20080)
+DISC_ASSET(0x208D8, g_BerserkFlameModel, 0x794)
+STATE(g_BerserkFlameModel, 0x794)
+STATE(g_MagicFlameRotation, 0x8)
+STATE(g_MagicPages, 0x5A000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x20080)

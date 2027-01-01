@@ -1,0 +1,20 @@
+--- a/psyz/src/platform/sdl3_gpu.c
++++ b/psyz/src/platform/sdl3_gpu.c
+@@ -1304,7 +1304,7 @@
+     for (unsigned i = 0; i < sprite_atlas_count; ++i)
+         if (sprite_atlases[i].key == key)
+             return 1;
+-    if (width <= 0 || width > 16 * 68 || height <= 0 || height > 16384 ||
++    if (width <= 0 || width > 21 * 68 || height <= 0 || height > 16384 ||
+         pitch < width * 4)
+         return -1;
+     SDL_Surface* view = SDL_CreateSurfaceFrom(
+@@ -1326,7 +1326,7 @@
+      * above it once used */
+     unsigned capacity =
+         HD_ATLAS_COLUMNS * (page_hd.reserved ? PAGE_HD_ROW0 : HD_ATLAS_ROWS);
+-    if (w <= 0 || h <= 0 || w % 68 || h % 136 || w > 16 * 68 || h > 16384 ||
++    if (w <= 0 || h <= 0 || w % 68 || h % 136 || w > 21 * 68 || h > 16384 ||
+         sprite_atlas_count >= 512 || sprite_atlas_cells > capacity ||
+         (unsigned)(w / 68) * (unsigned)(h / 136) >
+             capacity - sprite_atlas_cells) {

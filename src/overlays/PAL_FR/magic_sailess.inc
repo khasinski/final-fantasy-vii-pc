@@ -1,0 +1,12 @@
+// magic_sailess (PAL_FR): written by tools/port/gen_versions.py.
+OVERLAY(magic_sailess, 0x801B0000, 0x20E84, 0x1C3223B5)
+ENTRY(0x801B0000, MagicSelectPage)
+ENTRY(0x801B0054, MagicDispatch)
+ENTRY(0x801B0074, MagicDrawDisc)
+DISC_ASSET(0x00498, g_MagicTexture, 0x8040)
+DISC_ASSET(0x084D8, g_MagicDiscModel, 0x9A4)
+STATE(g_MagicDiscModel, 0x9A4)
+STATE(g_MagicPageTask, 0x8)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x8040)

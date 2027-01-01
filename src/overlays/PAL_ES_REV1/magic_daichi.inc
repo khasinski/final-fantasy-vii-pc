@@ -1,0 +1,12 @@
+// magic_daichi (PAL_ES_REV1): written by tools/port/gen_versions.py.
+OVERLAY(magic_daichi, 0x801B0000, 0x7790, 0xB055DA2B)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B00E8, MagicDrawRibbon)
+DISC_ASSET(0x00BB0, g_MagicTexture, 0x6060)
+DISC_ASSET(0x06D0C, g_MagicEntryData, 0xA6C)
+STATE(g_MagicEntryData, 0xA6C)
+STATE(g_MagicPages, 0x60000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicRibbonAngle, 0x4)
+STATE(g_MagicRibbons, 0x2885C)
+STATE(g_MagicTexture, 0x6060)

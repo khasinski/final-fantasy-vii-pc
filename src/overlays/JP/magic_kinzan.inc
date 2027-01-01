@@ -1,0 +1,11 @@
+// magic_kinzan (JP): written by tools/port/gen_versions.py.
+OVERLAY(magic_kinzan, 0x801B0000, 0x190B0, 0x58760306)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicFlipPage)
+ENTRY(0x801B008C, MagicDrawCoin)
+ENTRY(0x801B1094, g_MagicCoin)
+DISC_ASSET(0x006EC, g_MagicTexture, 0x940)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPathStart, 0x8)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x940)

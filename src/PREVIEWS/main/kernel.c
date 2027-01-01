@@ -278,6 +278,9 @@ static inline u8* SysUnpackKernBattleText(s32 textId) {
     u8* text = SysGetKernBattleTextPtr(textId);
     return SysDecompKernStringWithF9(text, text);
 }
+#if defined(__psyz) && !defined(KERNEL_RETAIL_TEXT)
+u8* SysGetKernBattleTextById(s32 textId) { return SysUnpackKernBattleText(textId); }
+#endif
 
 // Returns a pointer to an 0xFF-terminated string
 // type: Which string is returned depends on the type

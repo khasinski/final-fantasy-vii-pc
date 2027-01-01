@@ -9,6 +9,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#if defined(__APPLE__) || defined(__linux__)
+#include <execinfo.h>
+#include <unistd.h>
+#endif
 
 // PsyZ names libgpu's RECT differently inside the SDL backend.
 typedef RECT PS1_RECT;
@@ -344,6 +348,14 @@ static void CrashSignalHandler(int sig) {
 
     if (f != NULL) {
         fprintf(f, "Final Fantasy VII PC crash report\nSignal: %d\n", sig);
+#if defined(__APPLE__) || defined(__linux__)
+        {
+            void* frames[64];
+            int count = backtrace(frames, 64);
+            fflush(f);
+            backtrace_symbols_fd(frames, count, fileno(f));
+        }
+#endif
         fclose(f);
     }
     fprintf(stderr, "final-fantasy-vii-pc: crashed (signal %d). Report written to %s\n", sig, s_CrashLogPath);

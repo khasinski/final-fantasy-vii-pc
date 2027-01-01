@@ -1,0 +1,13 @@
+// magic_dive (PAL_ES): written by tools/port/gen_versions.py.
+OVERLAY(magic_dive, 0x801B0000, 0x1CFDC, 0x1DCBF589)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0088, MagicDrawFlash)
+ENTRY(0x801B01AC, MagicDrawSpark)
+DISC_ASSET(0x00CA4, g_MagicTexture, 0x7FC0)
+DISC_ASSET(0x08C64, g_DiveBurstModel, 0x1584)
+DISC_ASSET(0x0AA50, g_MagicEntryData, 0x2550)
+STATE(g_DiveBurstModel, 0x1584)
+STATE(g_MagicEntryData, 0x2550)
+STATE(g_MagicPages, 0x30000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x7FC0)

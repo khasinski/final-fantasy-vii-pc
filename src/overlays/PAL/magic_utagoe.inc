@@ -1,0 +1,13 @@
+// magic_utagoe (PAL): written by tools/port/gen_versions.py.
+OVERLAY(magic_utagoe, 0x801B0000, 0x1C854, 0x9A90563A)
+ENTRY(0x801B0000, MagicSelectPage)
+ENTRY(0x801B0054, MagicDispatch)
+ENTRY(0x801B0074, MagicDrawNote)
+DISC_ASSET(0x00794, g_MagicTexture, 0x4040)
+STATE(g_MagicCaster, 0x4)
+STATE(g_MagicCasterPos, 0x8)
+STATE(g_MagicPageTask, 0x8)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTargets, 0x4)
+STATE(g_MagicTexture, 0x4040)

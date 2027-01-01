@@ -3,6 +3,8 @@
 
 import argparse
 import json
+import os
+import shutil
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -21,18 +23,26 @@ class Handler(BaseHTTPRequestHandler):
             body = json.dumps(catalog, indent=2).encode()
             kind = "application/json"
         elif path == "/" + ARCHIVE:
-            body = (OUTPUT / ARCHIVE).read_bytes()
-            kind = "application/zip"
+            # Keep one descriptor across catalog refreshes and avoid a
+            # single large sendall, which can exhaust macOS socket buffers.
+            with (OUTPUT / ARCHIVE).open("rb") as stream:
+                self.headers_for("application/zip", os.fstat(stream.fileno()).st_size)
+                if self.command != "HEAD":
+                    shutil.copyfileobj(stream, self.wfile, length=64 * 1024)
+            return
         else:
             self.send_error(404)
             return
-        self.send_response(200)
-        self.send_header("Content-Type", kind)
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
+        self.headers_for(kind, len(body))
         if self.command != "HEAD":
             self.wfile.write(body)
+
+    def headers_for(self, kind, size):
+        self.send_response(200)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(size))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
 
     do_HEAD = do_GET
 

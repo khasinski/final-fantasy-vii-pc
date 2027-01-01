@@ -1,0 +1,11 @@
+// magic_magma (USA): written by tools/port/gen_versions.py.
+OVERLAY(magic_magma, 0x801B0000, 0x1A9BC, 0xB7E1107B)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicFlipPage)
+ENTRY(0x801B008C, MagicAddParticle)
+DISC_ASSET(0x008A0, g_MagicTexture, 0x4C0)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicParticles, 0x1C20)
+STATE(g_MagicPathStart, 0x8)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x4C0)

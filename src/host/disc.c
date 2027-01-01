@@ -159,29 +159,71 @@ done:
 
 static u32 Read32(const u8* p) { return p[0] | p[1] << 8 | p[2] << 16 | (u32)p[3] << 24; }
 
-s32 HostDiscFindFile(const char* name, u32* size) {
+static s32 FindInDirectory(s32 folder, u32 dirSize, const char* part, size_t partLen, u32* outSize) {
     u8 sector[DISC_SECTOR_SIZE];
     const u8* data = sector + DISC_DATA_OFFSET;
-    size_t length = strlen(name);
-    s32 folder;
-    s32 count;
+    s32 count = (s32)((dirSize + 2047) / 2048);
     u32 i;
 
-    if (!HostDiscReadSector(VOLUME_SECTOR, sector) || memcmp(data + 1, "CD001", 5) != 0) {
-        return -1;
-    }
-    folder = Read32(data + ROOT_RECORD + 2);
-    count = (Read32(data + ROOT_RECORD + 10) + 2047) / 2048;
     for (; count > 0; count--, folder++) {
         if (!HostDiscReadSector(folder, sector)) {
             return -1;
         }
         for (i = 0; i < 2048 && data[i] != 0; i += data[i]) {
-            if (data[i + 32] >= length && memcmp(data + i + 33, name, length) == 0) {
-                *size = Read32(data + i + 10);
-                return Read32(data + i + 2);
+            u8 nameLen = data[i + 32];
+
+            if ((nameLen == partLen || (nameLen > partLen && data[i + 33 + partLen] == ';')) &&
+                SDL_strncasecmp((const char*)(data + i + 33), part, partLen) == 0) {
+                *outSize = Read32(data + i + 10);
+                return (s32)Read32(data + i + 2);
             }
         }
+    }
+    return -1;
+}
+
+s32 HostDiscFindFile(const char* name, u32* size) {
+    u8 sector[DISC_SECTOR_SIZE];
+    const u8* data = sector + DISC_DATA_OFFSET;
+    const char* p = name;
+    s32 folder;
+    u32 dirSize;
+
+    if (name == NULL || *name == '\0' || !HostDiscReadSector(VOLUME_SECTOR, sector) ||
+        memcmp(data + 1, "CD001", 5) != 0) {
+        return -1;
+    }
+    folder = (s32)Read32(data + ROOT_RECORD + 2);
+    dirSize = Read32(data + ROOT_RECORD + 10);
+    while (*p == '/' || *p == '\\') {
+        p++;
+    }
+    while (*p != '\0') {
+        const char* sep = p;
+        size_t partLen;
+        u32 entrySize = 0;
+        s32 entryLba;
+
+        while (*sep != '\0' && *sep != '/' && *sep != '\\') {
+            sep++;
+        }
+        partLen = (size_t)(sep - p);
+        entryLba = FindInDirectory(folder, dirSize, p, partLen, &entrySize);
+        if (entryLba < 0) {
+            return -1;
+        }
+        p = sep;
+        while (*p == '/' || *p == '\\') {
+            p++;
+        }
+        if (*p == '\0') {
+            if (size != NULL) {
+                *size = entrySize;
+            }
+            return entryLba;
+        }
+        folder = entryLba;
+        dirSize = entrySize;
     }
     return -1;
 }

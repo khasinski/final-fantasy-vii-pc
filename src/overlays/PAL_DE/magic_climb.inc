@@ -1,0 +1,13 @@
+// magic_climb (PAL_DE): written by tools/port/gen_versions.py.
+OVERLAY(magic_climb, 0x801B0000, 0x66E8, 0xBD34FC29)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B08B4, MagicUpdateAttack)
+DISC_ASSET(0x00BBC, g_MagicTexture, 0x4040)
+DISC_ASSET(0x04DFC, g_MagicEntryData, 0x18C4)
+STATE(g_MagicCaster, 0x4)
+STATE(g_MagicEntryData, 0x18C4)
+STATE(g_MagicPages, 0x60000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTargets, 0x4)
+STATE(g_MagicTexture, 0x4040)
+STATE(g_MagicTrail, 0x3C0)

@@ -1,0 +1,12 @@
+// magic_koudan1 (PAL): written by tools/port/gen_versions.py.
+OVERLAY(magic_koudan1, 0x801B0000, 0x333D8, 0xB543E98C)
+ENTRY(0x801B0030, MagicDispatch)
+ENTRY(0x801B0050, MagicFlipPage)
+ENTRY(0x801B01B0, MagicDrawShot)
+DISC_ASSET(0x00B6C, g_MagicTexture, 0x1A240)
+DISC_ASSET(0x1ADAC, g_Koudan1PulseDiscModel, 0x1D4)
+STATE(g_Koudan1PulseDiscModel, 0x1D4)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicShotCount, 0x2)
+STATE(g_MagicTexture, 0x1A240)

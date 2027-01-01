@@ -1,0 +1,13 @@
+// magic_trainn (PAL_FR): written by tools/port/gen_versions.py.
+OVERLAY(magic_trainn, 0x801B0000, 0x29140, 0x4819E05A)
+ENTRY(0x801B0000, MagicSelectPage)
+ENTRY(0x801B0054, MagicDispatch)
+ENTRY(0x801B0074, MagicDrawOuterPyramid)
+DISC_ASSET(0x006F0, g_MagicTexture, 0x10120)
+DISC_ASSET(0x10810, g_MagicPyramid, 0x924)
+STATE(g_MagicPageTask, 0x8)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicPyramid, 0x924)
+STATE(g_MagicTargets, 0x4)
+STATE(g_MagicTexture, 0x10120)

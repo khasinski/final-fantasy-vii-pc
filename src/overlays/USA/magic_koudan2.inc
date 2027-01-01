@@ -1,0 +1,11 @@
+// magic_koudan2 (USA): written by tools/port/gen_versions.py.
+OVERLAY(magic_koudan2, 0x801B0000, 0x33A70, 0xFC00C763)
+ENTRY(0x801B0030, MagicDispatch)
+ENTRY(0x801B0050, MagicFlipPage)
+ENTRY(0x801B01E4, MagicDrawSpark)
+DISC_ASSET(0x0106C, g_MagicTexture, 0x1A320)
+DISC_ASSET(0x1B38C, g_Koudan2PulseDiscModel, 0x1D4)
+STATE(g_Koudan2PulseDiscModel, 0x1D4)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x1A320)

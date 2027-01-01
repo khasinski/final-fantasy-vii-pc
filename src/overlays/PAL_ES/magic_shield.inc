@@ -1,0 +1,13 @@
+// magic_shield (PAL_ES): written by tools/port/gen_versions.py.
+OVERLAY(magic_shield, 0x801B0000, 0x18F58, 0x7F35AD44)
+ENTRY(0x801B0010, MagicStartBoth)
+ENTRY(0x801B0048, MagicStart)
+ENTRY(0x801B0074, MagicFlipPage)
+ENTRY(0x801B00E0, MagicFlashScreen)
+DISC_ASSET(0x008E4, g_ShieldDiscModel, 0x324)
+DISC_ASSET(0x00C08, g_ShieldDiscModel2, 0x324)
+STATE(g_MagicFlightTime, 0x2)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_ShieldDiscModel, 0x324)
+STATE(g_ShieldDiscModel2, 0x324)

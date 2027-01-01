@@ -9,6 +9,7 @@
 #include "window_picture.h"
 #include <SDL3/SDL.h>
 #include <host/disc.h>
+#include <host/engine.h>
 #include <main/sysmenu.h>
 #include <savevars.h>
 #include <psyz/audio.h>
@@ -94,12 +95,14 @@ static s32 CountRows(void) {
     if (s_Menu.page == PAGE_GRAPHICS) {
         return s_FirstSetting[s_Menu.page + 1] - s_FirstSetting[s_Menu.page] + 2;
     }
-    return s_FirstSetting[s_Menu.page + 1] - s_FirstSetting[s_Menu.page] + (s_Menu.page == PAGE_GAME);
+    return s_FirstSetting[s_Menu.page + 1] - s_FirstSetting[s_Menu.page] + (s_Menu.page == PAGE_GAME ? 2 : 0);
 }
 
 static s32 IsFastForwardRow(s32 row) { return s_Menu.page == PAGE_CONTROLS && row == LEN(s_ControlRows); }
 
-static s32 IsFolderRow(s32 row) { return s_Menu.page == PAGE_GAME && row == CountRows() - 1; }
+static s32 IsFolderRow(s32 row) { return s_Menu.page == PAGE_GAME && row == CountRows() - 2; }
+
+static s32 IsSaveEditorRow(s32 row) { return s_Menu.page == PAGE_GAME && row == CountRows() - 1; }
 
 static s32 IsHdDownloadRow(s32 row) { return s_Menu.page == PAGE_GRAPHICS && row == CountRows() - 2; }
 
@@ -180,6 +183,9 @@ static void DrawRow(s32 y, s32 row) {
         if (IsFolderRow(row)) {
             MenuArtText(40, y, "Memory cards", TEXT_CYAN);
             MenuArtText(VALUE_X, y, "Open folder", TEXT_WHITE);
+        } else if (IsSaveEditorRow(row)) {
+            MenuArtText(40, y, "Save editor", TEXT_CYAN);
+            MenuArtText(VALUE_X, y, "Open", TEXT_WHITE);
         } else if (IsHdDownloadRow(row)) {
             char label[32];
             MenuArtText(40, y, "HD pack", TEXT_CYAN);
@@ -270,6 +276,9 @@ static const char* GetHelp(void) {
     if (IsFolderRow(s_Menu.row)) {
         return "Your saved games are here.";
     }
+    if (IsSaveEditorRow(s_Menu.row)) {
+        return "Opens ff7-save-editor for your memory cards.";
+    }
     if (IsHdDownloadRow(s_Menu.row) || IsHdVerifyRow(s_Menu.row)) {
         const char* status = HdDownloaderStatus();
         if (status != NULL && *status != '\0') {
@@ -354,6 +363,53 @@ static void OpenCardFolder(void) {
     }
 }
 
+static void OpenSaveEditor(void) {
+#ifdef _WIN32
+    static const char* const kCandidates[] = {
+        "ff7-save-editor.exe",
+        "save-editor\\target\\release\\ff7-save-editor.exe",
+        "..\\save-editor\\target\\release\\ff7-save-editor.exe",
+    };
+#else
+    static const char* const kCandidates[] = {
+        "ff7-save-editor",
+        "save-editor/target/release/ff7-save-editor",
+        "../save-editor/target/release/ff7-save-editor",
+        "../../save-editor/target/release/ff7-save-editor",
+    };
+#endif
+    const char* base = SDL_GetBasePath();
+    const char* cards = MemoryCardFolder();
+    char found[2048] = "";
+    const char* args[3];
+    size_t i;
+
+    for (i = 0; i < LEN(kCandidates) && found[0] == '\0'; i++) {
+        char probe[2048];
+        if (base != NULL && *base != '\0') {
+            snprintf(probe, sizeof(probe), "%s%s", base, kCandidates[i]);
+            if (SDL_GetPathInfo(probe, NULL)) {
+                snprintf(found, sizeof(found), "%s", probe);
+                break;
+            }
+        }
+        if (SDL_GetPathInfo(kCandidates[i], NULL)) {
+            snprintf(found, sizeof(found), "%s", kCandidates[i]);
+            break;
+        }
+    }
+    if (found[0] == '\0') {
+        s_Menu.notice = "Put ff7-save-editor beside the game.";
+        return;
+    }
+    args[0] = found;
+    args[1] = (cards != NULL && *cards != '\0') ? cards : NULL;
+    args[2] = NULL;
+    if (SDL_CreateProcess(args, false) == NULL) {
+        s_Menu.notice = "Could not start ff7-save-editor.";
+    }
+}
+
 static void ChangeSetting(s32 step, s32 wrap) {
     SettingId id = s_FirstSetting[s_Menu.page] + s_Menu.row;
     s32 count = g_SettingInfos[id].numChoices;
@@ -396,7 +452,7 @@ static void FinishChoosing(void) {
     }
     s_Menu.picking = 0;
     s_Menu.dirty = 1;
-    s_Menu.notice = result == PICKER_NO_DISC  ? "No disc of the USA version is among these files."
+    s_Menu.notice = result == PICKER_NO_DISC  ? "No supported Final Fantasy VII disc is among these files."
                     : result == PICKER_FAILED ? "The window for files does not open."
                                               : NULL;
     if (result == PICKER_DONE) {
@@ -407,7 +463,7 @@ static void FinishChoosing(void) {
 
 static void ConfirmDiscRow(s32 sure) {
     s32 disc = s_Menu.row + 1;
-    s32 needed = Savemap.memory_bank_4[BANK4_DISC_NUMBER];
+    s32 needed = (g_GameEngine != NULL && g_GameEngine->storyDisc != NULL) ? *g_GameEngine->storyDisc : 0;
 
     if (disc > NUM_DISCS || GetDiscPath(disc) == NULL) {
         ChooseFiles();
@@ -501,6 +557,10 @@ static void HandleInput(Input input) {
         } else if (IsFolderRow(s_Menu.row)) {
             if (input == INPUT_CONFIRM) {
                 OpenCardFolder();
+            }
+        } else if (IsSaveEditorRow(s_Menu.row)) {
+            if (input == INPUT_CONFIRM) {
+                OpenSaveEditor();
             }
         } else if (IsHdDownloadRow(s_Menu.row)) {
             if (input == INPUT_CONFIRM) {

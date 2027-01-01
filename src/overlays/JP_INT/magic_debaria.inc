@@ -1,0 +1,13 @@
+// magic_debaria (JP_INT): written by tools/port/gen_versions.py.
+OVERLAY(magic_debaria, 0x801B0000, 0x1DB24, 0x80BE41FD)
+ENTRY(0x801B0000, MagicSelectPage)
+ENTRY(0x801B0D4C, MagicDispatch)
+DISC_ASSET(0x0136C, g_MagicBarrierModel, 0x65C)
+DISC_ASSET(0x019C8, g_MagicFlashModel, 0x924)
+STATE(g_MagicBarrierCount, 0x4)
+STATE(g_MagicBarrierModel, 0x65C)
+STATE(g_MagicFlashModel, 0x924)
+STATE(g_MagicPageTask, 0x8)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicShards, 0x9A7A00)

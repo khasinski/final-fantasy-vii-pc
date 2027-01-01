@@ -1,6 +1,56 @@
+diff --git a/psyz/src/platform/sdl3_draw.h b/psyz/src/platform/sdl3_draw.h
+index 08c87a5..97c3a82 100644
+--- a/psyz/src/platform/sdl3_draw.h
++++ b/psyz/src/platform/sdl3_draw.h
+@@ -163,6 +163,22 @@ static void Draw_EnqueueBuffer(int vertices, int indices) {
+ // real hardware use XY coords as signed 11-bit
+ static short s11(short v) { return (short)(((v & 0x7FF) ^ 1024) - 1024); }
+ 
++// The GPU leaves out a triangle that is wider than 1023 or higher than 511 pixels. That happens to coordinates that went
++// over the end of the 11 bits.
++static void DropTooLargeTriangles(int indices) {
++    for (int i = 0; i < indices; i += 3) {
++        const Vertex* a = &vertex_cur[index_cur[i] - n_vertices];
++        const Vertex* b = &vertex_cur[index_cur[i + 1] - n_vertices];
++        const Vertex* c = &vertex_cur[index_cur[i + 2] - n_vertices];
++
++        if (abs(a->x - b->x) > 1023 || abs(b->x - c->x) > 1023 ||
++            abs(c->x - a->x) > 1023 || abs(a->y - b->y) > 511 ||
++            abs(b->y - c->y) > 511 || abs(c->y - a->y) > 511) {
++            index_cur[i + 1] = index_cur[i + 2] = index_cur[i];
++        }
++    }
++}
++
+ static int writePacket(Vertex* v, int code, int n, u_long* packet, u16* pOut) {
+     int w;
+     if (!n) {
+diff --git a/psyz/src/platform/sdl3_gl.c b/psyz/src/platform/sdl3_gl.c
+index 75775ef..cabe083 100644
+--- a/psyz/src/platform/sdl3_gl.c
++++ b/psyz/src/platform/sdl3_gl.c
+@@ -1390,6 +1390,8 @@ int Draw_PushPrim(u_long* packets, int max_len) {
+                 clut = -1;
+                 tpage = cur_tpage | TPAGE_NOTEXTURE;
+             } else {
++                // as on the PS1: sprites after a textured polygon use its texture page
++                cur_tpage = tpage & 0x1FF;
+                 tpage = (u16)((tpage & 0x1FF) | ExtraTextureBits(tpage));
+             }
+             if (CanPolyDither(isGouraud, isTextured, isShadeTex)) {
+@@ -1412,6 +1414,7 @@ int Draw_PushPrim(u_long* packets, int max_len) {
+             SetPolygonAttributes(vertex_cur);
+             for (int i = 0; i < nVertices; ++i)
+                 SET_TC(&vertex_cur[i], tpage | TPAGE_POLYGON, clut);
++            DropTooLargeTriangles(nIndices);
+             Draw_EnqueueBuffer(nVertices, nIndices);
+         } else {
+             // shouldn't happen on a normal PSX application
+diff --git a/psyz/src/platform/sdl3_gpu.c b/psyz/src/platform/sdl3_gpu.c
+index 46b3daf..9c6eb53 100644
 --- a/psyz/src/platform/sdl3_gpu.c
 +++ b/psyz/src/platform/sdl3_gpu.c
-@@ -431,6 +431,8 @@
+@@ -431,6 +431,8 @@ unsigned long long Psyz_GpuGetInterpolatedPresentCount(void) {
  /* Admission is transactional: failed allocation/copy leaves normal VRAM intact
   * and reports original cadence through the actual getter. No resolution bump.
   */
@@ -9,7 +59,7 @@
  static bool InterpEnsureTarget(void) {
      if (!device || UseSoftwareBackend())
          return false;
-@@ -454,6 +456,7 @@
+@@ -454,6 +456,7 @@ static bool InterpEnsureTarget(void) {
      SDL_GPUTexture* candidate = SDL_CreateGPUTexture(device, &info);
      if (!candidate)
          return false;
@@ -17,11 +67,10 @@
      SDL_GPUCommandBuffer* cmd = AcquireCmd();
      SDL_GPUCopyPass* copy = cmd ? SDL_BeginGPUCopyPass(cmd) : NULL;
      if (!copy) {
-@@ -2467,7 +2470,94 @@
-         SDL_BlitGPUTexture(cmd, &blit);
+@@ -2468,6 +2471,92 @@ static void SyncNativeVramToScaled(int x, int y, int w, int h) {
      }
  }
-+
+ 
 +/* Defer and coalesce native-to-scaled VRAM syncs so streams of LoadImage /
 + * ClearImage / MoveImage calls (such as MDEC strips or texture uploads) do not
 + * each open a full-target render pass on scaled_vram_render. */
@@ -30,7 +79,7 @@
 +static int scaled_sync_count = 0;
 +
 +static void ClearScaledSync(void) { scaled_sync_count = 0; }
- 
++
 +static void QueueSyncNativeVramToScaled(int x, int y, int w, int h) {
 +    if ((!scaled_vram_render && !interpolated_vram) || w <= 0 || h <= 0) {
 +        return;
@@ -48,7 +97,9 @@
 +        merged = false;
 +        for (int i = 0; i < scaled_sync_count; ++i) {
 +            SDL_Rect* e = &scaled_sync_rects[i];
-+            /* Merge overlapping or edge-touching rects (e.g. adjacent MDEC strips). */
++            /* Only merge rects whose union adds zero extra pixels (exact
++             * edge-aligned strips or containment). Never expand a bounding box
++             * into adjacent display buffers. */
 +            bool touch_x = r.x <= e->x + e->w && e->x <= r.x + r.w;
 +            bool touch_y = r.y <= e->y + e->h && e->y <= r.y + r.h;
 +            if (touch_x && touch_y) {
@@ -56,27 +107,24 @@
 +                int uy0 = SDL_min(r.y, e->y);
 +                int ux1 = SDL_max(r.x + r.w, e->x + e->w);
 +                int uy1 = SDL_max(r.y + r.h, e->y + e->h);
-+                r = (SDL_Rect){ux0, uy0, ux1 - ux0, uy1 - uy0};
-+                scaled_sync_rects[i] = scaled_sync_rects[--scaled_sync_count];
-+                merged = true;
-+                break;
++                int uw = ux1 - ux0;
++                int uh = uy1 - uy0;
++                bool contained = (uw == r.w && uh == r.h) || (uw == e->w && uh == e->h);
++                bool strip_x = (r.y == e->y && r.h == e->h);
++                bool strip_y = (r.x == e->x && r.w == e->w);
++                if (contained || strip_x || strip_y) {
++                    r = (SDL_Rect){ux0, uy0, uw, uh};
++                    scaled_sync_rects[i] = scaled_sync_rects[--scaled_sync_count];
++                    merged = true;
++                    break;
++                }
 +            }
 +        }
 +    }
 +    if (scaled_sync_count >= MAX_SCALED_SYNC_RECTS) {
-+        int ux0 = r.x, uy0 = r.y, ux1 = r.x + r.w, uy1 = r.y + r.h;
-+        for (int i = 0; i < scaled_sync_count; ++i) {
-+            SDL_Rect* e = &scaled_sync_rects[i];
-+            ux0 = SDL_min(ux0, e->x);
-+            uy0 = SDL_min(uy0, e->y);
-+            ux1 = SDL_max(ux1, e->x + e->w);
-+            uy1 = SDL_max(uy1, e->y + e->h);
-+        }
-+        scaled_sync_rects[0] = (SDL_Rect){ux0, uy0, ux1 - ux0, uy1 - uy0};
-+        scaled_sync_count = 1;
-+    } else {
-+        scaled_sync_rects[scaled_sync_count++] = r;
++        FlushScaledSync(NULL);
 +    }
++    scaled_sync_rects[scaled_sync_count++] = r;
 +}
 +
 +static void FlushScaledSync(const SDL_Rect* region) {
@@ -112,7 +160,7 @@
  static void ReleaseTransientDisplayTextures(void) {
      if (!device)
          return;
-@@ -2513,27 +2603,21 @@
+@@ -2513,27 +2602,21 @@ static bool CreateScaledVramTarget(unsigned n) {
          .num_levels = 1,
      };
      SDL_GPUTexture* render = SDL_CreateGPUTexture(device, &info);
@@ -145,7 +193,7 @@
      SDL_WaitForGPUIdle(device);
      return true;
  }
-@@ -2618,6 +2702,7 @@
+@@ -2618,6 +2701,7 @@ static void ApplyPendingInternalRes(void) {
          ReleaseTransientDisplayTextures();
          SDL_ReleaseGPUTexture(device, scaled_vram_render);
          scaled_vram_render = NULL;
@@ -153,7 +201,7 @@
          if (scaled_blend_sample) {
              SDL_ReleaseGPUTexture(device, scaled_blend_sample);
              scaled_blend_sample = NULL;
-@@ -2983,34 +3068,7 @@
+@@ -2983,34 +3067,7 @@ static SDL_GPUTexture* PrepareRgb24Display(void) {
   */
  static SDL_GPUBlitRegion PrepareDisplayTexture(
      SDL_GPUCommandBuffer* cmd, SDL_GPUBlitRegion src) {
@@ -189,7 +237,7 @@
          Uint32 width = src.w / 2, height = src.h / 2;
          if (!antialias_display || antialias_width != width ||
              antialias_height != height) {
-@@ -3031,6 +3089,8 @@
+@@ -3031,6 +3088,8 @@ static SDL_GPUBlitRegion PrepareDisplayTexture(
              antialias_height = antialias_display ? height : 0;
          }
          if (antialias_display) {
@@ -198,7 +246,7 @@
              const SDL_GPUBlitInfo resolve = {
                  .source = src,
                  .destination = {.texture = antialias_display,
-@@ -3039,10 +3099,37 @@
+@@ -3039,10 +3098,37 @@ static SDL_GPUBlitRegion PrepareDisplayTexture(
                  .load_op = SDL_GPU_LOADOP_DONT_CARE,
                  .filter = SDL_GPU_FILTER_LINEAR};
              SDL_BlitGPUTexture(cmd, &resolve);
@@ -237,7 +285,7 @@
      return src;
  }
  
-@@ -3470,6 +3557,15 @@
+@@ -3470,6 +3556,15 @@ static void PlatformBackend_Present(void) {
  
      Draw_FlushBuffer();
      ApplyPendingInternalRes();
@@ -253,7 +301,7 @@
      bool can_present = swapchain_ok && !present_skip;
      if (!ws_capture_active && !hidden_gpu_renderer &&
          !SDL_strcmp(SDL_GetGPUDeviceDriver(device), "direct3d12") &&
-@@ -4226,6 +4322,13 @@
+@@ -4226,6 +4321,13 @@ unsigned char* Psyz_VideoAllocRenderedFrame(int* w, int* h) {
              SDL_ReleaseGPUTransferBuffer(device, transfer);
          return NULL;
      }
@@ -267,7 +315,7 @@
      SDL_GPUCommandBuffer* cmd = AcquireCmd();
      if (!cmd) {
          free(pixels);
-@@ -4301,6 +4404,11 @@
+@@ -4301,6 +4403,11 @@ static void UpdateScissor() {
      if (!sdl3_window || !InitPlatform()) {
          return;
      }
@@ -279,7 +327,25 @@
      Draw_FlushBuffer();
  
      scissor_rect.x = draw_area_start.x;
-@@ -5417,8 +5525,6 @@
+@@ -4894,6 +5001,9 @@ int Draw_PushPrim(u_long* packets, int max_len) {
+             if (!isTextured) {
+                 clut = -1;
+                 tpage = cur_tpage | TPAGE_NOTEXTURE;
++            } else {
++                // as on the PS1: sprites after a textured polygon use its texture page
++                cur_tpage = tpage & 0x1FF;
+             }
+             if (CanPolyDither(isGouraud, isTextured, isShadeTex)) {
+                 tpage |= TPAGE_DITHER;
+@@ -5118,6 +5228,7 @@ int Draw_PushPrim(u_long* packets, int max_len) {
+             for (int i = 0; i < nVertices; ++i) {
+                 SET_TC(&vertex_cur[i], tpage | TPAGE_POLYGON, clut);
+             }
++            DropTooLargeTriangles(nIndices);
+             Draw_EnqueueBuffer(nVertices, nIndices);
+         } else {
+             // shouldn't happen on a normal PSX application
+@@ -5413,8 +5524,6 @@ void Draw_SetOffset(int x, int y) {
          software_rasterizer.offset(x, y);
          return;
      }
@@ -288,7 +354,7 @@
      x = x % VRAM_W;
      y = y % VRAM_H;
      if (x < 0) {
-@@ -5427,6 +5533,10 @@
+@@ -5423,6 +5532,10 @@ void Draw_SetOffset(int x, int y) {
      if (y < 0) {
          y += VRAM_H;
      }
@@ -299,7 +365,7 @@
      draw_offset.x = x;
      draw_offset.y = y;
  }
-@@ -5494,7 +5604,7 @@
+@@ -5490,7 +5603,7 @@ void Draw_ClearImage(PS1_RECT* rect, u_char r, u_char g, u_char b) {
      SDL_DrawGPUPrimitives(pass, 4, 1, 0, 0);
      SDL_EndGPURenderPass(pass);
      MarkVramDirty((SDL_Rect){rect->x, rect->y, rect->w, rect->h});
@@ -308,7 +374,7 @@
  }
  
  bool Psyz_BlitToScaledVram_SDL3GPU(
-@@ -5510,6 +5620,10 @@
+@@ -5506,6 +5619,10 @@ bool Psyz_BlitToScaledVram_SDL3GPU(
          return false;
      }
      Draw_FlushBuffer();
@@ -319,7 +385,7 @@
      const bool blit_scaled = scaled_vram_render && internal_res > 1u;
      const bool blit_interp =
          interpolated_vram && interpolated_scale == internal_res &&
-@@ -5619,7 +5733,7 @@
+@@ -5615,7 +5732,7 @@ void Draw_LoadImage(PS1_RECT* rect, u_long* p) {
      int max_y = SDL_max(480, SDL_max(display_area.y + display_size.y,
                                       scissor_rect.y + scissor_rect.h));
      if (rect->x < max_x && rect->y < max_y) {
@@ -328,16 +394,41 @@
              rect->x, rect->y, SDL_min(rect->w, max_x - rect->x),
              SDL_min(rect->h, max_y - rect->y));
      }
-@@ -5770,7 +5884,7 @@
+@@ -5763,10 +5880,32 @@ void Draw_MoveImage(PS1_RECT* rect, unsigned int x, unsigned int y) {
+                 copy, &src, &dst, (Uint32)copy_w, 1, 1, false);
+         }
+     }
++    bool scaled_copied = false;
++    if (scaled_vram_render && scaled_blend_sample && internal_res > 1) {
++        const Uint32 s = (Uint32)internal_res;
++        const SDL_GPUTextureLocation s_src = {.texture = scaled_vram_render,
++                                              .x = (Uint32)src_x * s,
++                                              .y = (Uint32)src_y * s};
++        const SDL_GPUTextureLocation s_bounce = {.texture = scaled_blend_sample,
++                                                 .x = (Uint32)src_x * s,
++                                                 .y = (Uint32)src_y * s};
++        const SDL_GPUTextureLocation s_dst = {.texture = scaled_vram_render,
++                                              .x = (Uint32)dst_x * s,
++                                              .y = (Uint32)dst_y * s};
++        SDL_CopyGPUTextureToTexture(copy, &s_src, &s_bounce,
++                                    (Uint32)copy_w * s, (Uint32)copy_h * s, 1,
++                                    false);
++        SDL_CopyGPUTextureToTexture(copy, &s_bounce, &s_dst,
++                                    (Uint32)copy_w * s, (Uint32)copy_h * s, 1,
++                                    false);
++        scaled_copied = true;
++    }
      SDL_EndGPUCopyPass(copy);
      MarkVramDirty((SDL_Rect){dst_x, dst_y, copy_w, copy_h});
      MarkVramDirty((SDL_Rect){src_x, src_y, copy_w, copy_h});
 -    SyncNativeVramToScaled(dst_x, dst_y, copy_w, copy_h);
-+    QueueSyncNativeVramToScaled(dst_x, dst_y, copy_w, copy_h);
++    if (!scaled_copied) {
++        QueueSyncNativeVramToScaled(dst_x, dst_y, copy_w, copy_h);
++    }
  }
  
  void Draw_ResetBuffer(void) {
-@@ -5920,6 +6034,9 @@
+@@ -5916,6 +6055,9 @@ void Draw_FlushBuffer(void) {
      if (n_vertices == 0) {
          return;
      }
@@ -347,7 +438,7 @@
      SDL_GPUCommandBuffer* cmd = AcquireCmd();
      if (!cmd) {
  #ifdef PE_PS5_GPU_NATIVE
-@@ -6072,6 +6189,131 @@
+@@ -6068,6 +6210,131 @@ void Draw_FlushBuffer(void) {
          const float grid_scale_x = GetDrawGridXScale();
          const u32 dither_origin = WidescreenDitherOrigin(
              sub_x * grid_scale_x * ws_squeeze, sub_y, target_scale);
@@ -479,7 +570,7 @@
          int start = 0;
          while (start < n_indices) {
              bool semi = vertex_buf[index_buf[start]].a != 0xFF;
-@@ -6337,6 +6579,7 @@
+@@ -6333,6 +6600,7 @@ int Psyz_StateGpuRestore(const unsigned char* in, size_t bytes) {
      MarkVramDirty((SDL_Rect){0, 0, VRAM_W, VRAM_H});
      /* Rebuild derived high-resolution surface from native VRAM. Exact prior
       * high-res pixels are NOT restored. */
@@ -487,3 +578,60 @@
      SyncNativeVramToScaled(0, 0, VRAM_W, VRAM_H);
      if (!SubmitCmdAndWait() || !SDL_WaitForGPUIdle(device))
          return 0;
+diff --git a/psyz/src/platform/sdl3_software.c b/psyz/src/platform/sdl3_software.c
+index ce0b82a..dafac6d 100644
+--- a/psyz/src/platform/sdl3_software.c
++++ b/psyz/src/platform/sdl3_software.c
+@@ -534,6 +534,16 @@ static SwVertex VertexXY(u32 word, u32 color) {
+     return v;
+ }
+ 
++// The GPU leaves out a triangle that is wider than 1023 or higher than 511
++// pixels. That happens to coordinates that went over the end of the 11 bits.
++static bool TooLarge(u32 a, u32 b, u32 c) {
++    int ax = Sign11(a), bx = Sign11(b), cx = Sign11(c);
++    int ay = Sign11(a >> 16), by = Sign11(b >> 16), cy = Sign11(c >> 16);
++
++    return abs(ax - bx) > 1023 || abs(bx - cx) > 1023 || abs(cx - ax) > 1023 ||
++           abs(ay - by) > 511 || abs(by - cy) > 511 || abs(cy - ay) > 511;
++}
++
+ static void DrawLine(SwVertex a, SwVertex b, bool semi, u16 tpage) {
+     WideLine(a, b, semi, tpage);
+     int dx = abs(b.x - a.x);
+@@ -889,10 +899,12 @@ static int Software_PushPrim(u_long* words, int max_len) {
+             return max_len;
+         }
+         SwVertex v[4] = {0};
++        u32 xy[4] = {0};
+         u16 clut = 0;
+         u16 tpage = cur_tpage;
+         u32 color = words[0];
+         for (int i = 0; i < count && at < max_len; i++) {
++            xy[i] = words[at];
+             v[i] = VertexXY(words[at++], color);
+             if (textured && at < max_len) {
+                 u32 uv = words[at++];
+@@ -902,15 +914,19 @@ static int Software_PushPrim(u_long* words, int max_len) {
+                     clut = uv >> 16;
+                 } else if (i == 1) {
+                     tpage = uv >> 16;
++                    // as on the PS1: sprites after it use this texture page
++                    cur_tpage = tpage & 0x1ff;
+                 }
+             }
+             if (gouraud && i + 1 < count && at < max_len) {
+                 color = words[at++];
+             }
+         }
+-        RasterTriangle(v[0], v[1], v[2], textured, raw_texture, semi, gouraud,
+-                       tpage, clut, false, false);
+-        if (count == 4) {
++        if (!TooLarge(xy[0], xy[1], xy[2])) {
++            RasterTriangle(v[0], v[1], v[2], textured, raw_texture, semi,
++                           gouraud, tpage, clut, false, false);
++        }
++        if (count == 4 && !TooLarge(xy[1], xy[3], xy[2])) {
+             RasterTriangle(v[1], v[3], v[2], textured, raw_texture, semi,
+                            gouraud, tpage, clut, false, false);
+         }

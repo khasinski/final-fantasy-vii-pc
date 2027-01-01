@@ -1,0 +1,12 @@
+// magic_gesui (JP_INT): written by tools/port/gen_versions.py.
+OVERLAY(magic_gesui, 0x801B0000, 0x2B110, 0x4279878F)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicDispatchAlternate)
+ENTRY(0x801B0040, MagicFlipPage)
+ENTRY(0x801B01AC, MagicMirrorTexels)
+DISC_ASSET(0x00E9C, g_MagicTexture, 0x10060)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicSineTable, 0x2000)
+STATE(g_MagicTargets, 0x2)
+STATE(g_MagicTexture, 0x10060)

@@ -1,0 +1,12 @@
+// magic_slipl (PAL): written by tools/port/gen_versions.py.
+OVERLAY(magic_slipl, 0x801B0000, 0x20E6C, 0x448B0D44)
+ENTRY(0x801B0000, MagicSelectPage)
+ENTRY(0x801B0054, MagicDispatch)
+ENTRY(0x801B0074, MagicDrawStar)
+DISC_ASSET(0x008C0, g_MagicTexture, 0x80A0)
+DISC_ASSET(0x08960, g_MagicStar, 0x4D4)
+STATE(g_MagicPageTask, 0x8)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicStar, 0x4D4)
+STATE(g_MagicTexture, 0x80A0)

@@ -1,0 +1,12 @@
+// magic_todo (PAL_ES_REV1): written by tools/port/gen_versions.py.
+OVERLAY(magic_todo, 0x801B0000, 0x1F780, 0x2FE6A43A)
+ENTRY(0x801B0000, MagicSelectPage)
+ENTRY(0x801B0054, MagicDispatch)
+ENTRY(0x801B0074, MagicDrawPuffs)
+DISC_ASSET(0x0058C, g_MagicTexture, 0x6040)
+STATE(g_MagicNextPuff, 0x4)
+STATE(g_MagicPageTask, 0x8)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicPuffs, 0xDE0)
+STATE(g_MagicTexture, 0x6040)

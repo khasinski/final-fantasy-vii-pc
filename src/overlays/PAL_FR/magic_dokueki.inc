@@ -1,0 +1,9 @@
+// magic_dokueki (PAL_FR): written by tools/port/gen_versions.py.
+OVERLAY(magic_dokueki, 0x801B0000, 0x28D38, 0xE192D9DD)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicFlipPage)
+ENTRY(0x801B008C, MagicDrawCloud)
+DISC_ASSET(0x008DC, g_MagicTexture, 0x10060)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x10060)

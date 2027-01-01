@@ -1,0 +1,13 @@
+// magic_kusai (PAL): written by tools/port/gen_versions.py.
+OVERLAY(magic_kusai, 0x801B0000, 0x1F77C, 0x8C1BD669)
+ENTRY(0x801B0000, MagicSelectPage)
+ENTRY(0x801B0054, MagicDispatch)
+ENTRY(0x801B0074, MagicDrawPuffs)
+DISC_ASSET(0x00584, g_MagicTexture, 0x6040)
+STATE(g_MagicNextPuff, 0x4)
+STATE(g_MagicPageTask, 0x8)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicPuffs, 0xDE0)
+STATE(g_MagicTargets, 0x4)
+STATE(g_MagicTexture, 0x6040)

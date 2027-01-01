@@ -1,6 +1,7 @@
 //! PSYQ=3.3
 
 #include "highway_private.h"
+#include <host/enhancements.h>
 
 // Without its parameters, because the original calls it here as if it were not declared: it does not convert the
 // arguments to the s16 and the u8 of the definition.
@@ -39,7 +40,11 @@ u8 HighwayDrawFade(HighwayBuffer* db, u8 mode) {
     setRGB0(fade, g_HighwayFadeLevel, g_HighwayFadeLevel, g_HighwayFadeLevel);
     setRGB1(fade, g_HighwayFadeLevel, g_HighwayFadeLevel, g_HighwayFadeLevel);
     setRGB2(fade, g_HighwayFadeLevel, g_HighwayFadeLevel, g_HighwayFadeLevel);
-    setXY4(fade, 0, 0, 0x140, 0, 0, 0xF0, 0x140, 0xF0);
+    if (HostWidescreen()) {
+        setXY4(fade, -120, 0, 440, 0, -120, 0xF0, 440, 0xF0);
+    } else {
+        setXY4(fade, 0, 0, 0x140, 0, 0, 0xF0, 0x140, 0xF0);
+    }
     setRGB3(fade, g_HighwayFadeLevel, g_HighwayFadeLevel, g_HighwayFadeLevel);
     SetSemiTrans(fade, 1);
     addPrim(&db->hudOt[HIGHWAY_HUD_OT_FADE], fade);

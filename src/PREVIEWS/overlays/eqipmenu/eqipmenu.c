@@ -213,7 +213,7 @@ MenuScrollbar g_EquipScrollbar;
 s32 g_EquipItemCount;
 MateriaInfo* g_MateriaMenuInfo;
 s32 g_MateriaCharId;
-#ifdef EQUIP_OWN_POLYS
+#if defined(EQUIP_OWN_POLYS) && !defined(__psyz)
 extern _Alignas(16) u8 g_MateriaPolyBuffer[2][HOST_PACKETS(0x3500)]; // for both frame buffers
 #else
 _Alignas(16) u8 g_MateriaPolyBuffer[2][HOST_PACKETS(0x3500)];
@@ -419,7 +419,7 @@ s32 EQIPMENU_Update(s32 frame) {
     u8* slots;
 
     SysMenuDrawMenuList(g_MenuRenderBufferIndex);
-#ifdef EQUIP_OWN_POLYS
+#if defined(EQUIP_OWN_POLYS) && !defined(__psyz)
     SysMenuSavePoly();
     SysMenuSetPoly(g_MateriaPolyBuffer[g_MenuRenderBufferIndex]);
 #endif
@@ -545,7 +545,7 @@ s32 EQIPMENU_Update(s32 frame) {
         SysMenuDrawString(EQUIP_ACCESSORY_X, 43, SysGetItemName(chars[id].accessory + INV_TYPE_ACCESSORY_START),
                           TEXT_WHITE);
     }
-#ifdef EQUIP_OWN_POLYS
+#if defined(EQUIP_OWN_POLYS) && !defined(__psyz)
     SysMenuRestorePoly();
 #endif
     if (g_EquipState == EQUIP_STATE_LIST) {

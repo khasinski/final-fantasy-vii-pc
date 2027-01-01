@@ -1,0 +1,12 @@
+// magic_jammer (PAL_FR): written by tools/port/gen_versions.py.
+OVERLAY(magic_jammer, 0x801B0000, 0x392E0, 0x7073F26C)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicFlipPage)
+ENTRY(0x801B008C, MagicDrawPuff)
+ENTRY(0x801B01AC, MagicDrawPulse)
+DISC_ASSET(0x00BB0, g_MagicTexture, 0x20240)
+DISC_ASSET(0x20DF0, g_JammerPulseModel, 0x1D4)
+STATE(g_JammerPulseModel, 0x1D4)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x20240)

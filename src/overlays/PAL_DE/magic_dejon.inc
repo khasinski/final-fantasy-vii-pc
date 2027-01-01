@@ -1,0 +1,13 @@
+// magic_dejon (PAL_DE): written by tools/port/gen_versions.py.
+OVERLAY(magic_dejon, 0x801B0000, 0x16C28, 0xA4ECADC0)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicDrawGround)
+DISC_ASSET(0x00E24, g_MagicTexture, 0x140A0)
+DISC_ASSET(0x14F7C, g_DejonPillarModel, 0x1C34)
+STATE(g_DejonPillarModel, 0x1C34)
+STATE(g_MagicCenter, 0x8)
+STATE(g_MagicPages, 0x60000)
+STATE(g_MagicPalettes, 0x1E0)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTargetMask, 0x4)
+STATE(g_MagicTexture, 0x140A0)

@@ -1,0 +1,10 @@
+// magic_boost (PAL_ES_REV1): written by tools/port/gen_versions.py.
+OVERLAY(magic_boost, 0x801B0000, 0xA27C, 0x474DB18E)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B00E0, MagicDrawDust)
+DISC_ASSET(0x004CC, g_MagicTexture, 0x8060)
+DISC_ASSET(0x085F8, g_MagicBattleImpactFrameCount, 0x4)
+DISC_ASSET(0x0868C, g_MagicEntryData, 0x1BD8)
+STATE(g_MagicBattleImpactFrameCount, 0x4)
+STATE(g_MagicEntryData, 0x1BD8)
+STATE(g_MagicTexture, 0x8060)

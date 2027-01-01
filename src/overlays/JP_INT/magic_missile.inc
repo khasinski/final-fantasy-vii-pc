@@ -1,0 +1,13 @@
+// magic_missile (JP_INT): written by tools/port/gen_versions.py.
+OVERLAY(magic_missile, 0x801B0000, 0x319EC, 0xB28D70F1)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicFlipPage)
+ENTRY(0x801B008C, MagicDrawImpact)
+DISC_ASSET(0x00B2C, g_MagicTexture, 0x18160)
+DISC_ASSET(0x18C8C, g_MissileMissileModel, 0xAA4)
+DISC_ASSET(0x1981C, g_MagicImpactFrameCount, 0x4)
+STATE(g_MagicImpactFrameCount, 0x4)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x18160)
+STATE(g_MissileMissileModel, 0xAA4)

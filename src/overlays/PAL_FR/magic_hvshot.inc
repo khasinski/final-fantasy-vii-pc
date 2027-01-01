@@ -1,0 +1,13 @@
+// magic_hvshot (PAL_FR): written by tools/port/gen_versions.py.
+OVERLAY(magic_hvshot, 0x801B0000, 0x5398, 0xD2D2EE88)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0258, MagicDrawSpark)
+DISC_ASSET(0x010AC, g_MagicEntryData, 0x96C)
+DISC_ASSET(0x01A18, g_MagicTexture, 0x3080)
+DISC_ASSET(0x04A98, g_HvshotChargeModel, 0x81C)
+STATE(g_HvshotChargeModel, 0x81C)
+STATE(g_MagicDebrisTumble, 0x640)
+STATE(g_MagicEntryData, 0x96C)
+STATE(g_MagicPages, 0x60000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x3080)

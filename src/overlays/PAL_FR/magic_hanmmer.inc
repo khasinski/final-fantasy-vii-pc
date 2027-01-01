@@ -1,0 +1,10 @@
+// magic_hanmmer (PAL_FR): written by tools/port/gen_versions.py.
+OVERLAY(magic_hanmmer, 0x801B0000, 0x19BF8, 0x51135A4F)
+ENTRY(0x801B0000, MagicSelectPage)
+ENTRY(0x801B0054, MagicDispatch)
+ENTRY(0x801B0074, MagicDrawHammer)
+DISC_ASSET(0x0087C, g_MagicHammer, 0x1364)
+STATE(g_MagicHammer, 0x1364)
+STATE(g_MagicPageTask, 0x8)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)

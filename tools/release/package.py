@@ -66,7 +66,7 @@ def windows_deps(exe, licenses):
                     shutil.copyfile(prefix / "share/licenses" / rel, out)
 
 
-def macos(stage, binary, version, identity, profile, archive):
+def macos(stage, build, binary, version, identity, profile, archive):
     app = stage / f"{TITLE}.app"
     contents = app / "Contents"
     mac = contents / "MacOS"
@@ -74,6 +74,15 @@ def macos(stage, binary, version, identity, profile, archive):
     exe = mac / GAME
     shutil.copy(binary, exe)
     run("strip", "-S", exe)
+    ver_src = build / "versions"
+    ver_dst = mac / "versions"
+    if ver_src.is_dir():
+        ver_dst.mkdir(parents=True, exist_ok=True)
+        for plugin in sorted(ver_src.glob("ff7_*.dylib")):
+            dst = ver_dst / plugin.name
+            shutil.copy(plugin, dst)
+            run("strip", "-S", dst)
+            run("codesign", "--force", "--options", "runtime", "--timestamp", "--sign", identity, dst)
     info = {
         "CFBundleName": TITLE,
         "CFBundleExecutable": GAME,
@@ -86,7 +95,18 @@ def macos(stage, binary, version, identity, profile, archive):
         # Keep portable data beside the signed bundle, outside Contents.
         "SDL_FILESYSTEM_BASE_DIR_TYPE": "parent",
     }
+    icon = ROOT / "tools/release/icon.icns"
+    if icon.is_file():
+        res = contents / "Resources"
+        res.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(icon, res / "icon.icns")
+        info["CFBundleIconFile"] = "icon.icns"
     (contents / "Info.plist").write_bytes(plistlib.dumps(info))
+    editor = ROOT / "save-editor/target/release/ff7-save-editor"
+    if editor.is_file():
+        ed_dst = stage / "ff7-save-editor"
+        shutil.copy(editor, ed_dst)
+        run("codesign", "--force", "--options", "runtime", "--timestamp", "--sign", identity, ed_dst)
     run("codesign", "--force", "--options", "runtime", "--timestamp", "--sign", identity, app)
     run("codesign", "--verify", "--strict", app)
     submission = stage.parent / "submission.zip"
@@ -120,6 +140,7 @@ def main():
         if args.target == "macos-arm64":
             macos(
                 stage,
+                args.build,
                 binary,
                 args.version,
                 os.environ["FF7_SIGN_IDENTITY"],
@@ -130,6 +151,19 @@ def main():
             exe = stage / filename
             shutil.copy(binary, exe)
             run("strip", "--strip-debug", exe)
+            ver_src = args.build / "versions"
+            if ver_src.is_dir():
+                ver_dst = stage / "versions"
+                ver_dst.mkdir(parents=True, exist_ok=True)
+                ext = ".dll" if args.target.startswith("windows") else ".so"
+                for plugin in sorted(ver_src.glob(f"ff7_*{ext}")):
+                    dst = ver_dst / plugin.name
+                    shutil.copy(plugin, dst)
+                    run("strip", "--strip-debug", dst)
+            ext_ed = ".exe" if args.target.startswith("windows") else ""
+            editor = ROOT / f"save-editor/target/release/ff7-save-editor{ext_ed}"
+            if editor.is_file():
+                shutil.copy(editor, stage / editor.name)
             fmt = "gztar"
             if args.target.startswith("windows"):
                 windows_deps(exe, stage / "licenses")

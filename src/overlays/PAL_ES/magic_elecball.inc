@@ -1,0 +1,11 @@
+// magic_elecball (PAL_ES): written by tools/port/gen_versions.py.
+OVERLAY(magic_elecball, 0x801B0000, 0x211E4, 0xD0A6109D)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicDrawBall)
+ENTRY(0x801B00E8, MagicUpdateBall)
+ENTRY(0x801B0D4C, MagicUpdateCharge)
+ENTRY(0x801B0E98, MagicStart)
+DISC_ASSET(0x00F18, g_MagicTexture, 0x200E0)
+STATE(g_MagicPages, 0x5A000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x200E0)

@@ -131,7 +131,8 @@ void SysBgFadeRender(void) {
         SysFadeBgUpdate();
         PutDispEnv(&g_DispEnvs[g_RenderBufferIndex]);
         PutDrawEnv(&g_DrawEnvs[g_RenderBufferIndex]);
-        HostFieldWidescreenPreserve(g_DispEnvs[g_RenderBufferIndex].disp.y);
+        HostFieldWidescreenPreserve(0);
+        HostFieldWidescreenPreserve(232);
         DrawOTag(&g_FadeOT[g_RenderBufferIndex]);
     }
 }
@@ -606,12 +607,13 @@ void main(void) {
                     g_GameState = GAMESTATE_FIELD;
                     break;
                 case GAMESTATE_HIGHWAY:
-                    HostWidescreenSetScene(0);
+                    HostWidescreenSetScene(1);
                     SystemLoadFileBySector(yama_mini_highway.loc, yama_mini_highway.len, MODULE_PACKED_ADDR, NULL);
                     while (SystemCdromReadChain()) {
                     }
                     SysGzipBinDecompress(MODULE_PACKED_ADDR, MODULE_ADDR);
                     MINI_Highway();
+                    HostWidescreenSetScene(0);
                     g_PrevGameState = GAMESTATE_HIGHWAY;
                     g_GameState = GAMESTATE_FIELD;
                     g_FieldState.eventCmd = EVTCMD_FIELD_MAP_CHANGE;
@@ -623,28 +625,31 @@ void main(void) {
                     }
                     SysGzipBinDecompress(MODULE_PACKED_ADDR, MODULE_ADDR);
                     MINI_Chocobo();
+                    HostWidescreenSetScene(0);
                     g_PrevGameState = GAMESTATE_CHOCOBO;
                     g_GameState = GAMESTATE_FIELD;
                     g_FieldState.eventCmd = EVTCMD_FIELD_MAP_CHANGE;
                     break;
                 case GAMESTATE_SNOWBOARD1:
-                    HostWidescreenSetScene(0);
+                    HostWidescreenSetScene(1);
                     SystemLoadFileBySector(yama_mini_snobo.loc, yama_mini_snobo.len, MODULE_PACKED_ADDR, NULL);
                     while (SystemCdromReadChain()) {
                     }
                     SysGzipBinDecompress(MODULE_PACKED_ADDR, MODULE_ADDR);
                     MINI_Snobo();
+                    HostWidescreenSetScene(0);
                     g_PrevGameState = GAMESTATE_SNOWBOARD1;
                     g_GameState = GAMESTATE_FIELD;
                     g_FieldState.eventCmd = EVTCMD_FIELD_MAP_CHANGE;
                     break;
                 case GAMESTATE_SNOWBOARD2:
-                    HostWidescreenSetScene(0);
+                    HostWidescreenSetScene(1);
                     SystemLoadFileBySector(yama_mini_snobo2.loc, yama_mini_snobo2.len, MODULE_PACKED_ADDR, NULL);
                     while (SystemCdromReadChain()) {
                     }
                     SysGzipBinDecompress(MODULE_PACKED_ADDR, MODULE_ADDR);
                     MINI_Snobo2();
+                    HostWidescreenSetScene(0);
                     g_PrevGameState = GAMESTATE_SNOWBOARD2;
                     g_GameState = GAMESTATE_FIELD;
                     g_FieldState.eventCmd = EVTCMD_FIELD_MAP_CHANGE;
@@ -674,12 +679,13 @@ void main(void) {
                     g_FieldState.eventCmd = EVTCMD_FIELD_MAP_CHANGE;
                     break;
                 case GAMESTATE_SUBMARINE:
-                    HostWidescreenSetScene(0);
+                    HostWidescreenSetScene(1);
                     SystemLoadFileBySector(yama_mini_submar.loc, yama_mini_submar.len, MODULE_PACKED_ADDR, NULL);
                     while (SystemCdromReadChain()) {
                     }
                     SysGzipBinDecompress(MODULE_PACKED_ADDR, MODULE_ADDR);
                     minigameResult = MINI_Submar(Savemap.memory_bank_4[93]);
+                    HostWidescreenSetScene(0);
                     Savemap.memory_bank_4[94] = minigameResult;
                     Savemap.memory_bank_4[95] = minigameResult >> 8;
                     g_PrevGameState = GAMESTATE_SUBMARINE;

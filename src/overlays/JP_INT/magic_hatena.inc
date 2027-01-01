@@ -1,0 +1,12 @@
+// magic_hatena (JP_INT): written by tools/port/gen_versions.py.
+OVERLAY(magic_hatena, 0x801B0000, 0x23210, 0xC1A466C4)
+ENTRY(0x801B0000, MagicSelectPage)
+ENTRY(0x801B0054, MagicDispatch)
+DISC_ASSET(0x01128, g_MagicTexture, 0x9060)
+DISC_ASSET(0x0A544, g_MagicMarkModel, 0xCB4)
+STATE(g_MagicMarkModel, 0xCB4)
+STATE(g_MagicPageTask, 0x8)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTarget, 0x4)
+STATE(g_MagicTexture, 0x9060)

@@ -37,6 +37,7 @@ void SysFadeInitPoly(void) {
 }
 
 void SysFadeCopyScreen(void) {
+    HostInterpolationReset();
     // copy the shown buffer onto the other one
     MoveImage(&g_DispEnvs[g_RenderBufferIndex].disp, g_DispEnvs[(g_RenderBufferIndex + 1) & 1].disp.x,
               g_DispEnvs[(g_RenderBufferIndex + 1) & 1].disp.y);

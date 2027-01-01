@@ -1,0 +1,10 @@
+// magic_gravira (PAL_FR): written by tools/port/gen_versions.py.
+OVERLAY(magic_gravira, 0x801B0000, 0x20F40, 0xE7AA623E)
+ENTRY(0x801B0000, MagicDispatch)
+ENTRY(0x801B0020, MagicDrawBall)
+ENTRY(0x801B033C, MagicDrawBallRing)
+ENTRY(0x801B0C10, MagicStart)
+DISC_ASSET(0x00C80, g_MagicTexture, 0x200E0)
+STATE(g_MagicPages, 0x5A000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x200E0)

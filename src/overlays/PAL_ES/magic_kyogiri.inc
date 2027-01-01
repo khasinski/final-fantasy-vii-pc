@@ -1,0 +1,11 @@
+// magic_kyogiri (PAL_ES): written by tools/port/gen_versions.py.
+OVERLAY(magic_kyogiri, 0x801B0000, 0x3620, 0xD90293C7)
+ENTRY(0x801B0000, MagicDrawFlash)
+ENTRY(0x801B0348, MagicUpdateCuts)
+ENTRY(0x801B069C, MagicStart)
+DISC_ASSET(0x00714, g_MagicEntryData, 0xDB8)
+DISC_ASSET(0x014CC, g_MagicTexture, 0x2040)
+STATE(g_MagicEntryData, 0xDB8)
+STATE(g_MagicPages, 0x60000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTexture, 0x2040)

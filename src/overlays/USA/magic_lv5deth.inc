@@ -1,0 +1,11 @@
+// magic_lv5deth (USA): written by tools/port/gen_versions.py.
+OVERLAY(magic_lv5deth, 0x801B0000, 0x28E5C, 0x4731944D)
+ENTRY(0x801B0054, MAGIC_Lv5Death)
+DISC_ASSET(0x005E0, g_Lv5dethTexture, 0x10288)
+DISC_ASSET(0x10868, g_Lv5dethRingModel, 0x5DC)
+STATE(g_Lv5dethBufferPtr, 0x8)
+STATE(g_Lv5dethFlipEffect, 0x8)
+STATE(g_Lv5dethPrimBuffer, 0x18000)
+STATE(g_Lv5dethRingModel, 0x5DC)
+STATE(g_Lv5dethTargetsRemaining, 0x4)
+STATE(g_Lv5dethTexture, 0x10288)

@@ -1,0 +1,12 @@
+// magic_mdance (PAL_ES_REV1): written by tools/port/gen_versions.py.
+OVERLAY(magic_mdance, 0x801B0000, 0x1E2A0, 0xF65371A2)
+ENTRY(0x801B0000, MagicSelectPage)
+ENTRY(0x801B0054, MagicDispatch)
+ENTRY(0x801B007C, MagicDrawSparkle)
+DISC_ASSET(0x007C8, g_MagicEntryData, 0x5AB0)
+STATE(g_MagicCaster, 0x4)
+STATE(g_MagicEntryData, 0x5AB0)
+STATE(g_MagicPageTask, 0x8)
+STATE(g_MagicPages, 0x48000)
+STATE(g_MagicPrimBuffer, 0x8)
+STATE(g_MagicTargets, 0x4)
